@@ -1,0 +1,28 @@
+{
+  "name": "sfdc",
+  "sources": [
+    {
+      "name": "sfdc",
+      "connection": {
+        "source_type": "salesforce",
+        "host": "acme.my.salesforce.com",
+        "auth_method": "client_credentials",
+        "client_id": "3MVG9...your-consumer-key",
+        "client_secret_env": "SF_CLIENT_SECRET"
+      },
+      "options": {
+        "tables": [
+          "Account",
+          "Contact",
+          "Opportunity",
+          "Case",
+          "Invoice__c"
+        ]
+      }
+    }
+  ],
+  "formats": [
+    "json",
+    "markdown"
+  ]
+}

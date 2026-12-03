@@ -1,0 +1,193 @@
+Project "demo_group_landscape" {
+  database_type: 'mixed'
+  Note: 'Extracted 2026-11-15T09:58:28.060998+00:00'
+}
+
+Table "hospital.main"."admissions" {
+  "adm_id" "INTEGER" [pk]
+  "pat_id" "INTEGER" [not null]
+  "doc_id" "INTEGER"
+  "ward_no" "TEXT"
+  "bed_no" "TEXT"
+  "adm_dt" "TIMESTAMP" [not null]
+  "dis_dt" "TIMESTAMP"
+  "prim_dx_icd" "TEXT"
+}
+
+Table "hospital.main"."bills" {
+  "bill_id" "INTEGER" [pk]
+  "adm_id" "INTEGER"
+  "pat_id" "INTEGER" [not null]
+  "bill_dt" "DATE"
+  "gross_amt" "NUMERIC(12, 2)"
+  "disc_amt" "NUMERIC(12, 2)"
+  "net_amt" "NUMERIC(12, 2)"
+}
+
+Table "hospital.main"."departments" {
+  "dept_id" "INTEGER" [pk]
+  "dept_nm" "TEXT" [not null]
+  "floor_no" "INTEGER"
+}
+
+Table "hospital.main"."doctors" {
+  "doc_id" "INTEGER" [pk]
+  "fname" "TEXT"
+  "dept_id" "INTEGER"
+  "reg_no" "TEXT"
+  "consult_fee" "NUMERIC(10, 2)"
+}
+
+Table "hospital.main"."patients" [note: 'Patient — One row per patient registered at the hospital, identified by UHID. [PII, core, golden-record]'] {
+  "pat_id" "INTEGER" [pk]
+  "uhid" "TEXT" [not null, note: 'Unique hospital ID printed on the patient card. [PII]']
+  "fname" "TEXT" [not null]
+  "lname" "TEXT"
+  "dob" "DATE" [note: 'Date of Birth — Date of birth. [PII]']
+  "gender" "CHAR(1)" [note: 'M, F or O.']
+  "city" "TEXT"
+  "created_at" "TIMESTAMP"
+}
+
+Table "hospital.main"."v_current_inpatients" [note: 'VIEW'] {
+  "adm_id" "INTEGER"
+  "uhid" "TEXT"
+  "fname" "TEXT"
+  "ward_no" "TEXT"
+}
+
+Table "cards.cards"."card_accounts" [note: 'One row per credit card account'] {
+  "acct_id" "BIGINT" [pk, not null]
+  "hashed_acct_no" "VARCHAR" [not null]
+  "product_cd" "VARCHAR"
+  "credit_limit" "DECIMAL(14,2)"
+  "open_dt" "DATE"
+  "status_cd" "VARCHAR"
+}
+
+Table "cards.cards"."offers" {
+  "offer_id" "INTEGER" [pk, not null]
+  "acct_id" "BIGINT"
+  "offer_type" "VARCHAR"
+  "propensity" "DOUBLE"
+}
+
+Table "cards.cards"."transactions" {
+  "txn_id" "BIGINT" [pk, not null]
+  "acct_id" "BIGINT"
+  "txn_ts" "TIMESTAMP"
+  "amt" "DECIMAL(14,2)" [note: 'Transaction amount in INR. [Financial]']
+  "mcc" "VARCHAR" [note: 'Merchant category code (ISO 18245)']
+  "merchant_nm" "VARCHAR"
+}
+
+Table "sfdc.sobjects"."Account" [note: 'Account'] {
+  "Id" "id" [pk, not null, note: 'Account ID']
+  "Name" "string(255)" [not null, note: 'Account Name']
+  "Type" "picklist(255)" [note: 'Account Type']
+  "Industry" "picklist(255)" [note: 'Industry']
+  "AnnualRevenue" "currency(18,0)" [note: 'Annual Revenue']
+  "ParentId" "reference" [note: 'Parent Account ID']
+  "OwnerId" "reference" [not null, note: 'Owner ID']
+  "BillingAddress" "address" [note: 'Billing Address']
+  "ERP_Customer_No__c" "string(20)" [note: 'ERP Customer No — Customer number in SAP S/4HANA; set by the nightly sync.']
+
+  indexes {
+    ("ERP_Customer_No__c") [unique, name: 'Account.ERP_Customer_No__c']
+  }
+}
+
+Table "sfdc.sobjects"."Contact" [note: 'Contact'] {
+  "Id" "id" [pk, not null, note: 'Contact ID']
+  "AccountId" "reference" [note: 'Account ID']
+  "FirstName" "string(40)" [note: 'First Name']
+  "LastName" "string(80)" [not null, note: 'Last Name']
+  "Email" "email(80)" [note: 'Email']
+  "Birthdate" "date" [note: 'Birthdate']
+  "HasOptedOutOfEmail" "boolean" [not null, default: `False`, note: 'Email Opt Out']
+}
+
+Table "sfdc.sobjects"."Invoice__c" [note: 'Invoice — Invoices issued to accounts, synced from the billing system.'] {
+  "Id" "id" [pk, not null, note: 'Record ID']
+  "Name" "string(80)" [not null, increment, note: 'Invoice Number']
+  "Account__c" "reference" [not null, note: 'Account']
+  "Total__c" "currency(16,2)" [note: 'Total — Invoice total including GST, in the account currency.']
+  "Status__c" "picklist(255)" [note: 'Status']
+}
+
+Table "sfdc.sobjects"."Lead" [note: 'Lead'] {
+  "Id" "id" [pk, not null, note: 'Lead ID']
+  "FirstName" "string(40)" [note: 'First Name']
+  "LastName" "string(80)" [not null, note: 'Last Name']
+  "Company" "string(255)" [not null, note: 'Company']
+  "Status" "picklist(255)" [not null, note: 'Lead Status']
+  "ConvertedAccountId" "reference" [note: 'Converted Account ID']
+  "ConvertedContactId" "reference" [note: 'Converted Contact ID']
+}
+
+Table "sfdc.sobjects"."Opportunity" [note: 'Opportunity'] {
+  "Id" "id" [pk, not null, note: 'Opportunity ID']
+  "AccountId" "reference" [note: 'Account ID']
+  "StageName" "picklist(255)" [not null, note: 'Stage']
+  "Amount" "currency(18,2)" [note: 'Amount']
+  "Probability" "percent(3,0)" [note: 'Probability (%)']
+  "CloseDate" "date" [not null, note: 'Close Date']
+  "Expected_Margin__c" "currency(16,2)" [note: 'Expected Margin']
+}
+
+Table "hubspot.crm"."contacts" [note: 'Contacts'] {
+  "hs_object_id" "number" [pk, not null, note: 'Record ID']
+  "email" "string" [note: 'Email — Primary email; used as the CDP match key. [match-key]']
+  "firstname" "string" [note: 'First Name']
+  "hubspot_owner_id" "enumeration (select)" [note: 'Contact owner']
+  "lastname" "string" [note: 'Last Name']
+  "lifecyclestage" "enumeration (radio)" [note: 'Lifecycle Stage']
+  "uhid__c" "string" [note: 'Hospital UHID — UHID from the hospital HIS']
+
+  indexes {
+    ("email") [unique, name: 'contacts.email']
+  }
+}
+
+Table "hubspot.crm"."companies" [note: 'Companies'] {
+  "hs_object_id" "number" [pk, not null, note: 'Record ID']
+  "annualrevenue" "number" [note: 'Annual Revenue']
+  "domain" "string" [note: 'Company domain name']
+  "name" "string" [note: 'Company name']
+}
+
+Table "hubspot.crm"."deals" [note: 'Deals'] {
+  "hs_object_id" "number" [pk, not null, note: 'Record ID']
+  "amount" "number" [note: 'Amount']
+  "closedate" "datetime (date)" [note: 'Close Date']
+  "dealname" "string" [note: 'Deal Name']
+  "dealstage" "enumeration (select)" [note: 'Deal Stage']
+}
+
+Table "hubspot.crm"."memberships" [note: 'Memberships — Loyalty memberships'] {
+  "hs_object_id" "number" [pk, not null, note: 'Record ID']
+  "membership_no" "string" [note: 'Membership number']
+  "tier" "enumeration (select)" [note: 'Tier']
+
+  indexes {
+    ("membership_no") [unique, name: 'memberships.membership_no']
+  }
+}
+
+Ref: "hospital.main"."admissions".("doc_id") > "hospital.main"."doctors".("doc_id")
+Ref: "hospital.main"."admissions".("pat_id") > "hospital.main"."patients".("pat_id")
+Ref: "hospital.main"."bills".("pat_id") > "hospital.main"."patients".("pat_id")
+Ref: "hospital.main"."bills".("adm_id") > "hospital.main"."admissions".("adm_id")
+Ref: "hospital.main"."doctors".("dept_id") > "hospital.main"."departments".("dept_id")
+Ref: "cards.cards"."offers".("acct_id") > "cards.cards"."card_accounts".("acct_id")
+Ref: "cards.cards"."transactions".("acct_id") > "cards.cards"."card_accounts".("acct_id")
+Ref: "sfdc.sobjects"."Account".("ParentId") > "sfdc.sobjects"."Account".("Id")
+Ref: "sfdc.sobjects"."Contact".("AccountId") > "sfdc.sobjects"."Account".("Id")
+Ref: "sfdc.sobjects"."Invoice__c".("Account__c") > "sfdc.sobjects"."Account".("Id")
+Ref: "sfdc.sobjects"."Lead".("ConvertedAccountId") > "sfdc.sobjects"."Account".("Id")
+Ref: "sfdc.sobjects"."Lead".("ConvertedContactId") > "sfdc.sobjects"."Contact".("Id")
+Ref: "sfdc.sobjects"."Opportunity".("AccountId") > "sfdc.sobjects"."Account".("Id")
+Ref: "hubspot.crm"."contacts"."hs_object_id" <> "hubspot.crm"."companies"."hs_object_id"  // Billing contact, Unlabelled
+Ref: "hubspot.crm"."contacts"."hs_object_id" <> "hubspot.crm"."deals"."hs_object_id"
+Ref: "hubspot.crm"."contacts"."hs_object_id" <> "hubspot.crm"."memberships"."hs_object_id"  // Member
+Ref: "hubspot.crm"."companies"."hs_object_id" <> "hubspot.crm"."deals"."hs_object_id"

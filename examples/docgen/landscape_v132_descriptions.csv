@@ -1,0 +1,124 @@
+﻿source,schema,table,column,object_type,data_type,source_comment,business_name,description,classification,tags,include
+hospital,main,admissions,,table,,,,,,,Y
+hospital,main,admissions,adm_id,column,INTEGER,,,,,,Y
+hospital,main,admissions,pat_id,column,INTEGER,,,,,,Y
+hospital,main,admissions,doc_id,column,INTEGER,,,,,,Y
+hospital,main,admissions,ward_no,column,TEXT,,,,,,Y
+hospital,main,admissions,bed_no,column,TEXT,,,,,,Y
+hospital,main,admissions,adm_dt,column,TIMESTAMP,,,,,,Y
+hospital,main,admissions,dis_dt,column,TIMESTAMP,,,,,,Y
+hospital,main,admissions,prim_dx_icd,column,TEXT,,,,,,Y
+hospital,main,bills,,table,,,,,,,Y
+hospital,main,bills,bill_id,column,INTEGER,,,,,,Y
+hospital,main,bills,adm_id,column,INTEGER,,,,,,Y
+hospital,main,bills,pat_id,column,INTEGER,,,,,,Y
+hospital,main,bills,bill_dt,column,DATE,,,,,,Y
+hospital,main,bills,gross_amt,column,"NUMERIC(12, 2)",,,,,,Y
+hospital,main,bills,disc_amt,column,"NUMERIC(12, 2)",,,,,,Y
+hospital,main,bills,net_amt,column,"NUMERIC(12, 2)",,,,,,Y
+hospital,main,departments,,table,,,,,,,Y
+hospital,main,departments,dept_id,column,INTEGER,,,,,,Y
+hospital,main,departments,dept_nm,column,TEXT,,,,,,Y
+hospital,main,departments,floor_no,column,INTEGER,,,,,,Y
+hospital,main,doctors,,table,,,,,,,Y
+hospital,main,doctors,doc_id,column,INTEGER,,,,,,Y
+hospital,main,doctors,fname,column,TEXT,,,,,,Y
+hospital,main,doctors,dept_id,column,INTEGER,,,,,,Y
+hospital,main,doctors,reg_no,column,TEXT,,,,,,Y
+hospital,main,doctors,consult_fee,column,"NUMERIC(10, 2)",,,,,,Y
+hospital,main,patients,,table,,,Patient,"One row per patient registered at the hospital, identified by UHID.",PII,core; golden-record,Y
+hospital,main,patients,pat_id,column,INTEGER,,,,,,Y
+hospital,main,patients,uhid,column,TEXT,,,Unique hospital ID printed on the patient card.,PII,,Y
+hospital,main,patients,fname,column,TEXT,,,,,,Y
+hospital,main,patients,lname,column,TEXT,,,,,,Y
+hospital,main,patients,dob,column,DATE,,Date of Birth,Date of birth.,PII,,Y
+hospital,main,patients,gender,column,CHAR(1),,,"M, F or O.",,,Y
+hospital,main,patients,city,column,TEXT,,,,,,Y
+hospital,main,patients,created_at,column,TIMESTAMP,,,,,,Y
+hospital,main,v_current_inpatients,,view,,,,,,,Y
+hospital,main,v_current_inpatients,adm_id,column,INTEGER,,,,,,Y
+hospital,main,v_current_inpatients,uhid,column,TEXT,,,,,,Y
+hospital,main,v_current_inpatients,fname,column,TEXT,,,,,,Y
+hospital,main,v_current_inpatients,ward_no,column,TEXT,,,,,,Y
+cards,cards,card_accounts,,table,,One row per credit card account,,,,,Y
+cards,cards,card_accounts,acct_id,column,BIGINT,,,,,,Y
+cards,cards,card_accounts,hashed_acct_no,column,VARCHAR,,,,,,Y
+cards,cards,card_accounts,product_cd,column,VARCHAR,,,,,,Y
+cards,cards,card_accounts,credit_limit,column,"DECIMAL(14,2)",,,,,,Y
+cards,cards,card_accounts,open_dt,column,DATE,,,,,,Y
+cards,cards,card_accounts,status_cd,column,VARCHAR,,,,,,Y
+cards,cards,offers,,table,,,,,,,Y
+cards,cards,offers,offer_id,column,INTEGER,,,,,,Y
+cards,cards,offers,acct_id,column,BIGINT,,,,,,Y
+cards,cards,offers,offer_type,column,VARCHAR,,,,,,Y
+cards,cards,offers,propensity,column,DOUBLE,,Offer Propensity,Model score 0-1 that the customer takes the offer.,Internal,model-output,Y
+cards,cards,transactions,,table,,,,,,,Y
+cards,cards,transactions,txn_id,column,BIGINT,,,,,,Y
+cards,cards,transactions,acct_id,column,BIGINT,,,,,,Y
+cards,cards,transactions,txn_ts,column,TIMESTAMP,,,,,,Y
+cards,cards,transactions,amt,column,"DECIMAL(14,2)",,,Transaction amount in INR.,Financial,,Y
+cards,cards,transactions,mcc,column,VARCHAR,Merchant category code (ISO 18245),,,,,Y
+cards,cards,transactions,merchant_nm,column,VARCHAR,,,,,,Y
+sfdc,sobjects,Account,,table,,,Account,,,,Y
+sfdc,sobjects,Account,Id,column,id,,Account ID,,,,Y
+sfdc,sobjects,Account,Name,column,string(255),,Account Name,,,,Y
+sfdc,sobjects,Account,Type,column,picklist(255),,Account Type,,,,Y
+sfdc,sobjects,Account,Industry,column,picklist(255),,Industry,,,,Y
+sfdc,sobjects,Account,AnnualRevenue,column,"currency(18,0)",,Annual Revenue,,,,Y
+sfdc,sobjects,Account,ParentId,column,reference,,Parent Account ID,,,,Y
+sfdc,sobjects,Account,OwnerId,column,reference,,Owner ID,,,,Y
+sfdc,sobjects,Account,BillingAddress,column,address,,Billing Address,,,,Y
+sfdc,sobjects,Account,ERP_Customer_No__c,column,string(20),Customer number in SAP S/4HANA; set by the nightly sync.,ERP Customer No,,,,Y
+sfdc,sobjects,Contact,,table,,,Contact,,,,Y
+sfdc,sobjects,Contact,Id,column,id,,Contact ID,,,,Y
+sfdc,sobjects,Contact,AccountId,column,reference,,Account ID,,,,Y
+sfdc,sobjects,Contact,FirstName,column,string(40),,First Name,,,,Y
+sfdc,sobjects,Contact,LastName,column,string(80),,Last Name,,,,Y
+sfdc,sobjects,Contact,Email,column,email(80),,Email,,,,Y
+sfdc,sobjects,Contact,Birthdate,column,date,,Birthdate,,,,Y
+sfdc,sobjects,Contact,HasOptedOutOfEmail,column,boolean,,Email Opt Out,,,,Y
+sfdc,sobjects,Invoice__c,,table,,"Invoices issued to accounts, synced from the billing system.",Invoice,,,,Y
+sfdc,sobjects,Invoice__c,Id,column,id,,Record ID,,,,Y
+sfdc,sobjects,Invoice__c,Name,column,string(80),,Invoice Number,,,,Y
+sfdc,sobjects,Invoice__c,Account__c,column,reference,,Account,,,,Y
+sfdc,sobjects,Invoice__c,Total__c,column,"currency(16,2)","Invoice total including GST, in the account currency.",Total,,,,Y
+sfdc,sobjects,Invoice__c,Status__c,column,picklist(255),,Status,,,,Y
+sfdc,sobjects,Lead,,table,,,,,,,N
+sfdc,sobjects,Lead,Id,column,id,,Lead ID,,,,Y
+sfdc,sobjects,Lead,FirstName,column,string(40),,First Name,,,,Y
+sfdc,sobjects,Lead,LastName,column,string(80),,Last Name,,,,Y
+sfdc,sobjects,Lead,Company,column,string(255),,Company,,,,Y
+sfdc,sobjects,Lead,Status,column,picklist(255),,Lead Status,,,,Y
+sfdc,sobjects,Lead,ConvertedAccountId,column,reference,,Converted Account ID,,,,Y
+sfdc,sobjects,Lead,ConvertedContactId,column,reference,,Converted Contact ID,,,,Y
+sfdc,sobjects,Opportunity,,table,,,Opportunity,,,,Y
+sfdc,sobjects,Opportunity,Id,column,id,,Opportunity ID,,,,Y
+sfdc,sobjects,Opportunity,AccountId,column,reference,,Account ID,,,,Y
+sfdc,sobjects,Opportunity,StageName,column,picklist(255),,Stage,,,,Y
+sfdc,sobjects,Opportunity,Amount,column,"currency(18,2)",,Amount,,,,Y
+sfdc,sobjects,Opportunity,Probability,column,"percent(3,0)",,Probability (%),,,,Y
+sfdc,sobjects,Opportunity,CloseDate,column,date,,Close Date,,,,Y
+sfdc,sobjects,Opportunity,Expected_Margin__c,column,"currency(16,2)",,Expected Margin,,,,Y
+hubspot,crm,contacts,,table,,,Contacts,,,,Y
+hubspot,crm,contacts,hs_object_id,column,number,,Record ID,,,,Y
+hubspot,crm,contacts,email,column,string,A contact's email address,Email,Primary email; used as the CDP match key.,,match-key,Y
+hubspot,crm,contacts,firstname,column,string,,First Name,,,,Y
+hubspot,crm,contacts,hubspot_owner_id,column,enumeration (select),,Contact owner,,,,Y
+hubspot,crm,contacts,lastname,column,string,,Last Name,,,,Y
+hubspot,crm,contacts,lifecyclestage,column,enumeration (radio),,Lifecycle Stage,,,,Y
+hubspot,crm,contacts,uhid__c,column,string,UHID from the hospital HIS,Hospital UHID,,,,Y
+hubspot,crm,companies,,table,,,Companies,,,,Y
+hubspot,crm,companies,hs_object_id,column,number,,Record ID,,,,Y
+hubspot,crm,companies,annualrevenue,column,number,,Annual Revenue,,,,Y
+hubspot,crm,companies,domain,column,string,,Company domain name,,,,Y
+hubspot,crm,companies,name,column,string,,Company name,,,,Y
+hubspot,crm,deals,,table,,,Deals,,,,Y
+hubspot,crm,deals,hs_object_id,column,number,,Record ID,,,,Y
+hubspot,crm,deals,amount,column,number,,Amount,,,,Y
+hubspot,crm,deals,closedate,column,datetime (date),,Close Date,,,,Y
+hubspot,crm,deals,dealname,column,string,,Deal Name,,,,Y
+hubspot,crm,deals,dealstage,column,enumeration (select),,Deal Stage,,,,Y
+hubspot,crm,memberships,,table,,Loyalty memberships,Memberships,,,,Y
+hubspot,crm,memberships,hs_object_id,column,number,,Record ID,,,,Y
+hubspot,crm,memberships,membership_no,column,string,,Membership number,,,,Y
+hubspot,crm,memberships,tier,column,enumeration (select),,Tier,,,,Y

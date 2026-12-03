@@ -1,0 +1,1637 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix demogrouplan: <https://example.org/ontology/demogrouplan#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/ontology/demogrouplan> a owl:Ontology ;
+    dcterms:created "2026-12-02"^^xsd:date ;
+    dcterms:creator "Mani Gopalaratnam" ;
+    dcterms:title "demo_group_landscape ontology"@en ;
+    rdfs:comment "OWL 2 ontology generated from the multi-source schema of demo_group_landscape (hospital: SQLite, cards: DuckDB, sfdc: Salesforce, hubspot: HubSpot): one class per table, a datatype property per column, an object property per foreign key and a pair of object properties per association. Descriptions by heuristic; domain: hospital, card platform and CRM."@en ;
+    owl:versionInfo "1.0.0" .
+
+demogrouplan:accountAccountID a owl:DatatypeProperty ;
+    rdfs:label "Account ID"@en ;
+    rdfs:comment "Unique identifier of the account record."@en ;
+    rdfs:domain demogrouplan:Account ;
+    rdfs:range xsd:string ;
+    skos:altLabel "Id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:primaryKey true ;
+    demogrouplan:sourceColumn "Id" ;
+    demogrouplan:sourceDataType "id" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Account" .
+
+demogrouplan:accountAccountName a owl:DatatypeProperty ;
+    rdfs:label "Account Name"@en ;
+    rdfs:comment "Name of the account."@en ;
+    rdfs:domain demogrouplan:Account ;
+    rdfs:range xsd:string ;
+    skos:altLabel "Name" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:sensitivity "direct_identifier" ;
+    demogrouplan:sourceColumn "Name" ;
+    demogrouplan:sourceDataType "string(255)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Account" .
+
+demogrouplan:accountAccountType a owl:DatatypeProperty ;
+    rdfs:label "Account Type"@en ;
+    rdfs:comment "Type of the account."@en ;
+    rdfs:domain demogrouplan:Account ;
+    rdfs:range xsd:string ;
+    skos:altLabel "Type" ;
+    demogrouplan:allowedValue "Customer",
+        "Partner",
+        "Prospect" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "Type" ;
+    demogrouplan:sourceDataType "picklist(255)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Account" .
+
+demogrouplan:accountAnnualRevenue a owl:DatatypeProperty ;
+    rdfs:label "Annual Revenue"@en ;
+    rdfs:comment "Annual Revenue of the account."@en ;
+    rdfs:domain demogrouplan:Account ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "AnnualRevenue" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "AnnualRevenue" ;
+    demogrouplan:sourceDataType "currency(18,0)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Account" .
+
+demogrouplan:accountBillingAddress a owl:DatatypeProperty ;
+    rdfs:label "Billing Address"@en ;
+    rdfs:comment "Billing Address of the account."@en ;
+    rdfs:domain demogrouplan:Account ;
+    rdfs:range xsd:string ;
+    skos:altLabel "BillingAddress" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "contact" ;
+    demogrouplan:sourceColumn "BillingAddress" ;
+    demogrouplan:sourceDataType "address" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Account" .
+
+demogrouplan:accountERPCustomerNo a owl:DatatypeProperty ;
+    rdfs:label "ERP Customer No"@en ;
+    rdfs:comment "Customer number in SAP S/4HANA; set by the nightly sync."@en ;
+    rdfs:domain demogrouplan:Account ;
+    rdfs:range xsd:string ;
+    skos:altLabel "ERP_Customer_No__c" ;
+    demogrouplan:descriptionSource "source" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "ERP_Customer_No__c" ;
+    demogrouplan:sourceDataType "string(20)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Account" .
+
+demogrouplan:accountIndustry a owl:DatatypeProperty ;
+    rdfs:label "Industry"@en ;
+    rdfs:comment "Industry of the account."@en ;
+    rdfs:domain demogrouplan:Account ;
+    rdfs:range xsd:string ;
+    demogrouplan:allowedValue "Banking",
+        "Healthcare",
+        "Retail" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "Industry" ;
+    demogrouplan:sourceDataType "picklist(255)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Account" .
+
+demogrouplan:accountOwnerID a owl:DatatypeProperty ;
+    rdfs:label "Owner ID"@en ;
+    rdfs:comment "Identifier of the owner associated with this account."@en ;
+    rdfs:domain demogrouplan:Account ;
+    rdfs:range xsd:string ;
+    skos:altLabel "OwnerId" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:sourceColumn "OwnerId" ;
+    demogrouplan:sourceDataType "reference" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Account" .
+
+demogrouplan:accountParentAccount a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has parent account"@en ;
+    rdfs:comment "Each account refers to at most one account (via ParentId)."@en ;
+    rdfs:domain demogrouplan:Account ;
+    rdfs:range demogrouplan:Account ;
+    demogrouplan:sourceColumn "ParentId" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Account" .
+
+demogrouplan:accountParentAccountID a owl:DatatypeProperty ;
+    rdfs:label "Parent Account ID"@en ;
+    rdfs:comment "Reference to the related account record."@en ;
+    rdfs:domain demogrouplan:Account ;
+    rdfs:range xsd:string ;
+    skos:altLabel "ParentId" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "ParentId" ;
+    demogrouplan:sourceDataType "reference" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Account" .
+
+demogrouplan:admissionAdmissionDate a owl:DatatypeProperty ;
+    rdfs:label "Admission Date"@en ;
+    rdfs:comment "Admission Date for the admission."@en ;
+    rdfs:domain demogrouplan:Admission ;
+    rdfs:range xsd:dateTime ;
+    skos:altLabel "adm_dt" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:sourceColumn "adm_dt" ;
+    demogrouplan:sourceDataType "TIMESTAMP" ;
+    demogrouplan:sourceTable "hospital.main.admissions" .
+
+demogrouplan:admissionAdmissionID a owl:DatatypeProperty ;
+    rdfs:label "Admission ID"@en ;
+    rdfs:comment "Unique identifier of the admission record."@en ;
+    rdfs:domain demogrouplan:Admission ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "adm_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:primaryKey true ;
+    demogrouplan:sourceColumn "adm_id" ;
+    demogrouplan:sourceDataType "INTEGER" ;
+    demogrouplan:sourceTable "hospital.main.admissions" .
+
+demogrouplan:admissionBedNumber a owl:DatatypeProperty ;
+    rdfs:label "Bed Number"@en ;
+    rdfs:comment "Bed Number recorded for the admission."@en ;
+    rdfs:domain demogrouplan:Admission ;
+    rdfs:range xsd:string ;
+    skos:altLabel "bed_no" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "bed_no" ;
+    demogrouplan:sourceDataType "TEXT" ;
+    demogrouplan:sourceTable "hospital.main.admissions" .
+
+demogrouplan:admissionDischargeDate a owl:DatatypeProperty ;
+    rdfs:label "Discharge Date"@en ;
+    rdfs:comment "Discharge Date for the admission."@en ;
+    rdfs:domain demogrouplan:Admission ;
+    rdfs:range xsd:dateTime ;
+    skos:altLabel "dis_dt" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "dis_dt" ;
+    demogrouplan:sourceDataType "TIMESTAMP" ;
+    demogrouplan:sourceTable "hospital.main.admissions" .
+
+demogrouplan:admissionDoctor a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has doctor"@en ;
+    rdfs:comment "Each admission refers to at most one doctor (via doc_id)."@en ;
+    rdfs:domain demogrouplan:Admission ;
+    rdfs:range demogrouplan:Doctor ;
+    demogrouplan:sourceColumn "doc_id" ;
+    demogrouplan:sourceTable "hospital.main.admissions" .
+
+demogrouplan:admissionDoctorID a owl:DatatypeProperty ;
+    rdfs:label "Doctor ID"@en ;
+    rdfs:comment "Reference to the related doctor record."@en ;
+    rdfs:domain demogrouplan:Admission ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "doc_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "doc_id" ;
+    demogrouplan:sourceDataType "INTEGER" ;
+    demogrouplan:sourceTable "hospital.main.admissions" .
+
+demogrouplan:admissionPatientID a owl:DatatypeProperty ;
+    rdfs:label "Patient ID"@en ;
+    rdfs:comment "Reference to the related patient record."@en ;
+    rdfs:domain demogrouplan:Admission ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "pat_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:sourceColumn "pat_id" ;
+    demogrouplan:sourceDataType "INTEGER" ;
+    demogrouplan:sourceTable "hospital.main.admissions" .
+
+demogrouplan:admissionPrimaryDiagnosisICD a owl:DatatypeProperty ;
+    rdfs:label "Primary Diagnosis ICD"@en ;
+    rdfs:comment "Primary Diagnosis ICD of the admission."@en ;
+    rdfs:domain demogrouplan:Admission ;
+    rdfs:range xsd:string ;
+    skos:altLabel "prim_dx_icd" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "health" ;
+    demogrouplan:sourceColumn "prim_dx_icd" ;
+    demogrouplan:sourceDataType "TEXT" ;
+    demogrouplan:sourceTable "hospital.main.admissions" .
+
+demogrouplan:admissionWardNumber a owl:DatatypeProperty ;
+    rdfs:label "Ward Number"@en ;
+    rdfs:comment "Ward Number recorded for the admission."@en ;
+    rdfs:domain demogrouplan:Admission ;
+    rdfs:range xsd:string ;
+    skos:altLabel "ward_no" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "ward_no" ;
+    demogrouplan:sourceDataType "TEXT" ;
+    demogrouplan:sourceTable "hospital.main.admissions" .
+
+demogrouplan:allowedValue a owl:AnnotationProperty ;
+    rdfs:label "allowed value"@en .
+
+demogrouplan:associationLabel a owl:AnnotationProperty ;
+    rdfs:label "association label"@en .
+
+demogrouplan:billAdmission a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has admission"@en ;
+    rdfs:comment "Each bill refers to at most one admission (via adm_id)."@en ;
+    rdfs:domain demogrouplan:Bill ;
+    rdfs:range demogrouplan:Admission ;
+    demogrouplan:sourceColumn "adm_id" ;
+    demogrouplan:sourceTable "hospital.main.bills" .
+
+demogrouplan:billAdmissionID a owl:DatatypeProperty ;
+    rdfs:label "Admission ID"@en ;
+    rdfs:comment "Reference to the related admission record."@en ;
+    rdfs:domain demogrouplan:Bill ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "adm_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "adm_id" ;
+    demogrouplan:sourceDataType "INTEGER" ;
+    demogrouplan:sourceTable "hospital.main.bills" .
+
+demogrouplan:billBillDate a owl:DatatypeProperty ;
+    rdfs:label "Bill Date"@en ;
+    rdfs:comment "Bill Date for the bill."@en ;
+    rdfs:domain demogrouplan:Bill ;
+    rdfs:range xsd:date ;
+    skos:altLabel "bill_dt" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "bill_dt" ;
+    demogrouplan:sourceDataType "DATE" ;
+    demogrouplan:sourceTable "hospital.main.bills" .
+
+demogrouplan:billBillID a owl:DatatypeProperty ;
+    rdfs:label "Bill ID"@en ;
+    rdfs:comment "Unique identifier of the bill record."@en ;
+    rdfs:domain demogrouplan:Bill ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "bill_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:primaryKey true ;
+    demogrouplan:sourceColumn "bill_id" ;
+    demogrouplan:sourceDataType "INTEGER" ;
+    demogrouplan:sourceTable "hospital.main.bills" .
+
+demogrouplan:billDiscountAmount a owl:DatatypeProperty ;
+    rdfs:label "Discount Amount"@en ;
+    rdfs:comment "Monetary value: discount amount for the bill."@en ;
+    rdfs:domain demogrouplan:Bill ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "disc_amt" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "disc_amt" ;
+    demogrouplan:sourceDataType "NUMERIC(12, 2)" ;
+    demogrouplan:sourceTable "hospital.main.bills" .
+
+demogrouplan:billGrossAmount a owl:DatatypeProperty ;
+    rdfs:label "Gross Amount"@en ;
+    rdfs:comment "Monetary value: gross amount for the bill."@en ;
+    rdfs:domain demogrouplan:Bill ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "gross_amt" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "gross_amt" ;
+    demogrouplan:sourceDataType "NUMERIC(12, 2)" ;
+    demogrouplan:sourceTable "hospital.main.bills" .
+
+demogrouplan:billNetAmount a owl:DatatypeProperty ;
+    rdfs:label "Net Amount"@en ;
+    rdfs:comment "Monetary value: net amount for the bill."@en ;
+    rdfs:domain demogrouplan:Bill ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "net_amt" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "net_amt" ;
+    demogrouplan:sourceDataType "NUMERIC(12, 2)" ;
+    demogrouplan:sourceTable "hospital.main.bills" .
+
+demogrouplan:billPatientID a owl:DatatypeProperty ;
+    rdfs:label "Patient ID"@en ;
+    rdfs:comment "Reference to the related patient record."@en ;
+    rdfs:domain demogrouplan:Bill ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "pat_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:sourceColumn "pat_id" ;
+    demogrouplan:sourceDataType "INTEGER" ;
+    demogrouplan:sourceTable "hospital.main.bills" .
+
+demogrouplan:cardAccountAccountID a owl:DatatypeProperty ;
+    rdfs:label "Account ID"@en ;
+    rdfs:comment "Unique identifier of the card account record."@en ;
+    rdfs:domain demogrouplan:CardAccount ;
+    rdfs:range xsd:long ;
+    skos:altLabel "acct_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:primaryKey true ;
+    demogrouplan:sourceColumn "acct_id" ;
+    demogrouplan:sourceDataType "BIGINT" ;
+    demogrouplan:sourceTable "cards.cards.card_accounts" .
+
+demogrouplan:cardAccountCreditLimit a owl:DatatypeProperty ;
+    rdfs:label "Credit Limit"@en ;
+    rdfs:comment "Credit Limit of the card account."@en ;
+    rdfs:domain demogrouplan:CardAccount ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "credit_limit" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "credit_limit" ;
+    demogrouplan:sourceDataType "DECIMAL(14,2)" ;
+    demogrouplan:sourceTable "cards.cards.card_accounts" .
+
+demogrouplan:cardAccountHashedAccountNumber a owl:DatatypeProperty ;
+    rdfs:label "Hashed Account Number"@en ;
+    rdfs:comment "Hashed Account Number recorded for the card account."@en ;
+    rdfs:domain demogrouplan:CardAccount ;
+    rdfs:range xsd:string ;
+    skos:altLabel "hashed_acct_no" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:sensitivity "financial" ;
+    demogrouplan:sourceColumn "hashed_acct_no" ;
+    demogrouplan:sourceDataType "VARCHAR" ;
+    demogrouplan:sourceTable "cards.cards.card_accounts" .
+
+demogrouplan:cardAccountOpenDate a owl:DatatypeProperty ;
+    rdfs:label "Open Date"@en ;
+    rdfs:comment "Open Date for the card account."@en ;
+    rdfs:domain demogrouplan:CardAccount ;
+    rdfs:range xsd:date ;
+    skos:altLabel "open_dt" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "open_dt" ;
+    demogrouplan:sourceDataType "DATE" ;
+    demogrouplan:sourceTable "cards.cards.card_accounts" .
+
+demogrouplan:cardAccountProductCode a owl:DatatypeProperty ;
+    rdfs:label "Product Code"@en ;
+    rdfs:comment "Classification of the card account: product code."@en ;
+    rdfs:domain demogrouplan:CardAccount ;
+    rdfs:range xsd:string ;
+    skos:altLabel "product_cd" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "product_cd" ;
+    demogrouplan:sourceDataType "VARCHAR" ;
+    demogrouplan:sourceTable "cards.cards.card_accounts" .
+
+demogrouplan:cardAccountStatusCode a owl:DatatypeProperty ;
+    rdfs:label "Status Code"@en ;
+    rdfs:comment "Classification of the card account: status code."@en ;
+    rdfs:domain demogrouplan:CardAccount ;
+    rdfs:range xsd:string ;
+    skos:altLabel "status_cd" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "status_cd" ;
+    demogrouplan:sourceDataType "VARCHAR" ;
+    demogrouplan:sourceTable "cards.cards.card_accounts" .
+
+demogrouplan:classification a owl:AnnotationProperty ;
+    rdfs:label "classification"@en .
+
+demogrouplan:companyAnnualRevenue a owl:DatatypeProperty ;
+    rdfs:label "Annual Revenue"@en ;
+    rdfs:comment "Annualrevenue of the company."@en ;
+    rdfs:domain demogrouplan:Company ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "annualrevenue" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "annualrevenue" ;
+    demogrouplan:sourceDataType "number" ;
+    demogrouplan:sourceTable "hubspot.crm.companies" .
+
+demogrouplan:companyCompanyDomainName a owl:DatatypeProperty ;
+    rdfs:label "Company domain name"@en ;
+    rdfs:comment "Domain of the company."@en ;
+    rdfs:domain demogrouplan:Company ;
+    rdfs:range xsd:string ;
+    skos:altLabel "domain" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "direct_identifier" ;
+    demogrouplan:sourceColumn "domain" ;
+    demogrouplan:sourceDataType "string" ;
+    demogrouplan:sourceTable "hubspot.crm.companies" .
+
+demogrouplan:companyCompanyName a owl:DatatypeProperty ;
+    rdfs:label "Company name"@en ;
+    rdfs:comment "Name of the company."@en ;
+    rdfs:domain demogrouplan:Company ;
+    rdfs:range xsd:string ;
+    skos:altLabel "name" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "direct_identifier" ;
+    demogrouplan:sourceColumn "name" ;
+    demogrouplan:sourceDataType "string" ;
+    demogrouplan:sourceTable "hubspot.crm.companies" .
+
+demogrouplan:companyRecordID a owl:DatatypeProperty ;
+    rdfs:label "Record ID"@en ;
+    rdfs:comment "Unique identifier of the company record."@en ;
+    rdfs:domain demogrouplan:Company ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "hs_object_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:primaryKey true ;
+    demogrouplan:sourceColumn "hs_object_id" ;
+    demogrouplan:sourceDataType "number" ;
+    demogrouplan:sourceTable "hubspot.crm.companies" .
+
+demogrouplan:confidence a owl:AnnotationProperty ;
+    rdfs:label "confidence"@en .
+
+demogrouplan:contactAccount a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has account"@en ;
+    rdfs:comment "Each contact refers to at most one account (via AccountId)."@en ;
+    rdfs:domain demogrouplan:Contact ;
+    rdfs:range demogrouplan:Account ;
+    demogrouplan:sourceColumn "AccountId" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Contact" .
+
+demogrouplan:contactAccountID a owl:DatatypeProperty ;
+    rdfs:label "Account ID"@en ;
+    rdfs:comment "Reference to the related account record."@en ;
+    rdfs:domain demogrouplan:Contact ;
+    rdfs:range xsd:string ;
+    skos:altLabel "AccountId" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "AccountId" ;
+    demogrouplan:sourceDataType "reference" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Contact" .
+
+demogrouplan:contactBirthdate a owl:DatatypeProperty ;
+    rdfs:label "Birthdate"@en ;
+    rdfs:comment "Birthdate of the contact."@en ;
+    rdfs:domain demogrouplan:Contact ;
+    rdfs:range xsd:date ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "Birthdate" ;
+    demogrouplan:sourceDataType "date" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Contact" .
+
+demogrouplan:contactContactID a owl:DatatypeProperty ;
+    rdfs:label "Contact ID"@en ;
+    rdfs:comment "Unique identifier of the contact record."@en ;
+    rdfs:domain demogrouplan:Contact ;
+    rdfs:range xsd:string ;
+    skos:altLabel "Id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:primaryKey true ;
+    demogrouplan:sourceColumn "Id" ;
+    demogrouplan:sourceDataType "id" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Contact" .
+
+demogrouplan:contactEmail a owl:DatatypeProperty ;
+    rdfs:label "Email"@en ;
+    rdfs:comment "Email of the contact."@en ;
+    rdfs:domain demogrouplan:Contact ;
+    rdfs:range xsd:string ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "contact" ;
+    demogrouplan:sourceColumn "Email" ;
+    demogrouplan:sourceDataType "email(80)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Contact" .
+
+demogrouplan:contactEmailOptOut a owl:DatatypeProperty ;
+    rdfs:label "Email Opt Out"@en ;
+    rdfs:comment "Indicates whether the contact has opted out of email."@en ;
+    rdfs:domain demogrouplan:Contact ;
+    rdfs:range xsd:boolean ;
+    skos:altLabel "HasOptedOutOfEmail" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:sensitivity "contact" ;
+    demogrouplan:sourceColumn "HasOptedOutOfEmail" ;
+    demogrouplan:sourceDataType "boolean" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Contact" .
+
+demogrouplan:contactFirstName a owl:DatatypeProperty ;
+    rdfs:label "First Name"@en ;
+    rdfs:comment "First Name of the contact."@en ;
+    rdfs:domain demogrouplan:Contact ;
+    rdfs:range xsd:string ;
+    skos:altLabel "FirstName" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "direct_identifier" ;
+    demogrouplan:sourceColumn "FirstName" ;
+    demogrouplan:sourceDataType "string(40)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Contact" .
+
+demogrouplan:contactLastName a owl:DatatypeProperty ;
+    rdfs:label "Last Name"@en ;
+    rdfs:comment "Last Name of the contact."@en ;
+    rdfs:domain demogrouplan:Contact ;
+    rdfs:range xsd:string ;
+    skos:altLabel "LastName" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:sensitivity "direct_identifier" ;
+    demogrouplan:sourceColumn "LastName" ;
+    demogrouplan:sourceDataType "string(80)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Contact" .
+
+demogrouplan:dealAmount a owl:DatatypeProperty ;
+    rdfs:label "Amount"@en ;
+    rdfs:comment "Amount of the deal."@en ;
+    rdfs:domain demogrouplan:Deal ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "amount" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "amount" ;
+    demogrouplan:sourceDataType "number" ;
+    demogrouplan:sourceTable "hubspot.crm.deals" .
+
+demogrouplan:dealCloseDate a owl:DatatypeProperty ;
+    rdfs:label "Close Date"@en ;
+    rdfs:comment "Closedate of the deal."@en ;
+    rdfs:domain demogrouplan:Deal ;
+    rdfs:range xsd:dateTime ;
+    skos:altLabel "closedate" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "closedate" ;
+    demogrouplan:sourceDataType "datetime (date)" ;
+    demogrouplan:sourceTable "hubspot.crm.deals" .
+
+demogrouplan:dealDealName a owl:DatatypeProperty ;
+    rdfs:label "Deal Name"@en ;
+    rdfs:comment "Dealname of the deal."@en ;
+    rdfs:domain demogrouplan:Deal ;
+    rdfs:range xsd:string ;
+    skos:altLabel "dealname" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "direct_identifier" ;
+    demogrouplan:sourceColumn "dealname" ;
+    demogrouplan:sourceDataType "string" ;
+    demogrouplan:sourceTable "hubspot.crm.deals" .
+
+demogrouplan:dealDealStage a owl:DatatypeProperty ;
+    rdfs:label "Deal Stage"@en ;
+    rdfs:comment "Dealstage of the deal."@en ;
+    rdfs:domain demogrouplan:Deal ;
+    rdfs:range xsd:string ;
+    skos:altLabel "dealstage" ;
+    demogrouplan:allowedValue "appointment_scheduled",
+        "closed_lost",
+        "closed_won",
+        "qualified_to_buy" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "dealstage" ;
+    demogrouplan:sourceDataType "enumeration (select)" ;
+    demogrouplan:sourceTable "hubspot.crm.deals" .
+
+demogrouplan:dealRecordID a owl:DatatypeProperty ;
+    rdfs:label "Record ID"@en ;
+    rdfs:comment "Unique identifier of the deal record."@en ;
+    rdfs:domain demogrouplan:Deal ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "hs_object_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:primaryKey true ;
+    demogrouplan:sourceColumn "hs_object_id" ;
+    demogrouplan:sourceDataType "number" ;
+    demogrouplan:sourceTable "hubspot.crm.deals" .
+
+demogrouplan:departmentDepartmentID a owl:DatatypeProperty ;
+    rdfs:label "Department ID"@en ;
+    rdfs:comment "Unique identifier of the department record."@en ;
+    rdfs:domain demogrouplan:Department ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "dept_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:primaryKey true ;
+    demogrouplan:sourceColumn "dept_id" ;
+    demogrouplan:sourceDataType "INTEGER" ;
+    demogrouplan:sourceTable "hospital.main.departments" .
+
+demogrouplan:departmentDepartmentName a owl:DatatypeProperty ;
+    rdfs:label "Department Name"@en ;
+    rdfs:comment "Department Name of the department."@en ;
+    rdfs:domain demogrouplan:Department ;
+    rdfs:range xsd:string ;
+    skos:altLabel "dept_nm" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:sensitivity "direct_identifier" ;
+    demogrouplan:sourceColumn "dept_nm" ;
+    demogrouplan:sourceDataType "TEXT" ;
+    demogrouplan:sourceTable "hospital.main.departments" .
+
+demogrouplan:departmentFloorNumber a owl:DatatypeProperty ;
+    rdfs:label "Floor Number"@en ;
+    rdfs:comment "Floor Number recorded for the department."@en ;
+    rdfs:domain demogrouplan:Department ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "floor_no" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "floor_no" ;
+    demogrouplan:sourceDataType "INTEGER" ;
+    demogrouplan:sourceTable "hospital.main.departments" .
+
+demogrouplan:descriptionSource a owl:AnnotationProperty ;
+    rdfs:label "description source"@en .
+
+demogrouplan:doctorConsultFee a owl:DatatypeProperty ;
+    rdfs:label "Consult Fee"@en ;
+    rdfs:comment "Monetary value: consult fee for the doctor."@en ;
+    rdfs:domain demogrouplan:Doctor ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "consult_fee" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "consult_fee" ;
+    demogrouplan:sourceDataType "NUMERIC(10, 2)" ;
+    demogrouplan:sourceTable "hospital.main.doctors" .
+
+demogrouplan:doctorDepartment a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has department"@en ;
+    rdfs:comment "Each doctor refers to at most one department (via dept_id)."@en ;
+    rdfs:domain demogrouplan:Doctor ;
+    rdfs:range demogrouplan:Department ;
+    demogrouplan:sourceColumn "dept_id" ;
+    demogrouplan:sourceTable "hospital.main.doctors" .
+
+demogrouplan:doctorDepartmentID a owl:DatatypeProperty ;
+    rdfs:label "Department ID"@en ;
+    rdfs:comment "Reference to the related department record."@en ;
+    rdfs:domain demogrouplan:Doctor ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "dept_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "dept_id" ;
+    demogrouplan:sourceDataType "INTEGER" ;
+    demogrouplan:sourceTable "hospital.main.doctors" .
+
+demogrouplan:doctorDocumentID a owl:DatatypeProperty ;
+    rdfs:label "Document ID"@en ;
+    rdfs:comment "Unique identifier of the doctor record."@en ;
+    rdfs:domain demogrouplan:Doctor ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "doc_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:primaryKey true ;
+    demogrouplan:sourceColumn "doc_id" ;
+    demogrouplan:sourceDataType "INTEGER" ;
+    demogrouplan:sourceTable "hospital.main.doctors" .
+
+demogrouplan:doctorFirstName a owl:DatatypeProperty ;
+    rdfs:label "First Name"@en ;
+    rdfs:comment "First Name of the doctor."@en ;
+    rdfs:domain demogrouplan:Doctor ;
+    rdfs:range xsd:string ;
+    skos:altLabel "fname" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "direct_identifier" ;
+    demogrouplan:sourceColumn "fname" ;
+    demogrouplan:sourceDataType "TEXT" ;
+    demogrouplan:sourceTable "hospital.main.doctors" .
+
+demogrouplan:doctorRegNumber a owl:DatatypeProperty ;
+    rdfs:label "Reg Number"@en ;
+    rdfs:comment "Reg Number recorded for the doctor."@en ;
+    rdfs:domain demogrouplan:Doctor ;
+    rdfs:range xsd:string ;
+    skos:altLabel "reg_no" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "reg_no" ;
+    demogrouplan:sourceDataType "TEXT" ;
+    demogrouplan:sourceTable "hospital.main.doctors" .
+
+demogrouplan:domainArea a owl:AnnotationProperty ;
+    rdfs:label "domain area"@en .
+
+demogrouplan:hubspotContactContactOwner a owl:DatatypeProperty ;
+    rdfs:label "Contact owner"@en ;
+    rdfs:comment "Identifier of the hubspot owner associated with this contact."@en ;
+    rdfs:domain demogrouplan:HubspotContact ;
+    rdfs:range xsd:string ;
+    skos:altLabel "hubspot_owner_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "hubspot_owner_id" ;
+    demogrouplan:sourceDataType "enumeration (select)" ;
+    demogrouplan:sourceTable "hubspot.crm.contacts" .
+
+demogrouplan:hubspotContactEmail a owl:DatatypeProperty ;
+    rdfs:label "Email"@en ;
+    rdfs:comment "Primary email; used as the CDP match key."@en ;
+    rdfs:domain demogrouplan:HubspotContact ;
+    rdfs:range xsd:string ;
+    skos:altLabel "email" ;
+    demogrouplan:descriptionSource "curated" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "contact" ;
+    demogrouplan:sourceColumn "email" ;
+    demogrouplan:sourceDataType "string" ;
+    demogrouplan:sourceTable "hubspot.crm.contacts" ;
+    demogrouplan:tag "match-key" .
+
+demogrouplan:hubspotContactFirstName a owl:DatatypeProperty ;
+    rdfs:label "First Name"@en ;
+    rdfs:comment "Firstname of the contact."@en ;
+    rdfs:domain demogrouplan:HubspotContact ;
+    rdfs:range xsd:string ;
+    skos:altLabel "firstname" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "direct_identifier" ;
+    demogrouplan:sourceColumn "firstname" ;
+    demogrouplan:sourceDataType "string" ;
+    demogrouplan:sourceTable "hubspot.crm.contacts" .
+
+demogrouplan:hubspotContactHospitalUHID a owl:DatatypeProperty ;
+    rdfs:label "Hospital UHID"@en ;
+    rdfs:comment "UHID from the hospital HIS"@en ;
+    rdfs:domain demogrouplan:HubspotContact ;
+    rdfs:range xsd:string ;
+    skos:altLabel "uhid__c" ;
+    demogrouplan:descriptionSource "source" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "uhid__c" ;
+    demogrouplan:sourceDataType "string" ;
+    demogrouplan:sourceTable "hubspot.crm.contacts" .
+
+demogrouplan:hubspotContactLastName a owl:DatatypeProperty ;
+    rdfs:label "Last Name"@en ;
+    rdfs:comment "Lastname of the contact."@en ;
+    rdfs:domain demogrouplan:HubspotContact ;
+    rdfs:range xsd:string ;
+    skos:altLabel "lastname" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "direct_identifier" ;
+    demogrouplan:sourceColumn "lastname" ;
+    demogrouplan:sourceDataType "string" ;
+    demogrouplan:sourceTable "hubspot.crm.contacts" .
+
+demogrouplan:hubspotContactLifecycleStage a owl:DatatypeProperty ;
+    rdfs:label "Lifecycle Stage"@en ;
+    rdfs:comment "Lifecyclestage of the contact."@en ;
+    rdfs:domain demogrouplan:HubspotContact ;
+    rdfs:range xsd:string ;
+    skos:altLabel "lifecyclestage" ;
+    demogrouplan:allowedValue "customer",
+        "lead",
+        "subscriber" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "lifecyclestage" ;
+    demogrouplan:sourceDataType "enumeration (radio)" ;
+    demogrouplan:sourceTable "hubspot.crm.contacts" .
+
+demogrouplan:hubspotContactRecordID a owl:DatatypeProperty ;
+    rdfs:label "Record ID"@en ;
+    rdfs:comment "Unique identifier of the contact record."@en ;
+    rdfs:domain demogrouplan:HubspotContact ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "hs_object_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:primaryKey true ;
+    demogrouplan:sourceColumn "hs_object_id" ;
+    demogrouplan:sourceDataType "number" ;
+    demogrouplan:sourceTable "hubspot.crm.contacts" .
+
+demogrouplan:inferred a owl:AnnotationProperty ;
+    rdfs:label "inferred"@en .
+
+demogrouplan:invoiceAccount a owl:DatatypeProperty ;
+    rdfs:label "Account"@en ;
+    rdfs:comment "Reference to the related account record."@en ;
+    rdfs:domain demogrouplan:Invoice ;
+    rdfs:range xsd:string ;
+    skos:altLabel "Account__c" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:sourceColumn "Account__c" ;
+    demogrouplan:sourceDataType "reference" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Invoice__c" .
+
+demogrouplan:invoiceInvoiceNumber a owl:DatatypeProperty ;
+    rdfs:label "Invoice Number"@en ;
+    rdfs:comment "Name of the invoice c."@en ;
+    rdfs:domain demogrouplan:Invoice ;
+    rdfs:range xsd:string ;
+    skos:altLabel "Name" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:sourceColumn "Name" ;
+    demogrouplan:sourceDataType "string(80)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Invoice__c" .
+
+demogrouplan:invoiceRecordID a owl:DatatypeProperty ;
+    rdfs:label "Record ID"@en ;
+    rdfs:comment "Unique identifier of the invoice c record."@en ;
+    rdfs:domain demogrouplan:Invoice ;
+    rdfs:range xsd:string ;
+    skos:altLabel "Id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:primaryKey true ;
+    demogrouplan:sourceColumn "Id" ;
+    demogrouplan:sourceDataType "id" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Invoice__c" .
+
+demogrouplan:invoiceStatus a owl:DatatypeProperty ;
+    rdfs:label "Status"@en ;
+    rdfs:comment "Status C of the invoice c."@en ;
+    rdfs:domain demogrouplan:Invoice ;
+    rdfs:range xsd:string ;
+    skos:altLabel "Status__c" ;
+    demogrouplan:allowedValue "Draft",
+        "Paid",
+        "Sent",
+        "Void" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "Status__c" ;
+    demogrouplan:sourceDataType "picklist(255)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Invoice__c" .
+
+demogrouplan:invoiceTotal a owl:DatatypeProperty ;
+    rdfs:label "Total"@en ;
+    rdfs:comment "Invoice total including GST, in the account currency."@en ;
+    rdfs:domain demogrouplan:Invoice ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "Total__c" ;
+    demogrouplan:descriptionSource "source" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "Total__c" ;
+    demogrouplan:sourceDataType "currency(16,2)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Invoice__c" .
+
+demogrouplan:isView a owl:AnnotationProperty ;
+    rdfs:label "is view"@en .
+
+demogrouplan:membershipMembershipNumber a owl:DatatypeProperty ;
+    rdfs:label "Membership number"@en ;
+    rdfs:comment "Membership Number recorded for the membership."@en ;
+    rdfs:domain demogrouplan:Membership ;
+    rdfs:range xsd:string ;
+    skos:altLabel "membership_no" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "membership_no" ;
+    demogrouplan:sourceDataType "string" ;
+    demogrouplan:sourceTable "hubspot.crm.memberships" .
+
+demogrouplan:membershipRecordID a owl:DatatypeProperty ;
+    rdfs:label "Record ID"@en ;
+    rdfs:comment "Unique identifier of the membership record."@en ;
+    rdfs:domain demogrouplan:Membership ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "hs_object_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:primaryKey true ;
+    demogrouplan:sourceColumn "hs_object_id" ;
+    demogrouplan:sourceDataType "number" ;
+    demogrouplan:sourceTable "hubspot.crm.memberships" .
+
+demogrouplan:membershipTier a owl:DatatypeProperty ;
+    rdfs:label "Tier"@en ;
+    rdfs:comment "Tier of the membership."@en ;
+    rdfs:domain demogrouplan:Membership ;
+    rdfs:range xsd:string ;
+    skos:altLabel "tier" ;
+    demogrouplan:allowedValue "gold",
+        "platinum",
+        "silver" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "tier" ;
+    demogrouplan:sourceDataType "enumeration (select)" ;
+    demogrouplan:sourceTable "hubspot.crm.memberships" .
+
+demogrouplan:nullable a owl:AnnotationProperty ;
+    rdfs:label "nullable"@en .
+
+demogrouplan:offerAccount a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has account"@en ;
+    rdfs:comment "Each offer refers to at most one card account (via acct_id)."@en ;
+    rdfs:domain demogrouplan:Offer ;
+    rdfs:range demogrouplan:CardAccount ;
+    demogrouplan:sourceColumn "acct_id" ;
+    demogrouplan:sourceTable "cards.cards.offers" .
+
+demogrouplan:offerAccountID a owl:DatatypeProperty ;
+    rdfs:label "Account ID"@en ;
+    rdfs:comment "Reference to the related card account record."@en ;
+    rdfs:domain demogrouplan:Offer ;
+    rdfs:range xsd:long ;
+    skos:altLabel "acct_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "acct_id" ;
+    demogrouplan:sourceDataType "BIGINT" ;
+    demogrouplan:sourceTable "cards.cards.offers" .
+
+demogrouplan:offerOfferID a owl:DatatypeProperty ;
+    rdfs:label "Offer ID"@en ;
+    rdfs:comment "Unique identifier of the offer record."@en ;
+    rdfs:domain demogrouplan:Offer ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "offer_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:primaryKey true ;
+    demogrouplan:sourceColumn "offer_id" ;
+    demogrouplan:sourceDataType "INTEGER" ;
+    demogrouplan:sourceTable "cards.cards.offers" .
+
+demogrouplan:offerOfferPropensity a owl:DatatypeProperty ;
+    rdfs:label "Offer Propensity"@en ;
+    rdfs:comment "Model score 0-1 that the customer takes the offer."@en ;
+    rdfs:domain demogrouplan:Offer ;
+    rdfs:range xsd:double ;
+    skos:altLabel "propensity" ;
+    demogrouplan:classification "Internal" ;
+    demogrouplan:descriptionSource "curated" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "propensity" ;
+    demogrouplan:sourceDataType "DOUBLE" ;
+    demogrouplan:sourceTable "cards.cards.offers" ;
+    demogrouplan:tag "model-output" .
+
+demogrouplan:offerOfferType a owl:DatatypeProperty ;
+    rdfs:label "Offer Type"@en ;
+    rdfs:comment "Classification of the offer: offer type."@en ;
+    rdfs:domain demogrouplan:Offer ;
+    rdfs:range xsd:string ;
+    skos:altLabel "offer_type" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "offer_type" ;
+    demogrouplan:sourceDataType "VARCHAR" ;
+    demogrouplan:sourceTable "cards.cards.offers" .
+
+demogrouplan:opportunityAccount a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has account"@en ;
+    rdfs:comment "Each opportunity refers to at most one account (via AccountId)."@en ;
+    rdfs:domain demogrouplan:Opportunity ;
+    rdfs:range demogrouplan:Account ;
+    demogrouplan:sourceColumn "AccountId" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Opportunity" .
+
+demogrouplan:opportunityAccountID a owl:DatatypeProperty ;
+    rdfs:label "Account ID"@en ;
+    rdfs:comment "Reference to the related account record."@en ;
+    rdfs:domain demogrouplan:Opportunity ;
+    rdfs:range xsd:string ;
+    skos:altLabel "AccountId" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "AccountId" ;
+    demogrouplan:sourceDataType "reference" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Opportunity" .
+
+demogrouplan:opportunityAmount a owl:DatatypeProperty ;
+    rdfs:label "Amount"@en ;
+    rdfs:comment "Amount of the opportunity."@en ;
+    rdfs:domain demogrouplan:Opportunity ;
+    rdfs:range xsd:decimal ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "Amount" ;
+    demogrouplan:sourceDataType "currency(18,2)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Opportunity" .
+
+demogrouplan:opportunityCloseDate a owl:DatatypeProperty ;
+    rdfs:label "Close Date"@en ;
+    rdfs:comment "Close Date for the opportunity."@en ;
+    rdfs:domain demogrouplan:Opportunity ;
+    rdfs:range xsd:date ;
+    skos:altLabel "CloseDate" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:sourceColumn "CloseDate" ;
+    demogrouplan:sourceDataType "date" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Opportunity" .
+
+demogrouplan:opportunityExpectedMargin a owl:DatatypeProperty ;
+    rdfs:label "Expected Margin"@en ;
+    rdfs:comment "Expected Margin C of the opportunity."@en ;
+    rdfs:domain demogrouplan:Opportunity ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "Expected_Margin__c" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "Expected_Margin__c" ;
+    demogrouplan:sourceDataType "currency(16,2)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Opportunity" .
+
+demogrouplan:opportunityOpportunityID a owl:DatatypeProperty ;
+    rdfs:label "Opportunity ID"@en ;
+    rdfs:comment "Unique identifier of the opportunity record."@en ;
+    rdfs:domain demogrouplan:Opportunity ;
+    rdfs:range xsd:string ;
+    skos:altLabel "Id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:primaryKey true ;
+    demogrouplan:sourceColumn "Id" ;
+    demogrouplan:sourceDataType "id" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Opportunity" .
+
+demogrouplan:opportunityProbability a owl:DatatypeProperty ;
+    rdfs:label "Probability (%)"@en ;
+    rdfs:comment "Probability of the opportunity."@en ;
+    rdfs:domain demogrouplan:Opportunity ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "Probability" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "Probability" ;
+    demogrouplan:sourceDataType "percent(3,0)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Opportunity" .
+
+demogrouplan:opportunityStage a owl:DatatypeProperty ;
+    rdfs:label "Stage"@en ;
+    rdfs:comment "Stage Name of the opportunity."@en ;
+    rdfs:domain demogrouplan:Opportunity ;
+    rdfs:range xsd:string ;
+    skos:altLabel "StageName" ;
+    demogrouplan:allowedValue "Closed Lost",
+        "Closed Won",
+        "Negotiation",
+        "On Hold",
+        "Proposal",
+        "Prospecting",
+        "Qualification" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:sourceColumn "StageName" ;
+    demogrouplan:sourceDataType "picklist(255)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Opportunity" .
+
+demogrouplan:patientCity a owl:DatatypeProperty ;
+    rdfs:label "City"@en ;
+    rdfs:comment "City of the patient."@en ;
+    rdfs:domain demogrouplan:Patient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "city" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "city" ;
+    demogrouplan:sourceDataType "TEXT" ;
+    demogrouplan:sourceTable "hospital.main.patients" .
+
+demogrouplan:patientCreatedAt a owl:DatatypeProperty ;
+    rdfs:label "Created at"@en ;
+    rdfs:comment "Date and time the patient record was created."@en ;
+    rdfs:domain demogrouplan:Patient ;
+    rdfs:range xsd:dateTime ;
+    skos:altLabel "created_at" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "created_at" ;
+    demogrouplan:sourceDataType "TIMESTAMP" ;
+    demogrouplan:sourceTable "hospital.main.patients" .
+
+demogrouplan:patientDateOfBirth a owl:DatatypeProperty ;
+    rdfs:label "Date of Birth"@en ;
+    rdfs:comment "Date of birth."@en ;
+    rdfs:domain demogrouplan:Patient ;
+    rdfs:range xsd:date ;
+    skos:altLabel "dob" ;
+    demogrouplan:classification "PII" ;
+    demogrouplan:descriptionSource "curated" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "direct_identifier" ;
+    demogrouplan:sourceColumn "dob" ;
+    demogrouplan:sourceDataType "DATE" ;
+    demogrouplan:sourceTable "hospital.main.patients" .
+
+demogrouplan:patientFirstName a owl:DatatypeProperty ;
+    rdfs:label "First Name"@en ;
+    rdfs:comment "First Name of the patient."@en ;
+    rdfs:domain demogrouplan:Patient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "fname" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:sensitivity "direct_identifier" ;
+    demogrouplan:sourceColumn "fname" ;
+    demogrouplan:sourceDataType "TEXT" ;
+    demogrouplan:sourceTable "hospital.main.patients" .
+
+demogrouplan:patientGender a owl:DatatypeProperty ;
+    rdfs:label "Gender"@en ;
+    rdfs:comment "M, F or O."@en ;
+    rdfs:domain demogrouplan:Patient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "gender" ;
+    demogrouplan:descriptionSource "curated" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "quasi_identifier" ;
+    demogrouplan:sourceColumn "gender" ;
+    demogrouplan:sourceDataType "CHAR(1)" ;
+    demogrouplan:sourceTable "hospital.main.patients" .
+
+demogrouplan:patientLastName a owl:DatatypeProperty ;
+    rdfs:label "Last Name"@en ;
+    rdfs:comment "Last Name of the patient."@en ;
+    rdfs:domain demogrouplan:Patient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "lname" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "direct_identifier" ;
+    demogrouplan:sourceColumn "lname" ;
+    demogrouplan:sourceDataType "TEXT" ;
+    demogrouplan:sourceTable "hospital.main.patients" .
+
+demogrouplan:patientPatientID a owl:DatatypeProperty ;
+    rdfs:label "Patient ID"@en ;
+    rdfs:comment "Unique identifier of the patient record."@en ;
+    rdfs:domain demogrouplan:Patient ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "pat_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:primaryKey true ;
+    demogrouplan:sourceColumn "pat_id" ;
+    demogrouplan:sourceDataType "INTEGER" ;
+    demogrouplan:sourceTable "hospital.main.patients" .
+
+demogrouplan:patientUHID a owl:DatatypeProperty ;
+    rdfs:label "UHID"@en ;
+    rdfs:comment "Unique hospital ID printed on the patient card."@en ;
+    rdfs:domain demogrouplan:Patient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "uhid" ;
+    demogrouplan:classification "PII" ;
+    demogrouplan:descriptionSource "curated" ;
+    demogrouplan:nullable false ;
+    demogrouplan:sensitivity "direct_identifier" ;
+    demogrouplan:sourceColumn "uhid" ;
+    demogrouplan:sourceDataType "TEXT" ;
+    demogrouplan:sourceTable "hospital.main.patients" .
+
+demogrouplan:primaryKey a owl:AnnotationProperty ;
+    rdfs:label "primary key"@en .
+
+demogrouplan:sensitivity a owl:AnnotationProperty ;
+    rdfs:label "sensitivity"@en .
+
+demogrouplan:sourceColumn a owl:AnnotationProperty ;
+    rdfs:label "source column"@en .
+
+demogrouplan:sourceDataType a owl:AnnotationProperty ;
+    rdfs:label "source data type"@en .
+
+demogrouplan:sourceSystem a owl:AnnotationProperty ;
+    rdfs:label "source system"@en .
+
+demogrouplan:sourceTable a owl:AnnotationProperty ;
+    rdfs:label "source table"@en .
+
+demogrouplan:tag a owl:AnnotationProperty ;
+    rdfs:label "tag"@en .
+
+demogrouplan:transactionAccount a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has account"@en ;
+    rdfs:comment "Each transaction refers to at most one card account (via acct_id)."@en ;
+    rdfs:domain demogrouplan:Transaction ;
+    rdfs:range demogrouplan:CardAccount ;
+    demogrouplan:sourceColumn "acct_id" ;
+    demogrouplan:sourceTable "cards.cards.transactions" .
+
+demogrouplan:transactionAccountID a owl:DatatypeProperty ;
+    rdfs:label "Account ID"@en ;
+    rdfs:comment "Reference to the related card account record."@en ;
+    rdfs:domain demogrouplan:Transaction ;
+    rdfs:range xsd:long ;
+    skos:altLabel "acct_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "acct_id" ;
+    demogrouplan:sourceDataType "BIGINT" ;
+    demogrouplan:sourceTable "cards.cards.transactions" .
+
+demogrouplan:transactionAmount a owl:DatatypeProperty ;
+    rdfs:label "Amount"@en ;
+    rdfs:comment "Transaction amount in INR."@en ;
+    rdfs:domain demogrouplan:Transaction ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "amt" ;
+    demogrouplan:classification "Financial" ;
+    demogrouplan:descriptionSource "curated" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "financial" ;
+    demogrouplan:sourceColumn "amt" ;
+    demogrouplan:sourceDataType "DECIMAL(14,2)" ;
+    demogrouplan:sourceTable "cards.cards.transactions" .
+
+demogrouplan:transactionMcc a owl:DatatypeProperty ;
+    rdfs:label "Mcc"@en ;
+    rdfs:comment "Merchant category code (ISO 18245)"@en ;
+    rdfs:domain demogrouplan:Transaction ;
+    rdfs:range xsd:string ;
+    skos:altLabel "mcc" ;
+    demogrouplan:descriptionSource "source" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "mcc" ;
+    demogrouplan:sourceDataType "VARCHAR" ;
+    demogrouplan:sourceTable "cards.cards.transactions" .
+
+demogrouplan:transactionMerchantName a owl:DatatypeProperty ;
+    rdfs:label "Merchant Name"@en ;
+    rdfs:comment "Merchant Name of the transaction."@en ;
+    rdfs:domain demogrouplan:Transaction ;
+    rdfs:range xsd:string ;
+    skos:altLabel "merchant_nm" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "direct_identifier" ;
+    demogrouplan:sourceColumn "merchant_nm" ;
+    demogrouplan:sourceDataType "VARCHAR" ;
+    demogrouplan:sourceTable "cards.cards.transactions" .
+
+demogrouplan:transactionTransactionID a owl:DatatypeProperty ;
+    rdfs:label "Transaction ID"@en ;
+    rdfs:comment "Unique identifier of the transaction record."@en ;
+    rdfs:domain demogrouplan:Transaction ;
+    rdfs:range xsd:long ;
+    skos:altLabel "txn_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable false ;
+    demogrouplan:primaryKey true ;
+    demogrouplan:sourceColumn "txn_id" ;
+    demogrouplan:sourceDataType "BIGINT" ;
+    demogrouplan:sourceTable "cards.cards.transactions" .
+
+demogrouplan:transactionTransactionTimestamp a owl:DatatypeProperty ;
+    rdfs:label "Transaction Timestamp"@en ;
+    rdfs:comment "Transaction Timestamp for the transaction."@en ;
+    rdfs:domain demogrouplan:Transaction ;
+    rdfs:range xsd:dateTime ;
+    skos:altLabel "txn_ts" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "txn_ts" ;
+    demogrouplan:sourceDataType "TIMESTAMP" ;
+    demogrouplan:sourceTable "cards.cards.transactions" .
+
+demogrouplan:vCurrentInpatientAdmissionID a owl:DatatypeProperty ;
+    rdfs:label "Admission ID"@en ;
+    rdfs:comment "Identifier of the admission associated with this v current inpatient."@en ;
+    rdfs:domain demogrouplan:VCurrentInpatient ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "adm_id" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "adm_id" ;
+    demogrouplan:sourceDataType "INTEGER" ;
+    demogrouplan:sourceTable "hospital.main.v_current_inpatients" .
+
+demogrouplan:vCurrentInpatientFirstName a owl:DatatypeProperty ;
+    rdfs:label "First Name"@en ;
+    rdfs:comment "First Name of the v current inpatient."@en ;
+    rdfs:domain demogrouplan:VCurrentInpatient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "fname" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sensitivity "direct_identifier" ;
+    demogrouplan:sourceColumn "fname" ;
+    demogrouplan:sourceDataType "TEXT" ;
+    demogrouplan:sourceTable "hospital.main.v_current_inpatients" .
+
+demogrouplan:vCurrentInpatientUHID a owl:DatatypeProperty ;
+    rdfs:label "UHID"@en ;
+    rdfs:comment "UHID of the v current inpatient."@en ;
+    rdfs:domain demogrouplan:VCurrentInpatient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "uhid" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "uhid" ;
+    demogrouplan:sourceDataType "TEXT" ;
+    demogrouplan:sourceTable "hospital.main.v_current_inpatients" .
+
+demogrouplan:vCurrentInpatientWardNumber a owl:DatatypeProperty ;
+    rdfs:label "Ward Number"@en ;
+    rdfs:comment "Ward Number recorded for the v current inpatient."@en ;
+    rdfs:domain demogrouplan:VCurrentInpatient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "ward_no" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:nullable true ;
+    demogrouplan:sourceColumn "ward_no" ;
+    demogrouplan:sourceDataType "TEXT" ;
+    demogrouplan:sourceTable "hospital.main.v_current_inpatients" .
+
+demogrouplan:admissionPatient a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has patient"@en ;
+    rdfs:comment "Each admission refers to exactly one patient (via pat_id)."@en ;
+    rdfs:domain demogrouplan:Admission ;
+    rdfs:range demogrouplan:Patient ;
+    demogrouplan:sourceColumn "pat_id" ;
+    demogrouplan:sourceTable "hospital.main.admissions" .
+
+demogrouplan:billPatient a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has patient"@en ;
+    rdfs:comment "Each bill refers to exactly one patient (via pat_id)."@en ;
+    rdfs:domain demogrouplan:Bill ;
+    rdfs:range demogrouplan:Patient ;
+    demogrouplan:sourceColumn "pat_id" ;
+    demogrouplan:sourceTable "hospital.main.bills" .
+
+demogrouplan:companyAssociatedWithDeal a owl:ObjectProperty ;
+    rdfs:label "associated with deal"@en ;
+    rdfs:comment "A company can be associated with many deal records and vice versa."@en ;
+    rdfs:domain demogrouplan:Company ;
+    rdfs:range demogrouplan:Deal ;
+    owl:inverseOf demogrouplan:dealAssociatedWithCompany ;
+    demogrouplan:associationLabel "Unlabelled" .
+
+demogrouplan:companyAssociatedWithHubspotContact a owl:ObjectProperty ;
+    rdfs:label "associated with contact"@en ;
+    rdfs:comment "A company can be associated with many contact records and vice versa (labels: Billing contact)."@en ;
+    rdfs:domain demogrouplan:Company ;
+    rdfs:range demogrouplan:HubspotContact ;
+    owl:inverseOf demogrouplan:hubspotContactAssociatedWithCompany ;
+    demogrouplan:associationLabel "Billing contact",
+        "Unlabelled" .
+
+demogrouplan:dealAssociatedWithCompany a owl:ObjectProperty ;
+    rdfs:label "associated with company"@en ;
+    rdfs:comment "A deal can be associated with many company records and vice versa."@en ;
+    rdfs:domain demogrouplan:Deal ;
+    rdfs:range demogrouplan:Company ;
+    owl:inverseOf demogrouplan:companyAssociatedWithDeal ;
+    demogrouplan:associationLabel "Unlabelled" .
+
+demogrouplan:dealAssociatedWithHubspotContact a owl:ObjectProperty ;
+    rdfs:label "associated with contact"@en ;
+    rdfs:comment "A deal can be associated with many contact records and vice versa."@en ;
+    rdfs:domain demogrouplan:Deal ;
+    rdfs:range demogrouplan:HubspotContact ;
+    owl:inverseOf demogrouplan:hubspotContactAssociatedWithDeal ;
+    demogrouplan:associationLabel "Unlabelled" .
+
+demogrouplan:hubspotContactAssociatedWithCompany a owl:ObjectProperty ;
+    rdfs:label "associated with company"@en ;
+    rdfs:comment "A contact can be associated with many company records and vice versa (labels: Billing contact)."@en ;
+    rdfs:domain demogrouplan:HubspotContact ;
+    rdfs:range demogrouplan:Company ;
+    owl:inverseOf demogrouplan:companyAssociatedWithHubspotContact ;
+    demogrouplan:associationLabel "Billing contact",
+        "Unlabelled" .
+
+demogrouplan:hubspotContactAssociatedWithDeal a owl:ObjectProperty ;
+    rdfs:label "associated with deal"@en ;
+    rdfs:comment "A contact can be associated with many deal records and vice versa."@en ;
+    rdfs:domain demogrouplan:HubspotContact ;
+    rdfs:range demogrouplan:Deal ;
+    owl:inverseOf demogrouplan:dealAssociatedWithHubspotContact ;
+    demogrouplan:associationLabel "Unlabelled" .
+
+demogrouplan:hubspotContactAssociatedWithMembership a owl:ObjectProperty ;
+    rdfs:label "associated with membership"@en ;
+    rdfs:comment "A contact can be associated with many membership records and vice versa (labels: Member)."@en ;
+    rdfs:domain demogrouplan:HubspotContact ;
+    rdfs:range demogrouplan:Membership ;
+    owl:inverseOf demogrouplan:membershipAssociatedWithHubspotContact ;
+    demogrouplan:associationLabel "Member" .
+
+demogrouplan:invoiceAccount2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has account"@en ;
+    rdfs:comment "Each invoice refers to exactly one account (via Account__c)."@en ;
+    rdfs:domain demogrouplan:Invoice ;
+    rdfs:range demogrouplan:Account ;
+    demogrouplan:sourceColumn "Account__c" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Invoice__c" .
+
+demogrouplan:membershipAssociatedWithHubspotContact a owl:ObjectProperty ;
+    rdfs:label "associated with contact"@en ;
+    rdfs:comment "A membership can be associated with many contact records and vice versa (labels: Member)."@en ;
+    rdfs:domain demogrouplan:Membership ;
+    rdfs:range demogrouplan:HubspotContact ;
+    owl:inverseOf demogrouplan:hubspotContactAssociatedWithMembership ;
+    demogrouplan:associationLabel "Member" .
+
+demogrouplan:Department a owl:Class ;
+    rdfs:label "Department"@en ;
+    rdfs:comment "Stores departments records."@en ;
+    skos:altLabel "departments" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:primaryKey "dept_id" ;
+    demogrouplan:sourceSystem "hospital (SQLite)" ;
+    demogrouplan:sourceTable "hospital.main.departments" .
+
+demogrouplan:VCurrentInpatient a owl:Class ;
+    rdfs:label "V Current Inpatient"@en ;
+    rdfs:comment "Stores v current inpatients records."@en ;
+    skos:altLabel "v_current_inpatients" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:isView true ;
+    demogrouplan:sourceSystem "hospital (SQLite)" ;
+    demogrouplan:sourceTable "hospital.main.v_current_inpatients" .
+
+demogrouplan:Membership a owl:Class ;
+    rdfs:label "Membership"@en ;
+    rdfs:comment "Loyalty memberships"@en ;
+    skos:altLabel "memberships" ;
+    demogrouplan:descriptionSource "source" ;
+    demogrouplan:primaryKey "hs_object_id" ;
+    demogrouplan:sourceSystem "hubspot (HubSpot)" ;
+    demogrouplan:sourceTable "hubspot.crm.memberships" .
+
+demogrouplan:Offer a owl:Class ;
+    rdfs:label "Offer"@en ;
+    rdfs:comment "Stores offers records."@en ;
+    skos:altLabel "offers" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:primaryKey "offer_id" ;
+    demogrouplan:sourceSystem "cards (DuckDB)" ;
+    demogrouplan:sourceTable "cards.cards.offers" .
+
+demogrouplan:Invoice a owl:Class ;
+    rdfs:label "Invoice"@en ;
+    rdfs:comment "Invoices issued to accounts, synced from the billing system."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass demogrouplan:Account ;
+            owl:onProperty demogrouplan:invoiceAccount2 ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    skos:altLabel "Invoice__c" ;
+    demogrouplan:descriptionSource "source" ;
+    demogrouplan:primaryKey "Id" ;
+    demogrouplan:sourceSystem "sfdc (Salesforce)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Invoice__c" .
+
+demogrouplan:Doctor a owl:Class ;
+    rdfs:label "Doctor"@en ;
+    rdfs:comment "Stores doctors records."@en ;
+    skos:altLabel "doctors" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:primaryKey "doc_id" ;
+    demogrouplan:sourceSystem "hospital (SQLite)" ;
+    demogrouplan:sourceTable "hospital.main.doctors" .
+
+demogrouplan:Transaction a owl:Class ;
+    rdfs:label "Transaction"@en ;
+    rdfs:comment "Stores transactions records."@en ;
+    skos:altLabel "transactions" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:primaryKey "txn_id" ;
+    demogrouplan:sourceSystem "cards (DuckDB)" ;
+    demogrouplan:sourceTable "cards.cards.transactions" .
+
+demogrouplan:CardAccount a owl:Class ;
+    rdfs:label "Card Account"@en ;
+    rdfs:comment "One row per credit card account"@en ;
+    skos:altLabel "card_accounts" ;
+    demogrouplan:descriptionSource "source" ;
+    demogrouplan:primaryKey "acct_id" ;
+    demogrouplan:sourceSystem "cards (DuckDB)" ;
+    demogrouplan:sourceTable "cards.cards.card_accounts" .
+
+demogrouplan:Company a owl:Class ;
+    rdfs:label "Company"@en ;
+    rdfs:comment "Stores companies records."@en ;
+    skos:altLabel "companies" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:primaryKey "hs_object_id" ;
+    demogrouplan:sourceSystem "hubspot (HubSpot)" ;
+    demogrouplan:sourceTable "hubspot.crm.companies" .
+
+demogrouplan:Contact a owl:Class ;
+    rdfs:label "Contact"@en ;
+    rdfs:comment "Stores contact records."@en ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:primaryKey "Id" ;
+    demogrouplan:sourceSystem "sfdc (Salesforce)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Contact" .
+
+demogrouplan:Opportunity a owl:Class ;
+    rdfs:label "Opportunity"@en ;
+    rdfs:comment "Stores opportunity records."@en ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:primaryKey "Id" ;
+    demogrouplan:sourceSystem "sfdc (Salesforce)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Opportunity" .
+
+demogrouplan:Bill a owl:Class ;
+    rdfs:label "Bill"@en ;
+    rdfs:comment "Stores bills records."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass demogrouplan:Patient ;
+            owl:onProperty demogrouplan:billPatient ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    skos:altLabel "bills" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:primaryKey "bill_id" ;
+    demogrouplan:sourceSystem "hospital (SQLite)" ;
+    demogrouplan:sourceTable "hospital.main.bills" .
+
+demogrouplan:Deal a owl:Class ;
+    rdfs:label "Deal"@en ;
+    rdfs:comment "Stores deals records."@en ;
+    skos:altLabel "deals" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:primaryKey "hs_object_id" ;
+    demogrouplan:sourceSystem "hubspot (HubSpot)" ;
+    demogrouplan:sourceTable "hubspot.crm.deals" .
+
+demogrouplan:Admission a owl:Class ;
+    rdfs:label "Admission"@en ;
+    rdfs:comment "Stores admissions records."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass demogrouplan:Patient ;
+            owl:onProperty demogrouplan:admissionPatient ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    skos:altLabel "admissions" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:primaryKey "adm_id" ;
+    demogrouplan:sourceSystem "hospital (SQLite)" ;
+    demogrouplan:sourceTable "hospital.main.admissions" .
+
+demogrouplan:Patient a owl:Class ;
+    rdfs:label "Patient"@en ;
+    rdfs:comment "One row per patient registered at the hospital, identified by UHID."@en ;
+    skos:altLabel "patients" ;
+    demogrouplan:classification "PII" ;
+    demogrouplan:descriptionSource "curated" ;
+    demogrouplan:primaryKey "pat_id" ;
+    demogrouplan:sourceSystem "hospital (SQLite)" ;
+    demogrouplan:sourceTable "hospital.main.patients" ;
+    demogrouplan:tag "core",
+        "golden-record" .
+
+demogrouplan:HubspotContact a owl:Class ;
+    rdfs:label "Contact"@en ;
+    rdfs:comment "Stores contacts records."@en ;
+    skos:altLabel "contacts" ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:primaryKey "hs_object_id" ;
+    demogrouplan:sourceSystem "hubspot (HubSpot)" ;
+    demogrouplan:sourceTable "hubspot.crm.contacts" .
+
+demogrouplan:Account a owl:Class ;
+    rdfs:label "Account"@en ;
+    rdfs:comment "Stores account records."@en ;
+    demogrouplan:descriptionSource "heuristic" ;
+    demogrouplan:primaryKey "Id" ;
+    demogrouplan:sourceSystem "sfdc (Salesforce)" ;
+    demogrouplan:sourceTable "sfdc.sobjects.Account" .
+

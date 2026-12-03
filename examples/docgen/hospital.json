@@ -1,0 +1,1517 @@
+{
+  "schema_format_version": "1.0",
+  "source_type": "sqlite",
+  "database": "hospital.db",
+  "server_version": "3.45.1",
+  "default_namespace": "main",
+  "extracted_at": "2026-11-13T13:29:07.967604Z",
+  "namespaces": [
+    {
+      "name": "main",
+      "tables": [
+        {
+          "name": "admissions",
+          "comment": null,
+          "columns": [
+            {
+              "name": "adm_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "pat_id",
+              "ordinal": 2,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "doc_id",
+              "ordinal": 3,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "dept_id",
+              "ordinal": 4,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "ward_no",
+              "ordinal": 5,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "bed_no",
+              "ordinal": 6,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "adm_dt",
+              "ordinal": 7,
+              "data_type": "TIMESTAMP",
+              "generic_type": "DATETIME",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "dis_dt",
+              "ordinal": 8,
+              "data_type": "TIMESTAMP",
+              "generic_type": "DATETIME",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "adm_type_cd",
+              "ordinal": 9,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "prim_dx_icd",
+              "ordinal": 10,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "status_cd",
+              "ordinal": 11,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "adm_id"
+          ],
+          "primary_key_name": null,
+          "foreign_keys": [
+            {
+              "name": null,
+              "columns": [
+                "doc_id"
+              ],
+              "referred_schema": "main",
+              "referred_table": "doctors",
+              "referred_columns": [
+                "doc_id"
+              ],
+              "on_delete": null,
+              "on_update": null
+            },
+            {
+              "name": null,
+              "columns": [
+                "pat_id"
+              ],
+              "referred_schema": "main",
+              "referred_table": "patients",
+              "referred_columns": [
+                "pat_id"
+              ],
+              "on_delete": null,
+              "on_update": null
+            }
+          ],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "extras": {}
+        },
+        {
+          "name": "audit_log",
+          "comment": null,
+          "columns": [
+            {
+              "name": "log_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "usr_id",
+              "ordinal": 2,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "action_cd",
+              "ordinal": 3,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "entity_nm",
+              "ordinal": 4,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "entity_key",
+              "ordinal": 5,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "log_ts",
+              "ordinal": 6,
+              "data_type": "TIMESTAMP",
+              "generic_type": "DATETIME",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "log_id"
+          ],
+          "primary_key_name": null,
+          "foreign_keys": [],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "extras": {}
+        },
+        {
+          "name": "bill_items",
+          "comment": null,
+          "columns": [
+            {
+              "name": "bill_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "line_no",
+              "ordinal": 2,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "svc_cd",
+              "ordinal": 3,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "qty",
+              "ordinal": 4,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "unit_price",
+              "ordinal": 5,
+              "data_type": "NUMERIC(10, 2)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "line_amt",
+              "ordinal": 6,
+              "data_type": "NUMERIC(12, 2)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "bill_id",
+            "line_no"
+          ],
+          "primary_key_name": null,
+          "foreign_keys": [
+            {
+              "name": null,
+              "columns": [
+                "bill_id"
+              ],
+              "referred_schema": "main",
+              "referred_table": "bills",
+              "referred_columns": [
+                "bill_id"
+              ],
+              "on_delete": null,
+              "on_update": null
+            }
+          ],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "extras": {}
+        },
+        {
+          "name": "bills",
+          "comment": null,
+          "columns": [
+            {
+              "name": "bill_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "adm_id",
+              "ordinal": 2,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "pat_id",
+              "ordinal": 3,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "bill_dt",
+              "ordinal": 4,
+              "data_type": "DATE",
+              "generic_type": "DATE",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "gross_amt",
+              "ordinal": 5,
+              "data_type": "NUMERIC(12, 2)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "disc_amt",
+              "ordinal": 6,
+              "data_type": "NUMERIC(12, 2)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "net_amt",
+              "ordinal": 7,
+              "data_type": "NUMERIC(12, 2)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "payer_cd",
+              "ordinal": 8,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "ins_policy_no",
+              "ordinal": 9,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "bill_id"
+          ],
+          "primary_key_name": null,
+          "foreign_keys": [],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "extras": {}
+        },
+        {
+          "name": "departments",
+          "comment": null,
+          "columns": [
+            {
+              "name": "dept_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "dept_nm",
+              "ordinal": 2,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "floor_no",
+              "ordinal": 3,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "hod_emp_id",
+              "ordinal": 4,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "dept_id"
+          ],
+          "primary_key_name": null,
+          "foreign_keys": [],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "extras": {}
+        },
+        {
+          "name": "doctors",
+          "comment": null,
+          "columns": [
+            {
+              "name": "doc_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "emp_id",
+              "ordinal": 2,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "spec_cd",
+              "ordinal": 3,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "reg_no",
+              "ordinal": 4,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "consult_fee",
+              "ordinal": 5,
+              "data_type": "NUMERIC(10, 2)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "doc_id"
+          ],
+          "primary_key_name": null,
+          "foreign_keys": [
+            {
+              "name": null,
+              "columns": [
+                "emp_id"
+              ],
+              "referred_schema": "main",
+              "referred_table": "employees",
+              "referred_columns": [
+                "emp_id"
+              ],
+              "on_delete": null,
+              "on_update": null
+            }
+          ],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "extras": {}
+        },
+        {
+          "name": "employees",
+          "comment": null,
+          "columns": [
+            {
+              "name": "emp_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "fname",
+              "ordinal": 2,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "lname",
+              "ordinal": 3,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "dept_id",
+              "ordinal": 4,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "desig_cd",
+              "ordinal": 5,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "join_dt",
+              "ordinal": 6,
+              "data_type": "DATE",
+              "generic_type": "DATE",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "mob_no",
+              "ordinal": 7,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "email",
+              "ordinal": 8,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "is_active",
+              "ordinal": 9,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": "1",
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "emp_id"
+          ],
+          "primary_key_name": null,
+          "foreign_keys": [
+            {
+              "name": null,
+              "columns": [
+                "dept_id"
+              ],
+              "referred_schema": "main",
+              "referred_table": "departments",
+              "referred_columns": [
+                "dept_id"
+              ],
+              "on_delete": null,
+              "on_update": null
+            }
+          ],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "extras": {}
+        },
+        {
+          "name": "lab_orders",
+          "comment": null,
+          "columns": [
+            {
+              "name": "order_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "adm_id",
+              "ordinal": 2,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "visit_id",
+              "ordinal": 3,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "test_cd",
+              "ordinal": 4,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "ordered_by",
+              "ordinal": 5,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "order_ts",
+              "ordinal": 6,
+              "data_type": "TIMESTAMP",
+              "generic_type": "DATETIME",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "priority_flg",
+              "ordinal": 7,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "order_id"
+          ],
+          "primary_key_name": null,
+          "foreign_keys": [
+            {
+              "name": null,
+              "columns": [
+                "adm_id"
+              ],
+              "referred_schema": "main",
+              "referred_table": "admissions",
+              "referred_columns": [
+                "adm_id"
+              ],
+              "on_delete": null,
+              "on_update": null
+            }
+          ],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "extras": {}
+        },
+        {
+          "name": "lab_results",
+          "comment": null,
+          "columns": [
+            {
+              "name": "result_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "order_id",
+              "ordinal": 2,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "param_nm",
+              "ordinal": 3,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "result_val",
+              "ordinal": 4,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "uom",
+              "ordinal": 5,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "ref_range",
+              "ordinal": 6,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "abnormal_flg",
+              "ordinal": 7,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "result_ts",
+              "ordinal": 8,
+              "data_type": "TIMESTAMP",
+              "generic_type": "DATETIME",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "result_id"
+          ],
+          "primary_key_name": null,
+          "foreign_keys": [
+            {
+              "name": null,
+              "columns": [
+                "order_id"
+              ],
+              "referred_schema": "main",
+              "referred_table": "lab_orders",
+              "referred_columns": [
+                "order_id"
+              ],
+              "on_delete": "CASCADE",
+              "on_update": null
+            }
+          ],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "extras": {}
+        },
+        {
+          "name": "opd_visits",
+          "comment": null,
+          "columns": [
+            {
+              "name": "visit_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "pat_id",
+              "ordinal": 2,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "doc_id",
+              "ordinal": 3,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "visit_dt",
+              "ordinal": 4,
+              "data_type": "TIMESTAMP",
+              "generic_type": "DATETIME",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "chief_complaint",
+              "ordinal": 5,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "followup_dt",
+              "ordinal": 6,
+              "data_type": "DATE",
+              "generic_type": "DATE",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "visit_id"
+          ],
+          "primary_key_name": null,
+          "foreign_keys": [],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "extras": {}
+        },
+        {
+          "name": "patients",
+          "comment": null,
+          "columns": [
+            {
+              "name": "pat_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "uhid",
+              "ordinal": 2,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "fname",
+              "ordinal": 3,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "lname",
+              "ordinal": 4,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "dob",
+              "ordinal": 5,
+              "data_type": "DATE",
+              "generic_type": "DATE",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "gender",
+              "ordinal": 6,
+              "data_type": "CHAR(1)",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "mob_no",
+              "ordinal": 7,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "addr_line1",
+              "ordinal": 8,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "city",
+              "ordinal": 9,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "pincode",
+              "ordinal": 10,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "blood_grp",
+              "ordinal": 11,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "created_at",
+              "ordinal": 12,
+              "data_type": "TIMESTAMP",
+              "generic_type": "DATETIME",
+              "nullable": true,
+              "default": "CURRENT_TIMESTAMP",
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "pat_id"
+          ],
+          "primary_key_name": null,
+          "foreign_keys": [],
+          "indexes": [],
+          "unique_constraints": [
+            {
+              "name": null,
+              "columns": [
+                "uhid"
+              ]
+            }
+          ],
+          "check_constraints": [],
+          "extras": {}
+        },
+        {
+          "name": "payments",
+          "comment": null,
+          "columns": [
+            {
+              "name": "pmt_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "bill_id",
+              "ordinal": 2,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "pmt_dt",
+              "ordinal": 3,
+              "data_type": "TIMESTAMP",
+              "generic_type": "DATETIME",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "pmt_mode_cd",
+              "ordinal": 4,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "amt",
+              "ordinal": 5,
+              "data_type": "NUMERIC(12, 2)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "txn_ref",
+              "ordinal": 6,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "pmt_id"
+          ],
+          "primary_key_name": null,
+          "foreign_keys": [],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "extras": {}
+        },
+        {
+          "name": "pharmacy_items",
+          "comment": null,
+          "columns": [
+            {
+              "name": "item_cd",
+              "ordinal": 1,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "item_nm",
+              "ordinal": 2,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "generic_nm",
+              "ordinal": 3,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "form_cd",
+              "ordinal": 4,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "mrp",
+              "ordinal": 5,
+              "data_type": "NUMERIC(10, 2)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "reorder_lvl",
+              "ordinal": 6,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "item_cd"
+          ],
+          "primary_key_name": null,
+          "foreign_keys": [],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "extras": {}
+        },
+        {
+          "name": "prescriptions",
+          "comment": null,
+          "columns": [
+            {
+              "name": "rx_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "visit_id",
+              "ordinal": 2,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "adm_id",
+              "ordinal": 3,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "item_cd",
+              "ordinal": 4,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "dosage",
+              "ordinal": 5,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "freq",
+              "ordinal": 6,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "duration_days",
+              "ordinal": 7,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "rx_id"
+          ],
+          "primary_key_name": null,
+          "foreign_keys": [],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "extras": {}
+        }
+      ],
+      "views": [
+        {
+          "name": "v_current_inpatients",
+          "materialized": false,
+          "columns": [
+            {
+              "name": "adm_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "uhid",
+              "ordinal": 2,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "fname",
+              "ordinal": 3,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "ward_no",
+              "ordinal": 4,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            },
+            {
+              "name": "bed_no",
+              "ordinal": 5,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "extras": {}
+            }
+          ],
+          "definition": null
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,115 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix cdp:  <https://example.org/cdp#> .
+@prefix hc:   <https://example.org/cdp/healthcare#> .
+@prefix fhir: <http://hl7.org/fhir/> .
+
+<https://example.org/cdp/hospital> a owl:Ontology ;
+    dcterms:title "Sample CDP Ontology - Hospital business unit"@en ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:comment "Synthetic sample used to demonstrate the viewer: platform core plus a healthcare module."@en .
+
+# ---------- annotation properties used as a data dictionary
+cdp:sourceTable  a owl:AnnotationProperty ; rdfs:label "source table" .
+cdp:sourceColumn a owl:AnnotationProperty ; rdfs:label "source column" .
+cdp:semanticType a owl:AnnotationProperty ; rdfs:label "semantic type" .
+cdp:sensitivity  a owl:AnnotationProperty ; rdfs:label "sensitivity" .
+cdp:fillRate     a owl:AnnotationProperty ; rdfs:label "fill rate" .
+cdp:codeList     a owl:AnnotationProperty ; rdfs:label "code list" .
+
+# ---------- platform core
+cdp:Tenant a owl:Class ; rdfs:label "Tenant"@en ; rdfs:comment "A Resulticks customer account."@en .
+cdp:Brand a owl:Class ; rdfs:label "Brand"@en ; rdfs:comment "A brand operated by a tenant."@en .
+cdp:CDPRecord a owl:Class ; rdfs:label "CDP Record"@en ; rdfs:comment "Any record held in the customer data platform."@en .
+cdp:ParentRecord a owl:Class ; rdfs:subClassOf cdp:CDPRecord ; rdfs:label "Parent Record"@en .
+cdp:ChildRecord a owl:Class ; rdfs:subClassOf cdp:CDPRecord ; rdfs:label "Child Record"@en ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty cdp:hasParent ; owl:someValuesFrom cdp:ParentRecord ] .
+cdp:Customer a owl:Class ; rdfs:subClassOf cdp:ParentRecord ; rdfs:label "Customer"@en ;
+    rdfs:comment "A resolved person known to the CDP."@en .
+cdp:ContactPoint a owl:Class ; rdfs:subClassOf cdp:ChildRecord ; rdfs:label "Contact Point"@en .
+cdp:ChannelConsent a owl:Class ; rdfs:subClassOf cdp:ChildRecord ; rdfs:label "Channel Consent"@en .
+
+cdp:belongsToTenant a owl:ObjectProperty ; rdfs:label "belongs to tenant" ; rdfs:domain cdp:CDPRecord ; rdfs:range cdp:Tenant .
+cdp:ofBrand a owl:ObjectProperty ; rdfs:label "of brand" ; rdfs:domain cdp:CDPRecord ; rdfs:range cdp:Brand .
+cdp:ownedBy a owl:ObjectProperty ; rdfs:label "owned by" ; rdfs:domain cdp:Brand ; rdfs:range cdp:Tenant .
+cdp:hasParent a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:label "has parent" ; rdfs:domain cdp:ChildRecord ; rdfs:range cdp:ParentRecord .
+cdp:hasContactPoint a owl:ObjectProperty ; rdfs:label "has contact point" ; rdfs:domain cdp:Customer ; rdfs:range cdp:ContactPoint ;
+    owl:inverseOf cdp:contactPointOf .
+
+cdp:recordId a owl:DatatypeProperty ; rdfs:label "record id" ; rdfs:domain cdp:CDPRecord ; rdfs:range xsd:string ;
+    cdp:sourceColumn "RowKey" ; cdp:semanticType "identifier" ; cdp:sensitivity "internal" ; cdp:fillRate "1.00"^^xsd:decimal .
+cdp:email a owl:DatatypeProperty ; rdfs:label "email" ; rdfs:domain cdp:ContactPoint ; rdfs:range xsd:string ;
+    cdp:sourceColumn "Email_s" ; cdp:semanticType "email" ; cdp:sensitivity "PII" ; cdp:fillRate "0.62"^^xsd:decimal .
+cdp:mobile a owl:DatatypeProperty ; rdfs:label "mobile" ; rdfs:domain cdp:ContactPoint ; rdfs:range xsd:string ;
+    cdp:sourceColumn "Mobile_s" ; cdp:semanticType "phone" ; cdp:sensitivity "PII" ; cdp:fillRate "0.91"^^xsd:decimal .
+cdp:consentChannel a owl:DatatypeProperty ; rdfs:label "consent channel" ; rdfs:domain cdp:ChannelConsent ; rdfs:range xsd:string ;
+    cdp:sourceColumn "Channel_s" ; cdp:codeList cdp:ChannelScheme .
+
+cdp:ChannelScheme a skos:ConceptScheme ; skos:prefLabel "Channels"@en .
+cdp:chEmail a skos:Concept ; skos:prefLabel "Email"@en ; skos:notation "EM" ; skos:inScheme cdp:ChannelScheme .
+cdp:chSMS a skos:Concept ; skos:prefLabel "SMS"@en ; skos:notation "SM" ; skos:inScheme cdp:ChannelScheme .
+cdp:chWhatsApp a skos:Concept ; skos:prefLabel "WhatsApp"@en ; skos:notation "WA" ; skos:inScheme cdp:ChannelScheme ;
+    skos:broader cdp:chSMS .
+
+cdp:tenant_b9B a owl:NamedIndividual , cdp:Tenant ; rdfs:label "Hospital tenant (b9B)" .
+cdp:brand_HOSP a owl:NamedIndividual , cdp:Brand ; rdfs:label "Hospital brand" ; cdp:ownedBy cdp:tenant_b9B .
+
+# ---------- healthcare module
+hc:Patient a owl:Class ; rdfs:subClassOf cdp:Customer ; rdfs:label "Patient"@en ;
+    rdfs:comment "A person registered with the hospital (UHID)."@en ; skos:closeMatch fhir:Patient .
+hc:Facility a owl:Class ; rdfs:subClassOf cdp:ParentRecord ; rdfs:label "Facility"@en ; skos:closeMatch fhir:Location .
+hc:Practitioner a owl:Class ; rdfs:subClassOf cdp:ParentRecord ; rdfs:label "Practitioner"@en ; skos:closeMatch fhir:Practitioner .
+hc:Specialty a owl:Class ; rdfs:label "Specialty"@en .
+hc:Encounter a owl:Class ; rdfs:subClassOf cdp:ChildRecord ; rdfs:label "Encounter"@en ; skos:closeMatch fhir:Encounter ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty hc:encounterOf ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass hc:Patient ] .
+hc:OutpatientEncounter a owl:Class ; rdfs:subClassOf hc:Encounter ; rdfs:label "Outpatient Encounter"@en .
+hc:InpatientEncounter a owl:Class ; rdfs:subClassOf hc:Encounter ; rdfs:label "Inpatient Encounter"@en ;
+    owl:disjointWith hc:OutpatientEncounter .
+hc:EmergencyEncounter a owl:Class ; rdfs:subClassOf hc:Encounter ; rdfs:label "Emergency Encounter"@en .
+hc:Appointment a owl:Class ; rdfs:subClassOf cdp:ChildRecord ; rdfs:label "Appointment"@en ; skos:closeMatch fhir:Appointment .
+hc:Bill a owl:Class ; rdfs:subClassOf cdp:ChildRecord ; rdfs:label "Bill"@en ; skos:closeMatch fhir:ChargeItem .
+hc:BillLineItem a owl:Class ; rdfs:subClassOf cdp:ChildRecord ; rdfs:label "Bill Line Item"@en ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty hc:partOfBill ; owl:allValuesFrom hc:Bill ] .
+hc:Payer a owl:Class ; rdfs:label "Payer"@en ; skos:closeMatch fhir:Coverage .
+hc:LabOrder a owl:Class ; rdfs:subClassOf cdp:ChildRecord ; rdfs:label "Lab Order"@en .
+hc:LabResult a owl:Class ; rdfs:subClassOf cdp:ChildRecord ; rdfs:label "Lab Result"@en ; skos:closeMatch fhir:Observation .
+
+hc:encounterOf a owl:ObjectProperty ; rdfs:label "encounter of" ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( hc:Encounter hc:Appointment ) ] ; rdfs:range hc:Patient .
+hc:atFacility a owl:ObjectProperty ; rdfs:label "at facility" ; rdfs:domain hc:Encounter ; rdfs:range hc:Facility .
+hc:attendedBy a owl:ObjectProperty ; rdfs:label "attended by" ; rdfs:domain hc:Encounter ; rdfs:range hc:Practitioner .
+hc:hasSpecialty a owl:ObjectProperty ; rdfs:label "has specialty" ; rdfs:domain hc:Practitioner ; rdfs:range hc:Specialty .
+hc:billFor a owl:ObjectProperty ; rdfs:label "bill for" ; rdfs:domain hc:Bill ; rdfs:range hc:Encounter .
+hc:partOfBill a owl:ObjectProperty ; rdfs:label "part of bill" ; rdfs:domain hc:BillLineItem ; rdfs:range hc:Bill .
+hc:paidBy a owl:ObjectProperty ; rdfs:label "paid by" ; rdfs:domain hc:Bill ; rdfs:range hc:Payer .
+hc:orderedDuring a owl:ObjectProperty ; rdfs:label "ordered during" ; rdfs:domain hc:LabOrder ; rdfs:range hc:Encounter .
+hc:resultOf a owl:ObjectProperty ; rdfs:label "result of" ; rdfs:domain hc:LabResult ; rdfs:range hc:LabOrder .
+
+hc:uhid a owl:DatatypeProperty ; rdfs:label "UHID" ; rdfs:domain hc:Patient ; rdfs:range xsd:string ;
+    rdfs:comment "Unique hospital ID."@en ; cdp:sourceTable "Hospital/Parent_CIHMaster" ; cdp:sourceColumn "UHID_s" ;
+    cdp:semanticType "identifier" ; cdp:sensitivity "PII" ; cdp:fillRate "0.99"^^xsd:decimal .
+hc:dateOfBirth a owl:DatatypeProperty ; rdfs:label "date of birth" ; rdfs:domain hc:Patient ; rdfs:range xsd:date ;
+    cdp:sourceTable "Hospital/Parent_CIHMaster" ; cdp:sourceColumn "DOB_dt" ; cdp:semanticType "birth date" ;
+    cdp:sensitivity "PII" ; cdp:fillRate "0.87"^^xsd:decimal .
+hc:gender a owl:DatatypeProperty ; rdfs:label "gender" ; rdfs:domain hc:Patient ; rdfs:range xsd:string ;
+    cdp:sourceTable "Hospital/Parent_CIHMaster" ; cdp:sourceColumn "Gender_s" ; cdp:sensitivity "quasi-identifier" ;
+    cdp:fillRate "0.95"^^xsd:decimal ; cdp:codeList hc:GenderScheme .
+hc:admissionDate a owl:DatatypeProperty ; rdfs:label "admission date" ; rdfs:domain hc:InpatientEncounter ; rdfs:range xsd:dateTime ;
+    cdp:sourceTable "Hospital/Child_ADT" ; cdp:sourceColumn "AdmDt_dt" ; cdp:fillRate "1.00"^^xsd:decimal .
+hc:dischargeDate a owl:DatatypeProperty ; rdfs:label "discharge date" ; rdfs:domain hc:InpatientEncounter ; rdfs:range xsd:dateTime ;
+    cdp:sourceTable "Hospital/Child_ADT" ; cdp:sourceColumn "DisDt_dt" ; cdp:fillRate "0.74"^^xsd:decimal .
+hc:netAmount a owl:DatatypeProperty ; rdfs:label "net amount" ; rdfs:domain hc:Bill ; rdfs:range xsd:decimal ;
+    cdp:sourceTable "Hospital/Child_Billing" ; cdp:sourceColumn "NetAmt_d" ; cdp:sensitivity "financial" ; cdp:fillRate "1.00"^^xsd:decimal .
+hc:testCode a owl:DatatypeProperty ; rdfs:label "test code" ; rdfs:domain hc:LabOrder ; rdfs:range xsd:string ;
+    cdp:sourceTable "Hospital/Child_Lab" ; cdp:sourceColumn "TestCd_s" ; cdp:fillRate "1.00"^^xsd:decimal .
+hc:resultValue a owl:DatatypeProperty ; rdfs:label "result value" ; rdfs:domain hc:LabResult ; rdfs:range xsd:string ;
+    cdp:sourceTable "Hospital/Child_Lab" ; cdp:sourceColumn "ResultVal_s" ; cdp:sensitivity "health" ; cdp:fillRate "0.97"^^xsd:decimal .
+
+hc:GenderScheme a skos:ConceptScheme ; skos:prefLabel "Gender codes"@en .
+hc:genderM a skos:Concept ; skos:prefLabel "Male"@en ; skos:notation "M" ; skos:inScheme hc:GenderScheme .
+hc:genderF a skos:Concept ; skos:prefLabel "Female"@en ; skos:notation "F" ; skos:inScheme hc:GenderScheme .
+hc:genderO a skos:Concept ; skos:prefLabel "Other"@en ; skos:notation "O" ; skos:inScheme hc:GenderScheme .

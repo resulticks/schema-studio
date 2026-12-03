@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schema-studio"
+version = "1.2.0"
+description = "Extract database and CRM schemas, document them with an LLM, build an OWL ontology and explore it as a graph"
+authors = [{ name = "Mani Gopalaratnam" }]
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.scripts]
+schema-studio = "studio.__main__:main"
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+include = ["studio*", "extractor*", "docgen*", "ontoview*"]
+
+[tool.setuptools.package-data]
+extractor = ["static/**/*"]
+ontoview = ["assets/*"]
+
+[tool.ruff]
+line-length = 120

@@ -1,0 +1,1653 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:demogrouplan="https://example.org/ontology/demogrouplan#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/demogrouplan#tag">
+    <rdfs:label xml:lang="en">tag</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#patientFirstName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">First Name</rdfs:label>
+    <rdfs:comment xml:lang="en">First Name of the patient.</rdfs:comment>
+    <skos:altLabel>fname</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.patients</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>fname</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TEXT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:sensitivity>direct_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#opportunityAccount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Opportunity"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#Account"/>
+    <rdfs:label xml:lang="en">has account</rdfs:label>
+    <rdfs:comment xml:lang="en">Each opportunity refers to at most one account (via AccountId).</rdfs:comment>
+    <demogrouplan:sourceTable>sfdc.sobjects.Opportunity</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>AccountId</demogrouplan:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#cardAccountStatusCode">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#CardAccount"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Status Code</rdfs:label>
+    <rdfs:comment xml:lang="en">Classification of the card account: status code.</rdfs:comment>
+    <skos:altLabel>status_cd</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.card_accounts</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>status_cd</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>VARCHAR</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#billAdmissionID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Bill"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Admission ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related admission record.</rdfs:comment>
+    <skos:altLabel>adm_id</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.bills</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>adm_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>INTEGER</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#billDiscountAmount">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Bill"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Discount Amount</rdfs:label>
+    <rdfs:comment xml:lang="en">Monetary value: discount amount for the bill.</rdfs:comment>
+    <skos:altLabel>disc_amt</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.bills</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>disc_amt</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>NUMERIC(12, 2)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#offerOfferID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Offer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Offer ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the offer record.</rdfs:comment>
+    <skos:altLabel>offer_id</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.offers</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>offer_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>INTEGER</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#companyAnnualRevenue">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Company"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Annual Revenue</rdfs:label>
+    <rdfs:comment xml:lang="en">Annualrevenue of the company.</rdfs:comment>
+    <skos:altLabel>annualrevenue</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.companies</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>annualrevenue</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>number</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#admissionWardNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Ward Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Ward Number recorded for the admission.</rdfs:comment>
+    <skos:altLabel>ward_no</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.admissions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>ward_no</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TEXT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#accountOwnerID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Owner ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Identifier of the owner associated with this account.</rdfs:comment>
+    <skos:altLabel>OwnerId</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Account</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>OwnerId</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>reference</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/demogrouplan#primaryKey">
+    <rdfs:label xml:lang="en">primary key</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#patientGender">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Gender</rdfs:label>
+    <rdfs:comment xml:lang="en">M, F or O.</rdfs:comment>
+    <skos:altLabel>gender</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.patients</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>gender</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>CHAR(1)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>quasi_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>curated</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#doctorRegNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Doctor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Reg Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Reg Number recorded for the doctor.</rdfs:comment>
+    <skos:altLabel>reg_no</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.doctors</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>reg_no</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TEXT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#transactionMerchantName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Transaction"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Merchant Name</rdfs:label>
+    <rdfs:comment xml:lang="en">Merchant Name of the transaction.</rdfs:comment>
+    <skos:altLabel>merchant_nm</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.transactions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>merchant_nm</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>VARCHAR</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>direct_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#cardAccountOpenDate">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#CardAccount"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:label xml:lang="en">Open Date</rdfs:label>
+    <rdfs:comment xml:lang="en">Open Date for the card account.</rdfs:comment>
+    <skos:altLabel>open_dt</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.card_accounts</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>open_dt</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>DATE</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#invoiceTotal">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Invoice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Total</rdfs:label>
+    <rdfs:comment xml:lang="en">Invoice total including GST, in the account currency.</rdfs:comment>
+    <skos:altLabel>Total__c</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Invoice__c</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Total__c</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>currency(16,2)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>source</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#admissionPatientID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Patient ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related patient record.</rdfs:comment>
+    <skos:altLabel>pat_id</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.admissions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>pat_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>INTEGER</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#doctorDocumentID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Doctor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Document ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the doctor record.</rdfs:comment>
+    <skos:altLabel>doc_id</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.doctors</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>doc_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>INTEGER</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#admissionDoctorID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Doctor ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related doctor record.</rdfs:comment>
+    <skos:altLabel>doc_id</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.admissions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>doc_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>INTEGER</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#invoiceStatus">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Invoice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Status</rdfs:label>
+    <rdfs:comment xml:lang="en">Status C of the invoice c.</rdfs:comment>
+    <skos:altLabel>Status__c</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Invoice__c</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Status__c</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>picklist(255)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+    <demogrouplan:allowedValue>Draft</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>Sent</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>Paid</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>Void</demogrouplan:allowedValue>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#dealDealStage">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Deal"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Deal Stage</rdfs:label>
+    <rdfs:comment xml:lang="en">Dealstage of the deal.</rdfs:comment>
+    <skos:altLabel>dealstage</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.deals</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>dealstage</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>enumeration (select)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+    <demogrouplan:allowedValue>appointment_scheduled</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>qualified_to_buy</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>closed_won</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>closed_lost</demogrouplan:allowedValue>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#billNetAmount">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Bill"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Net Amount</rdfs:label>
+    <rdfs:comment xml:lang="en">Monetary value: net amount for the bill.</rdfs:comment>
+    <skos:altLabel>net_amt</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.bills</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>net_amt</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>NUMERIC(12, 2)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#accountAccountType">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Account Type</rdfs:label>
+    <rdfs:comment xml:lang="en">Type of the account.</rdfs:comment>
+    <skos:altLabel>Type</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Account</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Type</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>picklist(255)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+    <demogrouplan:allowedValue>Customer</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>Partner</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>Prospect</demogrouplan:allowedValue>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#companyCompanyDomainName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Company"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Company domain name</rdfs:label>
+    <rdfs:comment xml:lang="en">Domain of the company.</rdfs:comment>
+    <skos:altLabel>domain</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.companies</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>domain</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>string</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>direct_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#opportunityAccountID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Opportunity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Account ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related account record.</rdfs:comment>
+    <skos:altLabel>AccountId</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Opportunity</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>AccountId</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>reference</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#billAdmission">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Bill"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#Admission"/>
+    <rdfs:label xml:lang="en">has admission</rdfs:label>
+    <rdfs:comment xml:lang="en">Each bill refers to at most one admission (via adm_id).</rdfs:comment>
+    <demogrouplan:sourceTable>hospital.main.bills</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>adm_id</demogrouplan:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#patientCity">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">City</rdfs:label>
+    <rdfs:comment xml:lang="en">City of the patient.</rdfs:comment>
+    <skos:altLabel>city</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.patients</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>city</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TEXT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#patientUHID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">UHID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique hospital ID printed on the patient card.</rdfs:comment>
+    <skos:altLabel>uhid</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.patients</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>uhid</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TEXT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:sensitivity>direct_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>curated</demogrouplan:descriptionSource>
+    <demogrouplan:classification>PII</demogrouplan:classification>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#admissionAdmissionDate">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">Admission Date</rdfs:label>
+    <rdfs:comment xml:lang="en">Admission Date for the admission.</rdfs:comment>
+    <skos:altLabel>adm_dt</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.admissions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>adm_dt</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TIMESTAMP</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#patientDateOfBirth">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:label xml:lang="en">Date of Birth</rdfs:label>
+    <rdfs:comment xml:lang="en">Date of birth.</rdfs:comment>
+    <skos:altLabel>dob</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.patients</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>dob</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>DATE</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>direct_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>curated</demogrouplan:descriptionSource>
+    <demogrouplan:classification>PII</demogrouplan:classification>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#offerOfferPropensity">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Offer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <rdfs:label xml:lang="en">Offer Propensity</rdfs:label>
+    <rdfs:comment xml:lang="en">Model score 0-1 that the customer takes the offer.</rdfs:comment>
+    <skos:altLabel>propensity</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.offers</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>propensity</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>DOUBLE</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>curated</demogrouplan:descriptionSource>
+    <demogrouplan:classification>Internal</demogrouplan:classification>
+    <demogrouplan:tag>model-output</demogrouplan:tag>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#opportunityOpportunityID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Opportunity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Opportunity ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the opportunity record.</rdfs:comment>
+    <skos:altLabel>Id</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Opportunity</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>id</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#opportunityProbability">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Opportunity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Probability (%)</rdfs:label>
+    <rdfs:comment xml:lang="en">Probability of the opportunity.</rdfs:comment>
+    <skos:altLabel>Probability</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Opportunity</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Probability</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>percent(3,0)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/demogrouplan#descriptionSource">
+    <rdfs:label xml:lang="en">description source</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#contactEmail">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Contact"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Email</rdfs:label>
+    <rdfs:comment xml:lang="en">Email of the contact.</rdfs:comment>
+    <demogrouplan:sourceTable>sfdc.sobjects.Contact</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Email</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>email(80)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>contact</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#opportunityExpectedMargin">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Opportunity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Expected Margin</rdfs:label>
+    <rdfs:comment xml:lang="en">Expected Margin C of the opportunity.</rdfs:comment>
+    <skos:altLabel>Expected_Margin__c</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Opportunity</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Expected_Margin__c</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>currency(16,2)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#patientCreatedAt">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">Created at</rdfs:label>
+    <rdfs:comment xml:lang="en">Date and time the patient record was created.</rdfs:comment>
+    <skos:altLabel>created_at</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.patients</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>created_at</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TIMESTAMP</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#departmentFloorNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Department"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Floor Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Floor Number recorded for the department.</rdfs:comment>
+    <skos:altLabel>floor_no</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.departments</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>floor_no</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>INTEGER</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#cardAccountHashedAccountNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#CardAccount"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Hashed Account Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Hashed Account Number recorded for the card account.</rdfs:comment>
+    <skos:altLabel>hashed_acct_no</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.card_accounts</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>hashed_acct_no</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>VARCHAR</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:sensitivity>financial</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#hubspotContactLifecycleStage">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#HubspotContact"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Lifecycle Stage</rdfs:label>
+    <rdfs:comment xml:lang="en">Lifecyclestage of the contact.</rdfs:comment>
+    <skos:altLabel>lifecyclestage</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.contacts</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>lifecyclestage</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>enumeration (radio)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+    <demogrouplan:allowedValue>subscriber</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>lead</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>customer</demogrouplan:allowedValue>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#admissionAdmissionID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Admission ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the admission record.</rdfs:comment>
+    <skos:altLabel>adm_id</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.admissions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>adm_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>INTEGER</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#admissionDoctor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Admission"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#Doctor"/>
+    <rdfs:label xml:lang="en">has doctor</rdfs:label>
+    <rdfs:comment xml:lang="en">Each admission refers to at most one doctor (via doc_id).</rdfs:comment>
+    <demogrouplan:sourceTable>hospital.main.admissions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>doc_id</demogrouplan:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#vCurrentInpatientFirstName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#VCurrentInpatient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">First Name</rdfs:label>
+    <rdfs:comment xml:lang="en">First Name of the v current inpatient.</rdfs:comment>
+    <skos:altLabel>fname</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.v_current_inpatients</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>fname</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TEXT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>direct_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#dealCloseDate">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Deal"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">Close Date</rdfs:label>
+    <rdfs:comment xml:lang="en">Closedate of the deal.</rdfs:comment>
+    <skos:altLabel>closedate</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.deals</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>closedate</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>datetime (date)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#dealRecordID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Deal"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Record ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the deal record.</rdfs:comment>
+    <skos:altLabel>hs_object_id</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.deals</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>hs_object_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>number</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#hubspotContactRecordID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#HubspotContact"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Record ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the contact record.</rdfs:comment>
+    <skos:altLabel>hs_object_id</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.contacts</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>hs_object_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>number</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#hubspotContactFirstName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#HubspotContact"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">First Name</rdfs:label>
+    <rdfs:comment xml:lang="en">Firstname of the contact.</rdfs:comment>
+    <skos:altLabel>firstname</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.contacts</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>firstname</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>string</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>direct_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#vCurrentInpatientUHID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#VCurrentInpatient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">UHID</rdfs:label>
+    <rdfs:comment xml:lang="en">UHID of the v current inpatient.</rdfs:comment>
+    <skos:altLabel>uhid</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.v_current_inpatients</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>uhid</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TEXT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#transactionTransactionTimestamp">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Transaction"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">Transaction Timestamp</rdfs:label>
+    <rdfs:comment xml:lang="en">Transaction Timestamp for the transaction.</rdfs:comment>
+    <skos:altLabel>txn_ts</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.transactions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>txn_ts</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TIMESTAMP</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#hubspotContactHospitalUHID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#HubspotContact"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Hospital UHID</rdfs:label>
+    <rdfs:comment xml:lang="en">UHID from the hospital HIS</rdfs:comment>
+    <skos:altLabel>uhid__c</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.contacts</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>uhid__c</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>string</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>source</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#contactFirstName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Contact"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">First Name</rdfs:label>
+    <rdfs:comment xml:lang="en">First Name of the contact.</rdfs:comment>
+    <skos:altLabel>FirstName</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Contact</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>FirstName</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>string(40)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>direct_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#departmentDepartmentName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Department"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Department Name</rdfs:label>
+    <rdfs:comment xml:lang="en">Department Name of the department.</rdfs:comment>
+    <skos:altLabel>dept_nm</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.departments</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>dept_nm</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TEXT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:sensitivity>direct_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#dealAmount">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Deal"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Amount</rdfs:label>
+    <rdfs:comment xml:lang="en">Amount of the deal.</rdfs:comment>
+    <skos:altLabel>amount</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.deals</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>amount</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>number</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#transactionAmount">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Transaction"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Amount</rdfs:label>
+    <rdfs:comment xml:lang="en">Transaction amount in INR.</rdfs:comment>
+    <skos:altLabel>amt</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.transactions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>amt</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>DECIMAL(14,2)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>financial</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>curated</demogrouplan:descriptionSource>
+    <demogrouplan:classification>Financial</demogrouplan:classification>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/demogrouplan#confidence">
+    <rdfs:label xml:lang="en">confidence</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#accountAccountID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Account ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the account record.</rdfs:comment>
+    <skos:altLabel>Id</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Account</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>id</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#transactionMcc">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Transaction"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Mcc</rdfs:label>
+    <rdfs:comment xml:lang="en">Merchant category code (ISO 18245)</rdfs:comment>
+    <skos:altLabel>mcc</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.transactions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>mcc</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>VARCHAR</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>source</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#opportunityStage">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Opportunity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Stage</rdfs:label>
+    <rdfs:comment xml:lang="en">Stage Name of the opportunity.</rdfs:comment>
+    <skos:altLabel>StageName</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Opportunity</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>StageName</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>picklist(255)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+    <demogrouplan:allowedValue>Prospecting</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>Qualification</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>Proposal</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>Negotiation</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>Closed Won</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>Closed Lost</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>On Hold</demogrouplan:allowedValue>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#admissionPrimaryDiagnosisICD">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Primary Diagnosis ICD</rdfs:label>
+    <rdfs:comment xml:lang="en">Primary Diagnosis ICD of the admission.</rdfs:comment>
+    <skos:altLabel>prim_dx_icd</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.admissions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>prim_dx_icd</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TEXT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>health</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#departmentDepartmentID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Department"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Department ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the department record.</rdfs:comment>
+    <skos:altLabel>dept_id</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.departments</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>dept_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>INTEGER</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#accountERPCustomerNo">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">ERP Customer No</rdfs:label>
+    <rdfs:comment xml:lang="en">Customer number in SAP S/4HANA; set by the nightly sync.</rdfs:comment>
+    <skos:altLabel>ERP_Customer_No__c</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Account</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>ERP_Customer_No__c</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>string(20)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>source</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#offerAccount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Offer"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#CardAccount"/>
+    <rdfs:label xml:lang="en">has account</rdfs:label>
+    <rdfs:comment xml:lang="en">Each offer refers to at most one card account (via acct_id).</rdfs:comment>
+    <demogrouplan:sourceTable>cards.cards.offers</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>acct_id</demogrouplan:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#accountIndustry">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Industry</rdfs:label>
+    <rdfs:comment xml:lang="en">Industry of the account.</rdfs:comment>
+    <demogrouplan:sourceTable>sfdc.sobjects.Account</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Industry</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>picklist(255)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+    <demogrouplan:allowedValue>Healthcare</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>Banking</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>Retail</demogrouplan:allowedValue>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#admissionDischargeDate">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">Discharge Date</rdfs:label>
+    <rdfs:comment xml:lang="en">Discharge Date for the admission.</rdfs:comment>
+    <skos:altLabel>dis_dt</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.admissions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>dis_dt</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TIMESTAMP</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#transactionAccountID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Transaction"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#long"/>
+    <rdfs:label xml:lang="en">Account ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related card account record.</rdfs:comment>
+    <skos:altLabel>acct_id</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.transactions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>acct_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>BIGINT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#accountAccountName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Account Name</rdfs:label>
+    <rdfs:comment xml:lang="en">Name of the account.</rdfs:comment>
+    <skos:altLabel>Name</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Account</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Name</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>string(255)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:sensitivity>direct_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#opportunityAmount">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Opportunity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Amount</rdfs:label>
+    <rdfs:comment xml:lang="en">Amount of the opportunity.</rdfs:comment>
+    <demogrouplan:sourceTable>sfdc.sobjects.Opportunity</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Amount</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>currency(18,2)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#membershipMembershipNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Membership"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Membership number</rdfs:label>
+    <rdfs:comment xml:lang="en">Membership Number recorded for the membership.</rdfs:comment>
+    <skos:altLabel>membership_no</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.memberships</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>membership_no</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>string</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#contactEmailOptOut">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Contact"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label xml:lang="en">Email Opt Out</rdfs:label>
+    <rdfs:comment xml:lang="en">Indicates whether the contact has opted out of email.</rdfs:comment>
+    <skos:altLabel>HasOptedOutOfEmail</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Contact</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>HasOptedOutOfEmail</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>boolean</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:sensitivity>contact</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#cardAccountCreditLimit">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#CardAccount"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Credit Limit</rdfs:label>
+    <rdfs:comment xml:lang="en">Credit Limit of the card account.</rdfs:comment>
+    <skos:altLabel>credit_limit</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.card_accounts</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>credit_limit</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>DECIMAL(14,2)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#billGrossAmount">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Bill"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Gross Amount</rdfs:label>
+    <rdfs:comment xml:lang="en">Monetary value: gross amount for the bill.</rdfs:comment>
+    <skos:altLabel>gross_amt</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.bills</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>gross_amt</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>NUMERIC(12, 2)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#companyRecordID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Company"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Record ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the company record.</rdfs:comment>
+    <skos:altLabel>hs_object_id</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.companies</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>hs_object_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>number</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#doctorDepartmentID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Doctor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Department ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related department record.</rdfs:comment>
+    <skos:altLabel>dept_id</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.doctors</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>dept_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>INTEGER</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#companyCompanyName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Company"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Company name</rdfs:label>
+    <rdfs:comment xml:lang="en">Name of the company.</rdfs:comment>
+    <skos:altLabel>name</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.companies</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>name</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>string</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>direct_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#cardAccountAccountID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#CardAccount"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#long"/>
+    <rdfs:label xml:lang="en">Account ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the card account record.</rdfs:comment>
+    <skos:altLabel>acct_id</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.card_accounts</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>acct_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>BIGINT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#transactionTransactionID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Transaction"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#long"/>
+    <rdfs:label xml:lang="en">Transaction ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the transaction record.</rdfs:comment>
+    <skos:altLabel>txn_id</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.transactions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>txn_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>BIGINT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#doctorDepartment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Doctor"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#Department"/>
+    <rdfs:label xml:lang="en">has department</rdfs:label>
+    <rdfs:comment xml:lang="en">Each doctor refers to at most one department (via dept_id).</rdfs:comment>
+    <demogrouplan:sourceTable>hospital.main.doctors</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>dept_id</demogrouplan:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#dealDealName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Deal"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Deal Name</rdfs:label>
+    <rdfs:comment xml:lang="en">Dealname of the deal.</rdfs:comment>
+    <skos:altLabel>dealname</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.deals</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>dealname</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>string</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>direct_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#invoiceInvoiceNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Invoice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Invoice Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Name of the invoice c.</rdfs:comment>
+    <skos:altLabel>Name</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Invoice__c</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Name</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>string(80)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#vCurrentInpatientWardNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#VCurrentInpatient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Ward Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Ward Number recorded for the v current inpatient.</rdfs:comment>
+    <skos:altLabel>ward_no</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.v_current_inpatients</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>ward_no</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TEXT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#admissionBedNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Bed Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Bed Number recorded for the admission.</rdfs:comment>
+    <skos:altLabel>bed_no</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.admissions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>bed_no</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TEXT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#patientPatientID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Patient ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the patient record.</rdfs:comment>
+    <skos:altLabel>pat_id</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.patients</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>pat_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>INTEGER</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#contactAccountID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Contact"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Account ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related account record.</rdfs:comment>
+    <skos:altLabel>AccountId</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Contact</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>AccountId</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>reference</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#hubspotContactEmail">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#HubspotContact"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Email</rdfs:label>
+    <rdfs:comment xml:lang="en">Primary email; used as the CDP match key.</rdfs:comment>
+    <skos:altLabel>email</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.contacts</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>email</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>string</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>contact</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>curated</demogrouplan:descriptionSource>
+    <demogrouplan:tag>match-key</demogrouplan:tag>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#doctorFirstName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Doctor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">First Name</rdfs:label>
+    <rdfs:comment xml:lang="en">First Name of the doctor.</rdfs:comment>
+    <skos:altLabel>fname</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.doctors</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>fname</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TEXT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>direct_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/demogrouplan#domainArea">
+    <rdfs:label xml:lang="en">domain area</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#opportunityCloseDate">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Opportunity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:label xml:lang="en">Close Date</rdfs:label>
+    <rdfs:comment xml:lang="en">Close Date for the opportunity.</rdfs:comment>
+    <skos:altLabel>CloseDate</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Opportunity</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>CloseDate</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>date</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#contactAccount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Contact"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#Account"/>
+    <rdfs:label xml:lang="en">has account</rdfs:label>
+    <rdfs:comment xml:lang="en">Each contact refers to at most one account (via AccountId).</rdfs:comment>
+    <demogrouplan:sourceTable>sfdc.sobjects.Contact</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>AccountId</demogrouplan:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#billBillDate">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Bill"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:label xml:lang="en">Bill Date</rdfs:label>
+    <rdfs:comment xml:lang="en">Bill Date for the bill.</rdfs:comment>
+    <skos:altLabel>bill_dt</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.bills</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>bill_dt</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>DATE</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#invoiceRecordID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Invoice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Record ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the invoice c record.</rdfs:comment>
+    <skos:altLabel>Id</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Invoice__c</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>id</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#membershipTier">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Membership"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Tier</rdfs:label>
+    <rdfs:comment xml:lang="en">Tier of the membership.</rdfs:comment>
+    <skos:altLabel>tier</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.memberships</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>tier</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>enumeration (select)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+    <demogrouplan:allowedValue>silver</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>gold</demogrouplan:allowedValue>
+    <demogrouplan:allowedValue>platinum</demogrouplan:allowedValue>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#patientLastName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Last Name</rdfs:label>
+    <rdfs:comment xml:lang="en">Last Name of the patient.</rdfs:comment>
+    <skos:altLabel>lname</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.patients</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>lname</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>TEXT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>direct_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#billPatientID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Bill"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Patient ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related patient record.</rdfs:comment>
+    <skos:altLabel>pat_id</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.bills</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>pat_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>INTEGER</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#accountParentAccount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Account"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#Account"/>
+    <rdfs:label xml:lang="en">has parent account</rdfs:label>
+    <rdfs:comment xml:lang="en">Each account refers to at most one account (via ParentId).</rdfs:comment>
+    <demogrouplan:sourceTable>sfdc.sobjects.Account</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>ParentId</demogrouplan:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#doctorConsultFee">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Doctor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Consult Fee</rdfs:label>
+    <rdfs:comment xml:lang="en">Monetary value: consult fee for the doctor.</rdfs:comment>
+    <skos:altLabel>consult_fee</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.doctors</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>consult_fee</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>NUMERIC(10, 2)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#membershipRecordID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Membership"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Record ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the membership record.</rdfs:comment>
+    <skos:altLabel>hs_object_id</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.memberships</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>hs_object_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>number</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/demogrouplan#sensitivity">
+    <rdfs:label xml:lang="en">sensitivity</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#cardAccountProductCode">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#CardAccount"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Product Code</rdfs:label>
+    <rdfs:comment xml:lang="en">Classification of the card account: product code.</rdfs:comment>
+    <skos:altLabel>product_cd</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.card_accounts</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>product_cd</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>VARCHAR</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#accountAnnualRevenue">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Annual Revenue</rdfs:label>
+    <rdfs:comment xml:lang="en">Annual Revenue of the account.</rdfs:comment>
+    <skos:altLabel>AnnualRevenue</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Account</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>AnnualRevenue</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>currency(18,0)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/demogrouplan#isView">
+    <rdfs:label xml:lang="en">is view</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#contactContactID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Contact"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Contact ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the contact record.</rdfs:comment>
+    <skos:altLabel>Id</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Contact</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>id</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#vCurrentInpatientAdmissionID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#VCurrentInpatient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Admission ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Identifier of the admission associated with this v current inpatient.</rdfs:comment>
+    <skos:altLabel>adm_id</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.v_current_inpatients</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>adm_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>INTEGER</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#transactionAccount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Transaction"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#CardAccount"/>
+    <rdfs:label xml:lang="en">has account</rdfs:label>
+    <rdfs:comment xml:lang="en">Each transaction refers to at most one card account (via acct_id).</rdfs:comment>
+    <demogrouplan:sourceTable>cards.cards.transactions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>acct_id</demogrouplan:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/demogrouplan#nullable">
+    <rdfs:label xml:lang="en">nullable</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#contactLastName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Contact"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Last Name</rdfs:label>
+    <rdfs:comment xml:lang="en">Last Name of the contact.</rdfs:comment>
+    <skos:altLabel>LastName</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Contact</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>LastName</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>string(80)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:sensitivity>direct_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#invoiceAccount">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Invoice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Account</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related account record.</rdfs:comment>
+    <skos:altLabel>Account__c</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Invoice__c</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Account__c</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>reference</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#accountParentAccountID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Parent Account ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related account record.</rdfs:comment>
+    <skos:altLabel>ParentId</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Account</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>ParentId</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>reference</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:Ontology rdf:about="https://example.org/ontology/demogrouplan">
+    <dcterms:title xml:lang="en">demo_group_landscape ontology</dcterms:title>
+    <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-02</dcterms:created>
+    <owl:versionInfo>1.0.0</owl:versionInfo>
+    <dcterms:creator>Mani Gopalaratnam</dcterms:creator>
+    <rdfs:comment xml:lang="en">OWL 2 ontology generated from the multi-source schema of demo_group_landscape (hospital: SQLite, cards: DuckDB, sfdc: Salesforce, hubspot: HubSpot): one class per table, a datatype property per column, an object property per foreign key and a pair of object properties per association. Descriptions by heuristic; domain: hospital, card platform and CRM.</rdfs:comment>
+  </owl:Ontology>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#hubspotContactContactOwner">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#HubspotContact"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Contact owner</rdfs:label>
+    <rdfs:comment xml:lang="en">Identifier of the hubspot owner associated with this contact.</rdfs:comment>
+    <skos:altLabel>hubspot_owner_id</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.contacts</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>hubspot_owner_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>enumeration (select)</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#accountBillingAddress">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Billing Address</rdfs:label>
+    <rdfs:comment xml:lang="en">Billing Address of the account.</rdfs:comment>
+    <skos:altLabel>BillingAddress</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Account</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>BillingAddress</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>address</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>contact</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/demogrouplan#associationLabel">
+    <rdfs:label xml:lang="en">association label</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/demogrouplan#allowedValue">
+    <rdfs:label xml:lang="en">allowed value</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#hubspotContactLastName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#HubspotContact"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Last Name</rdfs:label>
+    <rdfs:comment xml:lang="en">Lastname of the contact.</rdfs:comment>
+    <skos:altLabel>lastname</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.contacts</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>lastname</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>string</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:sensitivity>direct_identifier</demogrouplan:sensitivity>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#offerOfferType">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Offer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Offer Type</rdfs:label>
+    <rdfs:comment xml:lang="en">Classification of the offer: offer type.</rdfs:comment>
+    <skos:altLabel>offer_type</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.offers</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>offer_type</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>VARCHAR</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#offerAccountID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Offer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#long"/>
+    <rdfs:label xml:lang="en">Account ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related card account record.</rdfs:comment>
+    <skos:altLabel>acct_id</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.offers</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>acct_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>BIGINT</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/demogrouplan#classification">
+    <rdfs:label xml:lang="en">classification</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#billBillID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Bill"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Bill ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the bill record.</rdfs:comment>
+    <skos:altLabel>bill_id</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.bills</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>bill_id</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>INTEGER</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/demogrouplan#contactBirthdate">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Contact"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:label xml:lang="en">Birthdate</rdfs:label>
+    <rdfs:comment xml:lang="en">Birthdate of the contact.</rdfs:comment>
+    <demogrouplan:sourceTable>sfdc.sobjects.Contact</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Birthdate</demogrouplan:sourceColumn>
+    <demogrouplan:sourceDataType>date</demogrouplan:sourceDataType>
+    <demogrouplan:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:nullable>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/demogrouplan#sourceDataType">
+    <rdfs:label xml:lang="en">source data type</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/demogrouplan#inferred">
+    <rdfs:label xml:lang="en">inferred</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/demogrouplan#sourceTable">
+    <rdfs:label xml:lang="en">source table</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/demogrouplan#sourceSystem">
+    <rdfs:label xml:lang="en">source system</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/demogrouplan#sourceColumn">
+    <rdfs:label xml:lang="en">source column</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#Transaction">
+    <rdfs:label xml:lang="en">Transaction</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores transactions records.</rdfs:comment>
+    <skos:altLabel>transactions</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.transactions</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>cards (DuckDB)</demogrouplan:sourceSystem>
+    <demogrouplan:primaryKey>txn_id</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#membershipAssociatedWithHubspotContact">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Membership"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#HubspotContact"/>
+    <rdfs:label xml:lang="en">associated with contact</rdfs:label>
+    <rdfs:comment xml:lang="en">A membership can be associated with many contact records and vice versa (labels: Member).</rdfs:comment>
+    <demogrouplan:associationLabel>Member</demogrouplan:associationLabel>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#hubspotContactAssociatedWithMembership">
+        <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#HubspotContact"/>
+        <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#Membership"/>
+        <rdfs:label xml:lang="en">associated with membership</rdfs:label>
+        <rdfs:comment xml:lang="en">A contact can be associated with many membership records and vice versa (labels: Member).</rdfs:comment>
+        <demogrouplan:associationLabel>Member</demogrouplan:associationLabel>
+        <owl:inverseOf rdf:resource="https://example.org/ontology/demogrouplan#membershipAssociatedWithHubspotContact"/>
+      </owl:ObjectProperty>
+    </owl:inverseOf>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#Doctor">
+    <rdfs:label xml:lang="en">Doctor</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores doctors records.</rdfs:comment>
+    <skos:altLabel>doctors</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.doctors</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>hospital (SQLite)</demogrouplan:sourceSystem>
+    <demogrouplan:primaryKey>doc_id</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#CardAccount">
+    <rdfs:label xml:lang="en">Card Account</rdfs:label>
+    <rdfs:comment xml:lang="en">One row per credit card account</rdfs:comment>
+    <skos:altLabel>card_accounts</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.card_accounts</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>cards (DuckDB)</demogrouplan:sourceSystem>
+    <demogrouplan:primaryKey>acct_id</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>source</demogrouplan:descriptionSource>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#dealAssociatedWithCompany">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Deal"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#Company"/>
+    <rdfs:label xml:lang="en">associated with company</rdfs:label>
+    <rdfs:comment xml:lang="en">A deal can be associated with many company records and vice versa.</rdfs:comment>
+    <demogrouplan:associationLabel>Unlabelled</demogrouplan:associationLabel>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#companyAssociatedWithDeal">
+        <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Company"/>
+        <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#Deal"/>
+        <rdfs:label xml:lang="en">associated with deal</rdfs:label>
+        <rdfs:comment xml:lang="en">A company can be associated with many deal records and vice versa.</rdfs:comment>
+        <demogrouplan:associationLabel>Unlabelled</demogrouplan:associationLabel>
+        <owl:inverseOf rdf:resource="https://example.org/ontology/demogrouplan#dealAssociatedWithCompany"/>
+      </owl:ObjectProperty>
+    </owl:inverseOf>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#billPatient">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Bill"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#Patient"/>
+    <rdfs:label xml:lang="en">has patient</rdfs:label>
+    <rdfs:comment xml:lang="en">Each bill refers to exactly one patient (via pat_id).</rdfs:comment>
+    <demogrouplan:sourceTable>hospital.main.bills</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>pat_id</demogrouplan:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#Patient">
+    <rdfs:label xml:lang="en">Patient</rdfs:label>
+    <rdfs:comment xml:lang="en">One row per patient registered at the hospital, identified by UHID.</rdfs:comment>
+    <skos:altLabel>patients</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.patients</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>hospital (SQLite)</demogrouplan:sourceSystem>
+    <demogrouplan:classification>PII</demogrouplan:classification>
+    <demogrouplan:tag>core</demogrouplan:tag>
+    <demogrouplan:tag>golden-record</demogrouplan:tag>
+    <demogrouplan:primaryKey>pat_id</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>curated</demogrouplan:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#Admission">
+    <rdfs:label xml:lang="en">Admission</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores admissions records.</rdfs:comment>
+    <skos:altLabel>admissions</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.admissions</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>hospital (SQLite)</demogrouplan:sourceSystem>
+    <demogrouplan:primaryKey>adm_id</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N6594648bb1284a99b4d6f6590083d710">
+        <owl:onProperty rdf:resource="https://example.org/ontology/demogrouplan#admissionPatient"/>
+        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+        <owl:onClass rdf:resource="https://example.org/ontology/demogrouplan#Patient"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#hubspotContactAssociatedWithCompany">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#HubspotContact"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#Company"/>
+    <rdfs:label xml:lang="en">associated with company</rdfs:label>
+    <rdfs:comment xml:lang="en">A contact can be associated with many company records and vice versa (labels: Billing contact).</rdfs:comment>
+    <demogrouplan:associationLabel>Billing contact</demogrouplan:associationLabel>
+    <demogrouplan:associationLabel>Unlabelled</demogrouplan:associationLabel>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#companyAssociatedWithHubspotContact">
+        <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Company"/>
+        <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#HubspotContact"/>
+        <rdfs:label xml:lang="en">associated with contact</rdfs:label>
+        <rdfs:comment xml:lang="en">A company can be associated with many contact records and vice versa (labels: Billing contact).</rdfs:comment>
+        <demogrouplan:associationLabel>Billing contact</demogrouplan:associationLabel>
+        <demogrouplan:associationLabel>Unlabelled</demogrouplan:associationLabel>
+        <owl:inverseOf rdf:resource="https://example.org/ontology/demogrouplan#hubspotContactAssociatedWithCompany"/>
+      </owl:ObjectProperty>
+    </owl:inverseOf>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#Offer">
+    <rdfs:label xml:lang="en">Offer</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores offers records.</rdfs:comment>
+    <skos:altLabel>offers</skos:altLabel>
+    <demogrouplan:sourceTable>cards.cards.offers</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>cards (DuckDB)</demogrouplan:sourceSystem>
+    <demogrouplan:primaryKey>offer_id</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#Opportunity">
+    <rdfs:label xml:lang="en">Opportunity</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores opportunity records.</rdfs:comment>
+    <demogrouplan:sourceTable>sfdc.sobjects.Opportunity</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>sfdc (Salesforce)</demogrouplan:sourceSystem>
+    <demogrouplan:primaryKey>Id</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#Membership">
+    <rdfs:label xml:lang="en">Membership</rdfs:label>
+    <rdfs:comment xml:lang="en">Loyalty memberships</rdfs:comment>
+    <skos:altLabel>memberships</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.memberships</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>hubspot (HubSpot)</demogrouplan:sourceSystem>
+    <demogrouplan:primaryKey>hs_object_id</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>source</demogrouplan:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#VCurrentInpatient">
+    <rdfs:label xml:lang="en">V Current Inpatient</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores v current inpatients records.</rdfs:comment>
+    <skos:altLabel>v_current_inpatients</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.v_current_inpatients</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>hospital (SQLite)</demogrouplan:sourceSystem>
+    <demogrouplan:isView rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</demogrouplan:isView>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#hubspotContactAssociatedWithDeal">
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#HubspotContact"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#Deal"/>
+    <rdfs:label xml:lang="en">associated with deal</rdfs:label>
+    <rdfs:comment xml:lang="en">A contact can be associated with many deal records and vice versa.</rdfs:comment>
+    <demogrouplan:associationLabel>Unlabelled</demogrouplan:associationLabel>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#dealAssociatedWithHubspotContact">
+        <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Deal"/>
+        <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#HubspotContact"/>
+        <rdfs:label xml:lang="en">associated with contact</rdfs:label>
+        <rdfs:comment xml:lang="en">A deal can be associated with many contact records and vice versa.</rdfs:comment>
+        <demogrouplan:associationLabel>Unlabelled</demogrouplan:associationLabel>
+        <owl:inverseOf rdf:resource="https://example.org/ontology/demogrouplan#hubspotContactAssociatedWithDeal"/>
+      </owl:ObjectProperty>
+    </owl:inverseOf>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#Contact">
+    <rdfs:label xml:lang="en">Contact</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores contact records.</rdfs:comment>
+    <demogrouplan:sourceTable>sfdc.sobjects.Contact</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>sfdc (Salesforce)</demogrouplan:sourceSystem>
+    <demogrouplan:primaryKey>Id</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#Invoice">
+    <rdfs:label xml:lang="en">Invoice</rdfs:label>
+    <rdfs:comment xml:lang="en">Invoices issued to accounts, synced from the billing system.</rdfs:comment>
+    <skos:altLabel>Invoice__c</skos:altLabel>
+    <demogrouplan:sourceTable>sfdc.sobjects.Invoice__c</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>sfdc (Salesforce)</demogrouplan:sourceSystem>
+    <demogrouplan:primaryKey>Id</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>source</demogrouplan:descriptionSource>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N355707530029456e893e39aaad1c20c6">
+        <owl:onProperty rdf:resource="https://example.org/ontology/demogrouplan#invoiceAccount2"/>
+        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+        <owl:onClass rdf:resource="https://example.org/ontology/demogrouplan#Account"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#Bill">
+    <rdfs:label xml:lang="en">Bill</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores bills records.</rdfs:comment>
+    <skos:altLabel>bills</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.bills</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>hospital (SQLite)</demogrouplan:sourceSystem>
+    <demogrouplan:primaryKey>bill_id</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="Naba43309538647acae5d0a41828a6590">
+        <owl:onProperty rdf:resource="https://example.org/ontology/demogrouplan#billPatient"/>
+        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+        <owl:onClass rdf:resource="https://example.org/ontology/demogrouplan#Patient"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#admissionPatient">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Admission"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#Patient"/>
+    <rdfs:label xml:lang="en">has patient</rdfs:label>
+    <rdfs:comment xml:lang="en">Each admission refers to exactly one patient (via pat_id).</rdfs:comment>
+    <demogrouplan:sourceTable>hospital.main.admissions</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>pat_id</demogrouplan:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#HubspotContact">
+    <rdfs:label xml:lang="en">Contact</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores contacts records.</rdfs:comment>
+    <skos:altLabel>contacts</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.contacts</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>hubspot (HubSpot)</demogrouplan:sourceSystem>
+    <demogrouplan:primaryKey>hs_object_id</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#Deal">
+    <rdfs:label xml:lang="en">Deal</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores deals records.</rdfs:comment>
+    <skos:altLabel>deals</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.deals</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>hubspot (HubSpot)</demogrouplan:sourceSystem>
+    <demogrouplan:primaryKey>hs_object_id</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#Department">
+    <rdfs:label xml:lang="en">Department</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores departments records.</rdfs:comment>
+    <skos:altLabel>departments</skos:altLabel>
+    <demogrouplan:sourceTable>hospital.main.departments</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>hospital (SQLite)</demogrouplan:sourceSystem>
+    <demogrouplan:primaryKey>dept_id</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#Company">
+    <rdfs:label xml:lang="en">Company</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores companies records.</rdfs:comment>
+    <skos:altLabel>companies</skos:altLabel>
+    <demogrouplan:sourceTable>hubspot.crm.companies</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>hubspot (HubSpot)</demogrouplan:sourceSystem>
+    <demogrouplan:primaryKey>hs_object_id</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/demogrouplan#Account">
+    <rdfs:label xml:lang="en">Account</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores account records.</rdfs:comment>
+    <demogrouplan:sourceTable>sfdc.sobjects.Account</demogrouplan:sourceTable>
+    <demogrouplan:sourceSystem>sfdc (Salesforce)</demogrouplan:sourceSystem>
+    <demogrouplan:primaryKey>Id</demogrouplan:primaryKey>
+    <demogrouplan:descriptionSource>heuristic</demogrouplan:descriptionSource>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/demogrouplan#invoiceAccount2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/demogrouplan#Invoice"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/demogrouplan#Account"/>
+    <rdfs:label xml:lang="en">has account</rdfs:label>
+    <rdfs:comment xml:lang="en">Each invoice refers to exactly one account (via Account__c).</rdfs:comment>
+    <demogrouplan:sourceTable>sfdc.sobjects.Invoice__c</demogrouplan:sourceTable>
+    <demogrouplan:sourceColumn>Account__c</demogrouplan:sourceColumn>
+  </owl:ObjectProperty>
+</rdf:RDF>

@@ -1,0 +1,11 @@
+{
+  "connection": {
+    "source_type": "oracle",
+    "host": "oracle.internal",
+    "username": "SCHEMA_READER",
+    "password_env": "ORACLE_PASSWORD",
+    "options": {"service_name": "ORCLPDB1"}
+  },
+  "options": {"include_schemas": ["APP_OWNER"]},
+  "formats": ["json", "sql"]
+}

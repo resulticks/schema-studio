@@ -1,0 +1,13 @@
+{
+  "connection": {
+    "source_type": "postgresql",
+    "host": "postgres",
+    "database": "demo",
+    "username": "postgres",
+    "password_env": "PG_PASSWORD",
+    "options": {"sslmode": "prefer"}
+  },
+  "options": {"include_schemas": ["public", "sales*"], "include_view_definitions": true},
+  "formats": ["json", "sql", "markdown", "dbml"],
+  "name": "demo_pg"
+}

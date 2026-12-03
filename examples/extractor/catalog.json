@@ -1,0 +1,105 @@
+{
+  "name": "demo_group",
+  "sources": [
+    {
+      "name": "demo_hospital",
+      "connection": {
+        "source_type": "duckdb",
+        "database": "/path/to/demo_hospital.duckdb"
+      },
+      "options": {
+        "tables": [
+          "main.patients",
+          "main.admissions",
+          "main.bills"
+        ]
+      }
+    },
+    {
+      "name": "crm",
+      "connection": {
+        "source_type": "postgresql",
+        "host": "db.internal",
+        "database": "crm",
+        "username": "schema_reader",
+        "password_env": "CRM_PG_PASSWORD"
+      },
+      "options": {
+        "include_schemas": [
+          "public",
+          "sales"
+        ],
+        "exclude_tables": [
+          "*_bak"
+        ]
+      }
+    },
+    {
+      "name": "erp",
+      "connection": {
+        "source_type": "mysql",
+        "host": "erp.internal",
+        "username": "ro",
+        "password_env": "ERP_PW"
+      },
+      "databases": [
+        "finance",
+        "inventory"
+      ]
+    },
+    {
+      "name": "sfdc",
+      "connection": {
+        "source_type": "salesforce",
+        "host": "acme.my.salesforce.com",
+        "auth_method": "client_credentials",
+        "client_id": "3MVG9...your-consumer-key",
+        "client_secret_env": "SF_CLIENT_SECRET"
+      },
+      "options": {
+        "tables": [
+          "Account",
+          "Contact",
+          "Opportunity",
+          "Case",
+          "Invoice__c"
+        ]
+      }
+    },
+    {
+      "name": "hubspot",
+      "connection": {
+        "source_type": "hubspot",
+        "token_env": "HUBSPOT_TOKEN"
+      }
+    },
+    {
+      "name": "dwh",
+      "connection": {
+        "source_type": "snowflake",
+        "account": "xy12345.ap-southeast-1",
+        "username": "SVC_SCHEMA_READER",
+        "database": "ANALYTICS",
+        "auth_method": "keypair",
+        "private_key_path": "/etc/schema-extractor/rsa_key.p8",
+        "password_env": "SNOWFLAKE_KEY_PASSPHRASE",
+        "options": {
+          "warehouse": "XS_WH",
+          "role": "SCHEMA_READER"
+        }
+      },
+      "options": {
+        "include_schemas": [
+          "CORE",
+          "MART_*"
+        ]
+      }
+    }
+  ],
+  "annotations": {},
+  "formats": [
+    "json",
+    "markdown",
+    "sql"
+  ]
+}

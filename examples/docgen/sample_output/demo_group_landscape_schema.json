@@ -1,0 +1,2844 @@
+{
+  "schema_format_version": "1.1",
+  "source_type": null,
+  "database": "demo_group_landscape",
+  "server_version": null,
+  "default_namespace": null,
+  "extracted_at": "2026-11-15T09:58:28.060998Z",
+  "documented_at": "2026-12-02T02:06:21.250010Z",
+  "documentation": {
+    "provider": "heuristic",
+    "model": null,
+    "domain_hint": "hospital, card platform and CRM",
+    "language": "English"
+  },
+  "namespaces": [
+    {
+      "name": "hospital.main",
+      "source": "hospital",
+      "schema_name": "main",
+      "tables": [
+        {
+          "name": "admissions",
+          "comment": null,
+          "columns": [
+            {
+              "name": "adm_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Admission ID",
+              "description": "Unique identifier of the admission record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "pat_id",
+              "ordinal": 2,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Patient ID",
+              "description": "Reference to the related patient record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "doc_id",
+              "ordinal": 3,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Doctor ID",
+              "description": "Reference to the related doctor record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "ward_no",
+              "ordinal": 4,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Ward Number",
+              "description": "Ward Number recorded for the admission.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "bed_no",
+              "ordinal": 5,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Bed Number",
+              "description": "Bed Number recorded for the admission.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "adm_dt",
+              "ordinal": 6,
+              "data_type": "TIMESTAMP",
+              "generic_type": "DATETIME",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Admission Date",
+              "description": "Admission Date for the admission.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "dis_dt",
+              "ordinal": 7,
+              "data_type": "TIMESTAMP",
+              "generic_type": "DATETIME",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Discharge Date",
+              "description": "Discharge Date for the admission.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "prim_dx_icd",
+              "ordinal": 8,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Primary Diagnosis ICD",
+              "description": "Primary Diagnosis ICD of the admission.",
+              "pii_category": "health",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "adm_id"
+          ],
+          "primary_key_name": null,
+          "primary_key_inferred": false,
+          "foreign_keys": [
+            {
+              "name": null,
+              "columns": [
+                "doc_id"
+              ],
+              "referred_schema": "hospital.main",
+              "referred_table": "doctors",
+              "referred_columns": [
+                "doc_id"
+              ],
+              "on_delete": null,
+              "on_update": null,
+              "inferred": false,
+              "confidence": null
+            },
+            {
+              "name": null,
+              "columns": [
+                "pat_id"
+              ],
+              "referred_schema": "hospital.main",
+              "referred_table": "patients",
+              "referred_columns": [
+                "pat_id"
+              ],
+              "on_delete": null,
+              "on_update": null,
+              "inferred": false,
+              "confidence": null
+            }
+          ],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "relationships": [],
+          "business_name": "Admissions",
+          "description": "Stores admissions records.",
+          "domain": null,
+          "description_source": "heuristic",
+          "name_source": "heuristic",
+          "classification": null,
+          "tags": [],
+          "is_view": false,
+          "extras": {}
+        },
+        {
+          "name": "bills",
+          "comment": null,
+          "columns": [
+            {
+              "name": "bill_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Bill ID",
+              "description": "Unique identifier of the bill record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "adm_id",
+              "ordinal": 2,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Admission ID",
+              "description": "Reference to the related admission record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "pat_id",
+              "ordinal": 3,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Patient ID",
+              "description": "Reference to the related patient record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "bill_dt",
+              "ordinal": 4,
+              "data_type": "DATE",
+              "generic_type": "DATE",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Bill Date",
+              "description": "Bill Date for the bill.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "gross_amt",
+              "ordinal": 5,
+              "data_type": "NUMERIC(12, 2)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Gross Amount",
+              "description": "Monetary value: gross amount for the bill.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "disc_amt",
+              "ordinal": 6,
+              "data_type": "NUMERIC(12, 2)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Discount Amount",
+              "description": "Monetary value: discount amount for the bill.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "net_amt",
+              "ordinal": 7,
+              "data_type": "NUMERIC(12, 2)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Net Amount",
+              "description": "Monetary value: net amount for the bill.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "bill_id"
+          ],
+          "primary_key_name": null,
+          "primary_key_inferred": false,
+          "foreign_keys": [
+            {
+              "name": null,
+              "columns": [
+                "pat_id"
+              ],
+              "referred_schema": "hospital.main",
+              "referred_table": "patients",
+              "referred_columns": [
+                "pat_id"
+              ],
+              "on_delete": null,
+              "on_update": null,
+              "inferred": false,
+              "confidence": null
+            },
+            {
+              "name": null,
+              "columns": [
+                "adm_id"
+              ],
+              "referred_schema": "hospital.main",
+              "referred_table": "admissions",
+              "referred_columns": [
+                "adm_id"
+              ],
+              "on_delete": null,
+              "on_update": null,
+              "inferred": false,
+              "confidence": null
+            }
+          ],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "relationships": [],
+          "business_name": "Bills",
+          "description": "Stores bills records.",
+          "domain": null,
+          "description_source": "heuristic",
+          "name_source": "heuristic",
+          "classification": null,
+          "tags": [],
+          "is_view": false,
+          "extras": {}
+        },
+        {
+          "name": "departments",
+          "comment": null,
+          "columns": [
+            {
+              "name": "dept_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Department ID",
+              "description": "Unique identifier of the department record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "dept_nm",
+              "ordinal": 2,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Department Name",
+              "description": "Department Name of the department.",
+              "pii_category": "direct_identifier",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "floor_no",
+              "ordinal": 3,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Floor Number",
+              "description": "Floor Number recorded for the department.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "dept_id"
+          ],
+          "primary_key_name": null,
+          "primary_key_inferred": false,
+          "foreign_keys": [],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "relationships": [],
+          "business_name": "Departments",
+          "description": "Stores departments records.",
+          "domain": null,
+          "description_source": "heuristic",
+          "name_source": "heuristic",
+          "classification": null,
+          "tags": [],
+          "is_view": false,
+          "extras": {}
+        },
+        {
+          "name": "doctors",
+          "comment": null,
+          "columns": [
+            {
+              "name": "doc_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Document ID",
+              "description": "Unique identifier of the doctor record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "fname",
+              "ordinal": 2,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "First Name",
+              "description": "First Name of the doctor.",
+              "pii_category": "direct_identifier",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "dept_id",
+              "ordinal": 3,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Department ID",
+              "description": "Reference to the related department record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "reg_no",
+              "ordinal": 4,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Reg Number",
+              "description": "Reg Number recorded for the doctor.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "consult_fee",
+              "ordinal": 5,
+              "data_type": "NUMERIC(10, 2)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Consult Fee",
+              "description": "Monetary value: consult fee for the doctor.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "doc_id"
+          ],
+          "primary_key_name": null,
+          "primary_key_inferred": false,
+          "foreign_keys": [
+            {
+              "name": null,
+              "columns": [
+                "dept_id"
+              ],
+              "referred_schema": "hospital.main",
+              "referred_table": "departments",
+              "referred_columns": [
+                "dept_id"
+              ],
+              "on_delete": null,
+              "on_update": null,
+              "inferred": false,
+              "confidence": null
+            }
+          ],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "relationships": [],
+          "business_name": "Doctors",
+          "description": "Stores doctors records.",
+          "domain": null,
+          "description_source": "heuristic",
+          "name_source": "heuristic",
+          "classification": null,
+          "tags": [],
+          "is_view": false,
+          "extras": {}
+        },
+        {
+          "name": "patients",
+          "comment": null,
+          "columns": [
+            {
+              "name": "pat_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Patient ID",
+              "description": "Unique identifier of the patient record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "uhid",
+              "ordinal": 2,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "UHID",
+              "description": "Unique hospital ID printed on the patient card.",
+              "pii_category": "direct_identifier",
+              "description_source": "curated",
+              "name_source": "heuristic",
+              "classification": "PII",
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "fname",
+              "ordinal": 3,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "First Name",
+              "description": "First Name of the patient.",
+              "pii_category": "direct_identifier",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "lname",
+              "ordinal": 4,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Last Name",
+              "description": "Last Name of the patient.",
+              "pii_category": "direct_identifier",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "dob",
+              "ordinal": 5,
+              "data_type": "DATE",
+              "generic_type": "DATE",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Date of Birth",
+              "description": "Date of birth.",
+              "pii_category": "direct_identifier",
+              "description_source": "curated",
+              "name_source": "curated",
+              "classification": "PII",
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "gender",
+              "ordinal": 6,
+              "data_type": "CHAR(1)",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Gender",
+              "description": "M, F or O.",
+              "pii_category": "quasi_identifier",
+              "description_source": "curated",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "extracted_data_type": "CHAR(1)"
+              }
+            },
+            {
+              "name": "city",
+              "ordinal": 7,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "City",
+              "description": "City of the patient.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "created_at",
+              "ordinal": 8,
+              "data_type": "TIMESTAMP",
+              "generic_type": "DATETIME",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Created at",
+              "description": "Date and time the patient record was created.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "pat_id"
+          ],
+          "primary_key_name": null,
+          "primary_key_inferred": false,
+          "foreign_keys": [],
+          "indexes": [],
+          "unique_constraints": [
+            {
+              "name": null,
+              "columns": [
+                "uhid"
+              ]
+            }
+          ],
+          "check_constraints": [],
+          "relationships": [],
+          "business_name": "Patient",
+          "description": "One row per patient registered at the hospital, identified by UHID.",
+          "domain": null,
+          "description_source": "curated",
+          "name_source": "curated",
+          "classification": "PII",
+          "tags": [
+            "core",
+            "golden-record"
+          ],
+          "is_view": false,
+          "extras": {}
+        },
+        {
+          "name": "v_current_inpatients",
+          "comment": null,
+          "columns": [
+            {
+              "name": "adm_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Admission ID",
+              "description": "Identifier of the admission associated with this v current inpatient.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "uhid",
+              "ordinal": 2,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "UHID",
+              "description": "UHID of the v current inpatient.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "fname",
+              "ordinal": 3,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "First Name",
+              "description": "First Name of the v current inpatient.",
+              "pii_category": "direct_identifier",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "ward_no",
+              "ordinal": 4,
+              "data_type": "TEXT",
+              "generic_type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Ward Number",
+              "description": "Ward Number recorded for the v current inpatient.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            }
+          ],
+          "primary_key": [],
+          "primary_key_name": null,
+          "primary_key_inferred": false,
+          "foreign_keys": [],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "relationships": [],
+          "business_name": "V Current Inpatients",
+          "description": "Stores v current inpatients records.",
+          "domain": null,
+          "description_source": "heuristic",
+          "name_source": "heuristic",
+          "classification": null,
+          "tags": [],
+          "is_view": true,
+          "extras": {
+            "materialized": false,
+            "definition": null
+          }
+        }
+      ],
+      "views": []
+    },
+    {
+      "name": "cards.cards",
+      "source": "cards",
+      "schema_name": "cards",
+      "tables": [
+        {
+          "name": "card_accounts",
+          "comment": "One row per credit card account",
+          "columns": [
+            {
+              "name": "acct_id",
+              "ordinal": 1,
+              "data_type": "BIGINT",
+              "generic_type": "BIGINT",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Account ID",
+              "description": "Unique identifier of the card account record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "hashed_acct_no",
+              "ordinal": 2,
+              "data_type": "VARCHAR",
+              "generic_type": "VARCHAR",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Hashed Account Number",
+              "description": "Hashed Account Number recorded for the card account.",
+              "pii_category": "financial",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "product_cd",
+              "ordinal": 3,
+              "data_type": "VARCHAR",
+              "generic_type": "VARCHAR",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Product Code",
+              "description": "Classification of the card account: product code.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "credit_limit",
+              "ordinal": 4,
+              "data_type": "DECIMAL(14,2)",
+              "generic_type": "DECIMAL",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Credit Limit",
+              "description": "Credit Limit of the card account.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "open_dt",
+              "ordinal": 5,
+              "data_type": "DATE",
+              "generic_type": "DATE",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Open Date",
+              "description": "Open Date for the card account.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "status_cd",
+              "ordinal": 6,
+              "data_type": "VARCHAR",
+              "generic_type": "VARCHAR",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Status Code",
+              "description": "Classification of the card account: status code.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "acct_id"
+          ],
+          "primary_key_name": "card_accounts_acct_id_pkey",
+          "primary_key_inferred": false,
+          "foreign_keys": [],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "relationships": [],
+          "business_name": "Card Accounts",
+          "description": "One row per credit card account",
+          "domain": null,
+          "description_source": "source",
+          "name_source": "heuristic",
+          "classification": null,
+          "tags": [],
+          "is_view": false,
+          "extras": {
+            "estimated_rows": 0
+          }
+        },
+        {
+          "name": "offers",
+          "comment": null,
+          "columns": [
+            {
+              "name": "offer_id",
+              "ordinal": 1,
+              "data_type": "INTEGER",
+              "generic_type": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Offer ID",
+              "description": "Unique identifier of the offer record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "acct_id",
+              "ordinal": 2,
+              "data_type": "BIGINT",
+              "generic_type": "BIGINT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Account ID",
+              "description": "Reference to the related card account record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "offer_type",
+              "ordinal": 3,
+              "data_type": "VARCHAR",
+              "generic_type": "VARCHAR",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Offer Type",
+              "description": "Classification of the offer: offer type.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "propensity",
+              "ordinal": 4,
+              "data_type": "DOUBLE",
+              "generic_type": "DOUBLE",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Offer Propensity",
+              "description": "Model score 0-1 that the customer takes the offer.",
+              "pii_category": "none",
+              "description_source": "curated",
+              "name_source": "curated",
+              "classification": "Internal",
+              "tags": [
+                "model-output"
+              ],
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "offer_id"
+          ],
+          "primary_key_name": "offers_offer_id_pkey",
+          "primary_key_inferred": false,
+          "foreign_keys": [
+            {
+              "name": "offers_acct_id_acct_id_fkey",
+              "columns": [
+                "acct_id"
+              ],
+              "referred_schema": "cards.cards",
+              "referred_table": "card_accounts",
+              "referred_columns": [
+                "acct_id"
+              ],
+              "on_delete": null,
+              "on_update": null,
+              "inferred": false,
+              "confidence": null
+            }
+          ],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "relationships": [],
+          "business_name": "Offers",
+          "description": "Stores offers records.",
+          "domain": null,
+          "description_source": "heuristic",
+          "name_source": "heuristic",
+          "classification": null,
+          "tags": [],
+          "is_view": false,
+          "extras": {
+            "estimated_rows": 0
+          }
+        },
+        {
+          "name": "transactions",
+          "comment": null,
+          "columns": [
+            {
+              "name": "txn_id",
+              "ordinal": 1,
+              "data_type": "BIGINT",
+              "generic_type": "BIGINT",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Transaction ID",
+              "description": "Unique identifier of the transaction record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "acct_id",
+              "ordinal": 2,
+              "data_type": "BIGINT",
+              "generic_type": "BIGINT",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Account ID",
+              "description": "Reference to the related card account record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "txn_ts",
+              "ordinal": 3,
+              "data_type": "TIMESTAMP",
+              "generic_type": "TIMESTAMP",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Transaction Timestamp",
+              "description": "Transaction Timestamp for the transaction.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "amt",
+              "ordinal": 4,
+              "data_type": "DECIMAL(14,2)",
+              "generic_type": "DECIMAL",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Amount",
+              "description": "Transaction amount in INR.",
+              "pii_category": "financial",
+              "description_source": "curated",
+              "name_source": "heuristic",
+              "classification": "Financial",
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "mcc",
+              "ordinal": 5,
+              "data_type": "VARCHAR",
+              "generic_type": "VARCHAR",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": "Merchant category code (ISO 18245)",
+              "business_name": "Mcc",
+              "description": "Merchant category code (ISO 18245)",
+              "pii_category": "none",
+              "description_source": "source",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            },
+            {
+              "name": "merchant_nm",
+              "ordinal": 6,
+              "data_type": "VARCHAR",
+              "generic_type": "VARCHAR",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Merchant Name",
+              "description": "Merchant Name of the transaction.",
+              "pii_category": "direct_identifier",
+              "description_source": "heuristic",
+              "name_source": "heuristic",
+              "classification": null,
+              "tags": [],
+              "extras": {}
+            }
+          ],
+          "primary_key": [
+            "txn_id"
+          ],
+          "primary_key_name": "transactions_txn_id_pkey",
+          "primary_key_inferred": false,
+          "foreign_keys": [
+            {
+              "name": "transactions_acct_id_acct_id_fkey",
+              "columns": [
+                "acct_id"
+              ],
+              "referred_schema": "cards.cards",
+              "referred_table": "card_accounts",
+              "referred_columns": [
+                "acct_id"
+              ],
+              "on_delete": null,
+              "on_update": null,
+              "inferred": false,
+              "confidence": null
+            }
+          ],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "relationships": [],
+          "business_name": "Transactions",
+          "description": "Stores transactions records.",
+          "domain": null,
+          "description_source": "heuristic",
+          "name_source": "heuristic",
+          "classification": null,
+          "tags": [],
+          "is_view": false,
+          "extras": {
+            "estimated_rows": 0
+          }
+        }
+      ],
+      "views": []
+    },
+    {
+      "name": "sfdc.sobjects",
+      "source": "sfdc",
+      "schema_name": "sobjects",
+      "tables": [
+        {
+          "name": "Account",
+          "comment": null,
+          "columns": [
+            {
+              "name": "Id",
+              "ordinal": 1,
+              "data_type": "id",
+              "generic_type": "STRING",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Account ID",
+              "description": "Unique identifier of the account record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "id",
+                "sql_type": "VARCHAR(18)"
+              }
+            },
+            {
+              "name": "Name",
+              "ordinal": 2,
+              "data_type": "string(255)",
+              "generic_type": "STRING",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Account Name",
+              "description": "Name of the account.",
+              "pii_category": "direct_identifier",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "string",
+                "sql_type": "VARCHAR(255)"
+              }
+            },
+            {
+              "name": "Type",
+              "ordinal": 3,
+              "data_type": "picklist(255)",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Account Type",
+              "description": "Type of the account.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "picklist",
+                "sql_type": "VARCHAR(255)",
+                "allowed_values": [
+                  "Customer",
+                  "Partner",
+                  "Prospect"
+                ]
+              }
+            },
+            {
+              "name": "Industry",
+              "ordinal": 4,
+              "data_type": "picklist(255)",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Industry",
+              "description": "Industry of the account.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "picklist",
+                "sql_type": "VARCHAR(255)",
+                "allowed_values": [
+                  "Healthcare",
+                  "Banking",
+                  "Retail"
+                ]
+              }
+            },
+            {
+              "name": "AnnualRevenue",
+              "ordinal": 5,
+              "data_type": "currency(18,0)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Annual Revenue",
+              "description": "Annual Revenue of the account.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "currency",
+                "sql_type": "DECIMAL(18,0)"
+              }
+            },
+            {
+              "name": "ParentId",
+              "ordinal": 6,
+              "data_type": "reference",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Parent Account ID",
+              "description": "Reference to the related account record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "reference",
+                "sql_type": "VARCHAR(18)",
+                "reference_to": [
+                  "Account"
+                ],
+                "relationship_name": "Parent"
+              }
+            },
+            {
+              "name": "OwnerId",
+              "ordinal": 7,
+              "data_type": "reference",
+              "generic_type": "STRING",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Owner ID",
+              "description": "Identifier of the owner associated with this account.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "reference",
+                "sql_type": "VARCHAR(18)",
+                "reference_to": [
+                  "User"
+                ],
+                "relationship_name": "Owner"
+              }
+            },
+            {
+              "name": "BillingAddress",
+              "ordinal": 8,
+              "data_type": "address",
+              "generic_type": "JSON",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Billing Address",
+              "description": "Billing Address of the account.",
+              "pii_category": "contact",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "address",
+                "sql_type": "VARCHAR(1000)"
+              }
+            },
+            {
+              "name": "ERP_Customer_No__c",
+              "ordinal": 9,
+              "data_type": "string(20)",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": "Customer number in SAP S/4HANA; set by the nightly sync.",
+              "business_name": "ERP Customer No",
+              "description": "Customer number in SAP S/4HANA; set by the nightly sync.",
+              "pii_category": "none",
+              "description_source": "source",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "string",
+                "sql_type": "VARCHAR(20)",
+                "custom": true,
+                "external_id": true,
+                "help_text": "Customer number in SAP"
+              }
+            }
+          ],
+          "primary_key": [
+            "Id"
+          ],
+          "primary_key_name": null,
+          "primary_key_inferred": false,
+          "foreign_keys": [
+            {
+              "name": "Parent",
+              "columns": [
+                "ParentId"
+              ],
+              "referred_schema": "sfdc.sobjects",
+              "referred_table": "Account",
+              "referred_columns": [
+                "Id"
+              ],
+              "on_delete": null,
+              "on_update": null,
+              "inferred": false,
+              "confidence": null
+            }
+          ],
+          "indexes": [
+            {
+              "name": "Account.ERP_Customer_No__c",
+              "columns": [
+                "ERP_Customer_No__c"
+              ],
+              "unique": true
+            }
+          ],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "relationships": [],
+          "business_name": "Account",
+          "description": "Stores account records.",
+          "domain": null,
+          "description_source": "heuristic",
+          "name_source": "curated",
+          "classification": null,
+          "tags": [],
+          "is_view": false,
+          "extras": {
+            "labelPlural": "Accounts",
+            "keyPrefix": "001",
+            "custom": false
+          }
+        },
+        {
+          "name": "Contact",
+          "comment": null,
+          "columns": [
+            {
+              "name": "Id",
+              "ordinal": 1,
+              "data_type": "id",
+              "generic_type": "STRING",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Contact ID",
+              "description": "Unique identifier of the contact record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "id",
+                "sql_type": "VARCHAR(18)"
+              }
+            },
+            {
+              "name": "AccountId",
+              "ordinal": 2,
+              "data_type": "reference",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Account ID",
+              "description": "Reference to the related account record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "reference",
+                "sql_type": "VARCHAR(18)",
+                "reference_to": [
+                  "Account"
+                ],
+                "relationship_name": "Account"
+              }
+            },
+            {
+              "name": "FirstName",
+              "ordinal": 3,
+              "data_type": "string(40)",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "First Name",
+              "description": "First Name of the contact.",
+              "pii_category": "direct_identifier",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "string",
+                "sql_type": "VARCHAR(40)"
+              }
+            },
+            {
+              "name": "LastName",
+              "ordinal": 4,
+              "data_type": "string(80)",
+              "generic_type": "STRING",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Last Name",
+              "description": "Last Name of the contact.",
+              "pii_category": "direct_identifier",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "string",
+                "sql_type": "VARCHAR(80)"
+              }
+            },
+            {
+              "name": "Email",
+              "ordinal": 5,
+              "data_type": "email(80)",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Email",
+              "description": "Email of the contact.",
+              "pii_category": "contact",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "email",
+                "sql_type": "VARCHAR(80)"
+              }
+            },
+            {
+              "name": "Birthdate",
+              "ordinal": 6,
+              "data_type": "date",
+              "generic_type": "DATE",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Birthdate",
+              "description": "Birthdate of the contact.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "date",
+                "sql_type": "DATE"
+              }
+            },
+            {
+              "name": "HasOptedOutOfEmail",
+              "ordinal": 7,
+              "data_type": "boolean",
+              "generic_type": "BOOLEAN",
+              "nullable": false,
+              "default": "False",
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Email Opt Out",
+              "description": "Indicates whether the contact has opted out of email.",
+              "pii_category": "contact",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "boolean",
+                "sql_type": "BOOLEAN"
+              }
+            }
+          ],
+          "primary_key": [
+            "Id"
+          ],
+          "primary_key_name": null,
+          "primary_key_inferred": false,
+          "foreign_keys": [
+            {
+              "name": "Account",
+              "columns": [
+                "AccountId"
+              ],
+              "referred_schema": "sfdc.sobjects",
+              "referred_table": "Account",
+              "referred_columns": [
+                "Id"
+              ],
+              "on_delete": null,
+              "on_update": null,
+              "inferred": false,
+              "confidence": null
+            }
+          ],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "relationships": [],
+          "business_name": "Contact",
+          "description": "Stores contact records.",
+          "domain": null,
+          "description_source": "heuristic",
+          "name_source": "curated",
+          "classification": null,
+          "tags": [],
+          "is_view": false,
+          "extras": {
+            "labelPlural": "Contacts",
+            "keyPrefix": "001",
+            "custom": false
+          }
+        },
+        {
+          "name": "Invoice__c",
+          "comment": "Invoices issued to accounts, synced from the billing system.",
+          "columns": [
+            {
+              "name": "Id",
+              "ordinal": 1,
+              "data_type": "id",
+              "generic_type": "STRING",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Record ID",
+              "description": "Unique identifier of the invoice c record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "id",
+                "sql_type": "VARCHAR(18)"
+              }
+            },
+            {
+              "name": "Name",
+              "ordinal": 2,
+              "data_type": "string(80)",
+              "generic_type": "STRING",
+              "nullable": false,
+              "default": null,
+              "autoincrement": true,
+              "comment": null,
+              "business_name": "Invoice Number",
+              "description": "Name of the invoice c.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "string",
+                "sql_type": "VARCHAR(80)"
+              }
+            },
+            {
+              "name": "Account__c",
+              "ordinal": 3,
+              "data_type": "reference",
+              "generic_type": "STRING",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Account",
+              "description": "Reference to the related account record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "reference",
+                "sql_type": "VARCHAR(18)",
+                "custom": true,
+                "reference_to": [
+                  "Account"
+                ],
+                "relationship_name": "Account__r"
+              }
+            },
+            {
+              "name": "Total__c",
+              "ordinal": 4,
+              "data_type": "currency(16,2)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": "Invoice total including GST, in the account currency.",
+              "business_name": "Total",
+              "description": "Invoice total including GST, in the account currency.",
+              "pii_category": "none",
+              "description_source": "source",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "currency",
+                "sql_type": "DECIMAL(16,2)",
+                "custom": true
+              }
+            },
+            {
+              "name": "Status__c",
+              "ordinal": 5,
+              "data_type": "picklist(255)",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Status",
+              "description": "Status C of the invoice c.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "picklist",
+                "sql_type": "VARCHAR(255)",
+                "custom": true,
+                "allowed_values": [
+                  "Draft",
+                  "Sent",
+                  "Paid",
+                  "Void"
+                ]
+              }
+            }
+          ],
+          "primary_key": [
+            "Id"
+          ],
+          "primary_key_name": null,
+          "primary_key_inferred": false,
+          "foreign_keys": [
+            {
+              "name": "Account__r",
+              "columns": [
+                "Account__c"
+              ],
+              "referred_schema": "sfdc.sobjects",
+              "referred_table": "Account",
+              "referred_columns": [
+                "Id"
+              ],
+              "on_delete": null,
+              "on_update": null,
+              "inferred": false,
+              "confidence": null
+            }
+          ],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "relationships": [],
+          "business_name": "Invoice",
+          "description": "Invoices issued to accounts, synced from the billing system.",
+          "domain": null,
+          "description_source": "source",
+          "name_source": "curated",
+          "classification": null,
+          "tags": [],
+          "is_view": false,
+          "extras": {
+            "labelPlural": "Invoices",
+            "keyPrefix": "a0X",
+            "custom": true
+          }
+        },
+        {
+          "name": "Opportunity",
+          "comment": null,
+          "columns": [
+            {
+              "name": "Id",
+              "ordinal": 1,
+              "data_type": "id",
+              "generic_type": "STRING",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Opportunity ID",
+              "description": "Unique identifier of the opportunity record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "id",
+                "sql_type": "VARCHAR(18)"
+              }
+            },
+            {
+              "name": "AccountId",
+              "ordinal": 2,
+              "data_type": "reference",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Account ID",
+              "description": "Reference to the related account record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "reference",
+                "sql_type": "VARCHAR(18)",
+                "reference_to": [
+                  "Account"
+                ],
+                "relationship_name": "Account"
+              }
+            },
+            {
+              "name": "StageName",
+              "ordinal": 3,
+              "data_type": "picklist(255)",
+              "generic_type": "STRING",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Stage",
+              "description": "Stage Name of the opportunity.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "picklist",
+                "sql_type": "VARCHAR(255)",
+                "allowed_values": [
+                  "Prospecting",
+                  "Qualification",
+                  "Proposal",
+                  "Negotiation",
+                  "Closed Won",
+                  "Closed Lost",
+                  "On Hold"
+                ]
+              }
+            },
+            {
+              "name": "Amount",
+              "ordinal": 4,
+              "data_type": "currency(18,2)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Amount",
+              "description": "Amount of the opportunity.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "currency",
+                "sql_type": "DECIMAL(18,2)"
+              }
+            },
+            {
+              "name": "Probability",
+              "ordinal": 5,
+              "data_type": "percent(3,0)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Probability (%)",
+              "description": "Probability of the opportunity.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "percent",
+                "sql_type": "DECIMAL(3,0)"
+              }
+            },
+            {
+              "name": "CloseDate",
+              "ordinal": 6,
+              "data_type": "date",
+              "generic_type": "DATE",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Close Date",
+              "description": "Close Date for the opportunity.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "date",
+                "sql_type": "DATE"
+              }
+            },
+            {
+              "name": "Expected_Margin__c",
+              "ordinal": 7,
+              "data_type": "currency(16,2)",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Expected Margin",
+              "description": "Expected Margin C of the opportunity.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "sf_type": "currency",
+                "sql_type": "DECIMAL(16,2)",
+                "custom": true,
+                "formula": "Amount * 0.3"
+              }
+            }
+          ],
+          "primary_key": [
+            "Id"
+          ],
+          "primary_key_name": null,
+          "primary_key_inferred": false,
+          "foreign_keys": [
+            {
+              "name": "Account",
+              "columns": [
+                "AccountId"
+              ],
+              "referred_schema": "sfdc.sobjects",
+              "referred_table": "Account",
+              "referred_columns": [
+                "Id"
+              ],
+              "on_delete": null,
+              "on_update": null,
+              "inferred": false,
+              "confidence": null
+            }
+          ],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "relationships": [],
+          "business_name": "Opportunity",
+          "description": "Stores opportunity records.",
+          "domain": null,
+          "description_source": "heuristic",
+          "name_source": "curated",
+          "classification": null,
+          "tags": [],
+          "is_view": false,
+          "extras": {
+            "labelPlural": "Opportunities",
+            "keyPrefix": "001",
+            "custom": false
+          }
+        }
+      ],
+      "views": []
+    },
+    {
+      "name": "hubspot.crm",
+      "source": "hubspot",
+      "schema_name": "crm",
+      "tables": [
+        {
+          "name": "contacts",
+          "comment": null,
+          "columns": [
+            {
+              "name": "hs_object_id",
+              "ordinal": 1,
+              "data_type": "number",
+              "generic_type": "NUMERIC",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Record ID",
+              "description": "Unique identifier of the contact record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "number",
+                "field_type": "number",
+                "group": "contactinformation",
+                "sql_type": "DECIMAL(38,9)",
+                "read_only": true
+              }
+            },
+            {
+              "name": "email",
+              "ordinal": 2,
+              "data_type": "string",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": "A contact's email address",
+              "business_name": "Email",
+              "description": "Primary email; used as the CDP match key.",
+              "pii_category": "contact",
+              "description_source": "curated",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [
+                "match-key"
+              ],
+              "extras": {
+                "hubspot_type": "string",
+                "field_type": "text",
+                "group": "contactinformation",
+                "sql_type": "VARCHAR(1000)"
+              }
+            },
+            {
+              "name": "firstname",
+              "ordinal": 3,
+              "data_type": "string",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "First Name",
+              "description": "Firstname of the contact.",
+              "pii_category": "direct_identifier",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "string",
+                "field_type": "text",
+                "group": "contactinformation",
+                "sql_type": "VARCHAR(1000)"
+              }
+            },
+            {
+              "name": "hubspot_owner_id",
+              "ordinal": 4,
+              "data_type": "enumeration (select)",
+              "generic_type": "ENUM",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Contact owner",
+              "description": "Identifier of the hubspot owner associated with this contact.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "enumeration",
+                "field_type": "select",
+                "group": "contactinformation",
+                "sql_type": "VARCHAR(1000)",
+                "references": "OWNER"
+              }
+            },
+            {
+              "name": "lastname",
+              "ordinal": 5,
+              "data_type": "string",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Last Name",
+              "description": "Lastname of the contact.",
+              "pii_category": "direct_identifier",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "string",
+                "field_type": "text",
+                "group": "contactinformation",
+                "sql_type": "VARCHAR(1000)"
+              }
+            },
+            {
+              "name": "lifecyclestage",
+              "ordinal": 6,
+              "data_type": "enumeration (radio)",
+              "generic_type": "ENUM",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Lifecycle Stage",
+              "description": "Lifecyclestage of the contact.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "enumeration",
+                "field_type": "radio",
+                "group": "contactinformation",
+                "sql_type": "VARCHAR(1000)",
+                "allowed_values": [
+                  "subscriber",
+                  "lead",
+                  "customer"
+                ]
+              }
+            },
+            {
+              "name": "uhid__c",
+              "ordinal": 7,
+              "data_type": "string",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": "UHID from the hospital HIS",
+              "business_name": "Hospital UHID",
+              "description": "UHID from the hospital HIS",
+              "pii_category": "none",
+              "description_source": "source",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "string",
+                "field_type": "text",
+                "group": "patient_info",
+                "sql_type": "VARCHAR(1000)",
+                "custom": true
+              }
+            }
+          ],
+          "primary_key": [
+            "hs_object_id"
+          ],
+          "primary_key_name": null,
+          "primary_key_inferred": false,
+          "foreign_keys": [],
+          "indexes": [
+            {
+              "name": "contacts.email",
+              "columns": [
+                "email"
+              ],
+              "unique": true
+            }
+          ],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "relationships": [
+            {
+              "name": null,
+              "target_schema": "hubspot.crm",
+              "target_table": "companies",
+              "cardinality": "many-to-many",
+              "labels": [
+                "Billing contact",
+                "Unlabelled"
+              ]
+            },
+            {
+              "name": null,
+              "target_schema": "hubspot.crm",
+              "target_table": "deals",
+              "cardinality": "many-to-many",
+              "labels": [
+                "Unlabelled"
+              ]
+            },
+            {
+              "name": null,
+              "target_schema": "hubspot.crm",
+              "target_table": "memberships",
+              "cardinality": "many-to-many",
+              "labels": [
+                "Member"
+              ]
+            }
+          ],
+          "business_name": "Contacts",
+          "description": "Stores contacts records.",
+          "domain": null,
+          "description_source": "heuristic",
+          "name_source": "curated",
+          "classification": null,
+          "tags": [],
+          "is_view": false,
+          "extras": {
+            "object_type_id": "contacts",
+            "custom": false
+          }
+        },
+        {
+          "name": "companies",
+          "comment": null,
+          "columns": [
+            {
+              "name": "hs_object_id",
+              "ordinal": 1,
+              "data_type": "number",
+              "generic_type": "NUMERIC",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Record ID",
+              "description": "Unique identifier of the company record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "number",
+                "field_type": "number",
+                "group": "contactinformation",
+                "sql_type": "DECIMAL(38,9)"
+              }
+            },
+            {
+              "name": "annualrevenue",
+              "ordinal": 2,
+              "data_type": "number",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Annual Revenue",
+              "description": "Annualrevenue of the company.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "number",
+                "field_type": "number",
+                "group": "companyinformation",
+                "sql_type": "DECIMAL(38,9)"
+              }
+            },
+            {
+              "name": "domain",
+              "ordinal": 3,
+              "data_type": "string",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Company domain name",
+              "description": "Domain of the company.",
+              "pii_category": "direct_identifier",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "string",
+                "field_type": "text",
+                "group": "companyinformation",
+                "sql_type": "VARCHAR(1000)"
+              }
+            },
+            {
+              "name": "name",
+              "ordinal": 4,
+              "data_type": "string",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Company name",
+              "description": "Name of the company.",
+              "pii_category": "direct_identifier",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "string",
+                "field_type": "text",
+                "group": "companyinformation",
+                "sql_type": "VARCHAR(1000)"
+              }
+            }
+          ],
+          "primary_key": [
+            "hs_object_id"
+          ],
+          "primary_key_name": null,
+          "primary_key_inferred": false,
+          "foreign_keys": [],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "relationships": [
+            {
+              "name": null,
+              "target_schema": "hubspot.crm",
+              "target_table": "contacts",
+              "cardinality": "many-to-many",
+              "labels": [
+                "Billing contact",
+                "Unlabelled"
+              ]
+            },
+            {
+              "name": null,
+              "target_schema": "hubspot.crm",
+              "target_table": "deals",
+              "cardinality": "many-to-many",
+              "labels": [
+                "Unlabelled"
+              ]
+            }
+          ],
+          "business_name": "Companies",
+          "description": "Stores companies records.",
+          "domain": null,
+          "description_source": "heuristic",
+          "name_source": "curated",
+          "classification": null,
+          "tags": [],
+          "is_view": false,
+          "extras": {
+            "object_type_id": "companies",
+            "custom": false
+          }
+        },
+        {
+          "name": "deals",
+          "comment": null,
+          "columns": [
+            {
+              "name": "hs_object_id",
+              "ordinal": 1,
+              "data_type": "number",
+              "generic_type": "NUMERIC",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Record ID",
+              "description": "Unique identifier of the deal record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "number",
+                "field_type": "number",
+                "group": "contactinformation",
+                "sql_type": "DECIMAL(38,9)"
+              }
+            },
+            {
+              "name": "amount",
+              "ordinal": 2,
+              "data_type": "number",
+              "generic_type": "NUMERIC",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Amount",
+              "description": "Amount of the deal.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "number",
+                "field_type": "number",
+                "group": "dealinformation",
+                "sql_type": "DECIMAL(38,9)"
+              }
+            },
+            {
+              "name": "closedate",
+              "ordinal": 3,
+              "data_type": "datetime (date)",
+              "generic_type": "DATETIME",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Close Date",
+              "description": "Closedate of the deal.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "datetime",
+                "field_type": "date",
+                "group": "dealinformation",
+                "sql_type": "TIMESTAMP"
+              }
+            },
+            {
+              "name": "dealname",
+              "ordinal": 4,
+              "data_type": "string",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Deal Name",
+              "description": "Dealname of the deal.",
+              "pii_category": "direct_identifier",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "string",
+                "field_type": "text",
+                "group": "dealinformation",
+                "sql_type": "VARCHAR(1000)"
+              }
+            },
+            {
+              "name": "dealstage",
+              "ordinal": 5,
+              "data_type": "enumeration (select)",
+              "generic_type": "ENUM",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Deal Stage",
+              "description": "Dealstage of the deal.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "enumeration",
+                "field_type": "select",
+                "group": "dealinformation",
+                "sql_type": "VARCHAR(1000)",
+                "allowed_values": [
+                  "appointment_scheduled",
+                  "qualified_to_buy",
+                  "closed_won",
+                  "closed_lost"
+                ]
+              }
+            }
+          ],
+          "primary_key": [
+            "hs_object_id"
+          ],
+          "primary_key_name": null,
+          "primary_key_inferred": false,
+          "foreign_keys": [],
+          "indexes": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "relationships": [
+            {
+              "name": null,
+              "target_schema": "hubspot.crm",
+              "target_table": "contacts",
+              "cardinality": "many-to-many",
+              "labels": [
+                "Unlabelled"
+              ]
+            },
+            {
+              "name": null,
+              "target_schema": "hubspot.crm",
+              "target_table": "companies",
+              "cardinality": "many-to-many",
+              "labels": [
+                "Unlabelled"
+              ]
+            }
+          ],
+          "business_name": "Deals",
+          "description": "Stores deals records.",
+          "domain": null,
+          "description_source": "heuristic",
+          "name_source": "curated",
+          "classification": null,
+          "tags": [],
+          "is_view": false,
+          "extras": {
+            "object_type_id": "deals",
+            "custom": false
+          }
+        },
+        {
+          "name": "memberships",
+          "comment": "Loyalty memberships",
+          "columns": [
+            {
+              "name": "hs_object_id",
+              "ordinal": 1,
+              "data_type": "number",
+              "generic_type": "NUMERIC",
+              "nullable": false,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Record ID",
+              "description": "Unique identifier of the membership record.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "number",
+                "field_type": "number",
+                "group": "contactinformation",
+                "sql_type": "DECIMAL(38,9)"
+              }
+            },
+            {
+              "name": "membership_no",
+              "ordinal": 2,
+              "data_type": "string",
+              "generic_type": "STRING",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Membership number",
+              "description": "Membership Number recorded for the membership.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "string",
+                "field_type": "text",
+                "group": "contactinformation",
+                "sql_type": "VARCHAR(1000)"
+              }
+            },
+            {
+              "name": "tier",
+              "ordinal": 3,
+              "data_type": "enumeration (select)",
+              "generic_type": "ENUM",
+              "nullable": true,
+              "default": null,
+              "autoincrement": null,
+              "comment": null,
+              "business_name": "Tier",
+              "description": "Tier of the membership.",
+              "pii_category": "none",
+              "description_source": "heuristic",
+              "name_source": "curated",
+              "classification": null,
+              "tags": [],
+              "extras": {
+                "hubspot_type": "enumeration",
+                "field_type": "select",
+                "group": "contactinformation",
+                "sql_type": "VARCHAR(1000)",
+                "allowed_values": [
+                  "silver",
+                  "gold",
+                  "platinum"
+                ]
+              }
+            }
+          ],
+          "primary_key": [
+            "hs_object_id"
+          ],
+          "primary_key_name": null,
+          "primary_key_inferred": false,
+          "foreign_keys": [],
+          "indexes": [
+            {
+              "name": "memberships.membership_no",
+              "columns": [
+                "membership_no"
+              ],
+              "unique": true
+            }
+          ],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "relationships": [
+            {
+              "name": null,
+              "target_schema": "hubspot.crm",
+              "target_table": "contacts",
+              "cardinality": "many-to-many",
+              "labels": [
+                "Member"
+              ]
+            }
+          ],
+          "business_name": "Memberships",
+          "description": "Loyalty memberships",
+          "domain": null,
+          "description_source": "source",
+          "name_source": "curated",
+          "classification": null,
+          "tags": [],
+          "is_view": false,
+          "extras": {
+            "object_type_id": "2-9001",
+            "custom": true,
+            "primary_display_property": "membership_no"
+          }
+        }
+      ],
+      "views": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "hospital",
+      "source_type": "sqlite",
+      "database": "hospital.db",
+      "server_version": "3.53.1"
+    },
+    {
+      "name": "cards",
+      "source_type": "duckdb",
+      "database": "card_platform",
+      "server_version": "v2.0.0"
+    },
+    {
+      "name": "sfdc",
+      "source_type": "salesforce",
+      "database": "Acme Healthcare",
+      "server_version": "API v62.0"
+    },
+    {
+      "name": "hubspot",
+      "source_type": "hubspot",
+      "database": "HubSpot portal 44556677",
+      "server_version": "CRM v3"
+    }
+  ],
+  "warnings": []
+}

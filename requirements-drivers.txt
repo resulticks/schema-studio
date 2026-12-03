@@ -1,0 +1,12 @@
+# Install only the drivers you need. Missing drivers are reported by GET /v1/sources.
+psycopg[binary]>=3.1         # PostgreSQL (also Redshift / Aurora / AlloyDB / CockroachDB via URL)
+pymysql>=1.1                 # MySQL / MariaDB / Aurora MySQL / TiDB
+pymssql>=2.3                 # SQL Server / Azure SQL
+oracledb>=2.0                # Oracle (thin mode, no Instant Client needed)
+snowflake-sqlalchemy>=1.6    # Snowflake
+clickhouse-connect>=0.7      # ClickHouse
+duckdb>=1.0                  # DuckDB
+pymongo>=4.6                 # MongoDB / DocumentDB / Cosmos DB (Mongo API)
+cryptography>=42             # Snowflake key-pair login
+pyjwt>=2.8                   # Salesforce JWT bearer login
+# Salesforce and HubSpot need nothing beyond httpx (already in requirements.txt)

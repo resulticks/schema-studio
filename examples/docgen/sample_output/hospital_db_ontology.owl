@@ -1,0 +1,1723 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:hospital="https://example.org/ontology/hospital#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#prescriptionAdmission">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Prescription"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:label xml:lang="en">has admission</rdfs:label>
+    <rdfs:comment xml:lang="en">Each prescription refers to at most one admission (via adm_id).</rdfs:comment>
+    <hospital:sourceTable>main.prescriptions</hospital:sourceTable>
+    <hospital:sourceColumn>adm_id</hospital:sourceColumn>
+    <hospital:inferred rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:inferred>
+    <hospital:confidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</hospital:confidence>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#outpatientVisitVisitID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#OutpatientVisit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Visit ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the outpatient visit record.</rdfs:comment>
+    <skos:altLabel>visit_id</skos:altLabel>
+    <hospital:sourceTable>main.opd_visits</hospital:sourceTable>
+    <hospital:sourceColumn>visit_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#doctorSpecialtyCode">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Doctor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Specialty Code</rdfs:label>
+    <rdfs:comment xml:lang="en">Classification of the doctor: specialty code.</rdfs:comment>
+    <skos:altLabel>spec_cd</skos:altLabel>
+    <hospital:sourceTable>main.doctors</hospital:sourceTable>
+    <hospital:sourceColumn>spec_cd</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#prescriptionVisit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Prescription"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#OutpatientVisit"/>
+    <rdfs:label xml:lang="en">has visit</rdfs:label>
+    <rdfs:comment xml:lang="en">Each prescription refers to at most one outpatient visit (via visit_id).</rdfs:comment>
+    <hospital:sourceTable>main.prescriptions</hospital:sourceTable>
+    <hospital:sourceColumn>visit_id</hospital:sourceColumn>
+    <hospital:inferred rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:inferred>
+    <hospital:confidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</hospital:confidence>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#patientPincode">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Pincode</rdfs:label>
+    <rdfs:comment xml:lang="en">Pincode of the patient.</rdfs:comment>
+    <skos:altLabel>pincode</skos:altLabel>
+    <hospital:sourceTable>main.patients</hospital:sourceTable>
+    <hospital:sourceColumn>pincode</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>contact</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#labOrderVisit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabOrder"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#OutpatientVisit"/>
+    <rdfs:label xml:lang="en">has visit</rdfs:label>
+    <rdfs:comment xml:lang="en">Each lab order refers to at most one outpatient visit (via visit_id).</rdfs:comment>
+    <hospital:sourceTable>main.lab_orders</hospital:sourceTable>
+    <hospital:sourceColumn>visit_id</hospital:sourceColumn>
+    <hospital:inferred rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:inferred>
+    <hospital:confidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</hospital:confidence>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#paymentBillID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Payment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Bill ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related bill record.</rdfs:comment>
+    <skos:altLabel>bill_id</skos:altLabel>
+    <hospital:sourceTable>main.payments</hospital:sourceTable>
+    <hospital:sourceColumn>bill_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#departmentFloorNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Department"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Floor Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Floor Number recorded for the department.</rdfs:comment>
+    <skos:altLabel>floor_no</skos:altLabel>
+    <hospital:sourceTable>main.departments</hospital:sourceTable>
+    <hospital:sourceColumn>floor_no</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#admissionDischargeDate">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">Discharge Date</rdfs:label>
+    <rdfs:comment xml:lang="en">Discharge Date for the admission.</rdfs:comment>
+    <skos:altLabel>dis_dt</skos:altLabel>
+    <hospital:sourceTable>main.admissions</hospital:sourceTable>
+    <hospital:sourceColumn>dis_dt</hospital:sourceColumn>
+    <hospital:sourceDataType>TIMESTAMP</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#employeeLastName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Employee"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Last Name</rdfs:label>
+    <rdfs:comment xml:lang="en">Last Name of the employee.</rdfs:comment>
+    <skos:altLabel>lname</skos:altLabel>
+    <hospital:sourceTable>main.employees</hospital:sourceTable>
+    <hospital:sourceColumn>lname</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>direct_identifier</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#billPayerCode">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Bill"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Payer Code</rdfs:label>
+    <rdfs:comment xml:lang="en">Classification of the bill: payer code.</rdfs:comment>
+    <skos:altLabel>payer_cd</skos:altLabel>
+    <hospital:sourceTable>main.bills</hospital:sourceTable>
+    <hospital:sourceColumn>payer_cd</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#patientCreatedAt">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">Created at</rdfs:label>
+    <rdfs:comment xml:lang="en">Date and time the patient record was created.</rdfs:comment>
+    <skos:altLabel>created_at</skos:altLabel>
+    <hospital:sourceTable>main.patients</hospital:sourceTable>
+    <hospital:sourceColumn>created_at</hospital:sourceColumn>
+    <hospital:sourceDataType>TIMESTAMP</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#outpatientVisitChiefComplaint">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#OutpatientVisit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Chief Complaint</rdfs:label>
+    <rdfs:comment xml:lang="en">Chief Complaint of the outpatient visit.</rdfs:comment>
+    <skos:altLabel>chief_complaint</skos:altLabel>
+    <hospital:sourceTable>main.opd_visits</hospital:sourceTable>
+    <hospital:sourceColumn>chief_complaint</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#doctorDocumentID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Doctor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Document ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the doctor record.</rdfs:comment>
+    <skos:altLabel>doc_id</skos:altLabel>
+    <hospital:sourceTable>main.doctors</hospital:sourceTable>
+    <hospital:sourceColumn>doc_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#vCurrentInpatientWardNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#VCurrentInpatient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Ward Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Ward Number recorded for the v current inpatient.</rdfs:comment>
+    <skos:altLabel>ward_no</skos:altLabel>
+    <hospital:sourceTable>main.v_current_inpatients</hospital:sourceTable>
+    <hospital:sourceColumn>ward_no</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#labOrderOrderTimestamp">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabOrder"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">Order Timestamp</rdfs:label>
+    <rdfs:comment xml:lang="en">Order Timestamp for the lab order.</rdfs:comment>
+    <skos:altLabel>order_ts</skos:altLabel>
+    <hospital:sourceTable>main.lab_orders</hospital:sourceTable>
+    <hospital:sourceColumn>order_ts</hospital:sourceColumn>
+    <hospital:sourceDataType>TIMESTAMP</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#employeeDesignationCode">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Employee"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Designation Code</rdfs:label>
+    <rdfs:comment xml:lang="en">Classification of the employee: designation code.</rdfs:comment>
+    <skos:altLabel>desig_cd</skos:altLabel>
+    <hospital:sourceTable>main.employees</hospital:sourceTable>
+    <hospital:sourceColumn>desig_cd</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#pharmacyItemGenericName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#PharmacyItem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Generic Name</rdfs:label>
+    <rdfs:comment xml:lang="en">Generic Name of the pharmacy item.</rdfs:comment>
+    <skos:altLabel>generic_nm</skos:altLabel>
+    <hospital:sourceTable>main.pharmacy_items</hospital:sourceTable>
+    <hospital:sourceColumn>generic_nm</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>direct_identifier</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#prescriptionItemCode">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Prescription"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Item Code</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related pharmacy item record.</rdfs:comment>
+    <skos:altLabel>item_cd</skos:altLabel>
+    <hospital:sourceTable>main.prescriptions</hospital:sourceTable>
+    <hospital:sourceColumn>item_cd</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#billNetAmount">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Bill"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Net Amount</rdfs:label>
+    <rdfs:comment xml:lang="en">Monetary value: net amount for the bill.</rdfs:comment>
+    <skos:altLabel>net_amt</skos:altLabel>
+    <hospital:sourceTable>main.bills</hospital:sourceTable>
+    <hospital:sourceColumn>net_amt</hospital:sourceColumn>
+    <hospital:sourceDataType>NUMERIC(12, 2)</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#vCurrentInpatientAdmissionID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#VCurrentInpatient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Admission ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Identifier of the admission associated with this v current inpatient.</rdfs:comment>
+    <skos:altLabel>adm_id</skos:altLabel>
+    <hospital:sourceTable>main.v_current_inpatients</hospital:sourceTable>
+    <hospital:sourceColumn>adm_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/hospital#confidence">
+    <rdfs:label xml:lang="en">confidence</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#billInsurancePolicyNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Bill"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Insurance Policy Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Insurance Policy Number recorded for the bill.</rdfs:comment>
+    <skos:altLabel>ins_policy_no</skos:altLabel>
+    <hospital:sourceTable>main.bills</hospital:sourceTable>
+    <hospital:sourceColumn>ins_policy_no</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#auditLogEntityKey">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#AuditLog"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Entity Key</rdfs:label>
+    <rdfs:comment xml:lang="en">Entity Key of the audit log.</rdfs:comment>
+    <skos:altLabel>entity_key</skos:altLabel>
+    <hospital:sourceTable>main.audit_log</hospital:sourceTable>
+    <hospital:sourceColumn>entity_key</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#labResultParameterName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabResult"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Parameter Name</rdfs:label>
+    <rdfs:comment xml:lang="en">Parameter Name of the lab result.</rdfs:comment>
+    <skos:altLabel>param_nm</skos:altLabel>
+    <hospital:sourceTable>main.lab_results</hospital:sourceTable>
+    <hospital:sourceColumn>param_nm</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>direct_identifier</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#vCurrentInpatientBedNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#VCurrentInpatient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Bed Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Bed Number recorded for the v current inpatient.</rdfs:comment>
+    <skos:altLabel>bed_no</skos:altLabel>
+    <hospital:sourceTable>main.v_current_inpatients</hospital:sourceTable>
+    <hospital:sourceColumn>bed_no</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#labOrderVisitID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabOrder"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Visit ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related outpatient visit record.</rdfs:comment>
+    <skos:altLabel>visit_id</skos:altLabel>
+    <hospital:sourceTable>main.lab_orders</hospital:sourceTable>
+    <hospital:sourceColumn>visit_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#auditLogLogID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#AuditLog"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Log ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the audit log record.</rdfs:comment>
+    <skos:altLabel>log_id</skos:altLabel>
+    <hospital:sourceTable>main.audit_log</hospital:sourceTable>
+    <hospital:sourceColumn>log_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#auditLogActionCode">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#AuditLog"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Action Code</rdfs:label>
+    <rdfs:comment xml:lang="en">Classification of the audit log: action code.</rdfs:comment>
+    <skos:altLabel>action_cd</skos:altLabel>
+    <hospital:sourceTable>main.audit_log</hospital:sourceTable>
+    <hospital:sourceColumn>action_cd</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#labOrderAdmissionID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabOrder"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Admission ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related admission record.</rdfs:comment>
+    <skos:altLabel>adm_id</skos:altLabel>
+    <hospital:sourceTable>main.lab_orders</hospital:sourceTable>
+    <hospital:sourceColumn>adm_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#admissionPatientID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Patient ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related patient record.</rdfs:comment>
+    <skos:altLabel>pat_id</skos:altLabel>
+    <hospital:sourceTable>main.admissions</hospital:sourceTable>
+    <hospital:sourceColumn>pat_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#patientLastName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Last Name</rdfs:label>
+    <rdfs:comment xml:lang="en">Last Name of the patient.</rdfs:comment>
+    <skos:altLabel>lname</skos:altLabel>
+    <hospital:sourceTable>main.patients</hospital:sourceTable>
+    <hospital:sourceColumn>lname</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>direct_identifier</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#billPatientID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Bill"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Patient ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related patient record.</rdfs:comment>
+    <skos:altLabel>pat_id</skos:altLabel>
+    <hospital:sourceTable>main.bills</hospital:sourceTable>
+    <hospital:sourceColumn>pat_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#auditLogEntityName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#AuditLog"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Entity Name</rdfs:label>
+    <rdfs:comment xml:lang="en">Entity Name of the audit log.</rdfs:comment>
+    <skos:altLabel>entity_nm</skos:altLabel>
+    <hospital:sourceTable>main.audit_log</hospital:sourceTable>
+    <hospital:sourceColumn>entity_nm</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>direct_identifier</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#auditLogLogTimestamp">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#AuditLog"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">Log Timestamp</rdfs:label>
+    <rdfs:comment xml:lang="en">Log Timestamp for the audit log.</rdfs:comment>
+    <skos:altLabel>log_ts</skos:altLabel>
+    <hospital:sourceTable>main.audit_log</hospital:sourceTable>
+    <hospital:sourceColumn>log_ts</hospital:sourceColumn>
+    <hospital:sourceDataType>TIMESTAMP</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#admissionBedNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Bed Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Bed Number recorded for the admission.</rdfs:comment>
+    <skos:altLabel>bed_no</skos:altLabel>
+    <hospital:sourceTable>main.admissions</hospital:sourceTable>
+    <hospital:sourceColumn>bed_no</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#billAdmission">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Bill"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:label xml:lang="en">has admission</rdfs:label>
+    <rdfs:comment xml:lang="en">Each bill refers to at most one admission (via adm_id).</rdfs:comment>
+    <hospital:sourceTable>main.bills</hospital:sourceTable>
+    <hospital:sourceColumn>adm_id</hospital:sourceColumn>
+    <hospital:inferred rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:inferred>
+    <hospital:confidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</hospital:confidence>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#billBillDate">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Bill"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:label xml:lang="en">Bill Date</rdfs:label>
+    <rdfs:comment xml:lang="en">Bill Date for the bill.</rdfs:comment>
+    <skos:altLabel>bill_dt</skos:altLabel>
+    <hospital:sourceTable>main.bills</hospital:sourceTable>
+    <hospital:sourceColumn>bill_dt</hospital:sourceColumn>
+    <hospital:sourceDataType>DATE</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#admissionDoctor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#Doctor"/>
+    <rdfs:label xml:lang="en">has doctor</rdfs:label>
+    <rdfs:comment xml:lang="en">Each admission refers to at most one doctor (via doc_id).</rdfs:comment>
+    <hospital:sourceTable>main.admissions</hospital:sourceTable>
+    <hospital:sourceColumn>doc_id</hospital:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#departmentHeadOfDepartmentEmployee">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Department"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#Employee"/>
+    <rdfs:label xml:lang="en">has head of department employee</rdfs:label>
+    <rdfs:comment xml:lang="en">Each department refers to at most one employee (via hod_emp_id).</rdfs:comment>
+    <hospital:sourceTable>main.departments</hospital:sourceTable>
+    <hospital:sourceColumn>hod_emp_id</hospital:sourceColumn>
+    <hospital:inferred rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:inferred>
+    <hospital:confidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.6</hospital:confidence>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#vCurrentInpatientUHID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#VCurrentInpatient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">UHID</rdfs:label>
+    <rdfs:comment xml:lang="en">UHID of the v current inpatient.</rdfs:comment>
+    <skos:altLabel>uhid</skos:altLabel>
+    <hospital:sourceTable>main.v_current_inpatients</hospital:sourceTable>
+    <hospital:sourceColumn>uhid</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#departmentDepartmentID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Department"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Department ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the department record.</rdfs:comment>
+    <skos:altLabel>dept_id</skos:altLabel>
+    <hospital:sourceTable>main.departments</hospital:sourceTable>
+    <hospital:sourceColumn>dept_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#doctorEmployeeID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Doctor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Employee ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related employee record.</rdfs:comment>
+    <skos:altLabel>emp_id</skos:altLabel>
+    <hospital:sourceTable>main.doctors</hospital:sourceTable>
+    <hospital:sourceColumn>emp_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#employeeMobileNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Employee"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Mobile Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Mobile Number recorded for the employee.</rdfs:comment>
+    <skos:altLabel>mob_no</skos:altLabel>
+    <hospital:sourceTable>main.employees</hospital:sourceTable>
+    <hospital:sourceColumn>mob_no</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>contact</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#employeeEmail">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Employee"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Email</rdfs:label>
+    <rdfs:comment xml:lang="en">Email of the employee.</rdfs:comment>
+    <skos:altLabel>email</skos:altLabel>
+    <hospital:sourceTable>main.employees</hospital:sourceTable>
+    <hospital:sourceColumn>email</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>contact</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#prescriptionItem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Prescription"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#PharmacyItem"/>
+    <rdfs:label xml:lang="en">has item</rdfs:label>
+    <rdfs:comment xml:lang="en">Each prescription refers to at most one pharmacy item (via item_cd).</rdfs:comment>
+    <hospital:sourceTable>main.prescriptions</hospital:sourceTable>
+    <hospital:sourceColumn>item_cd</hospital:sourceColumn>
+    <hospital:inferred rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:inferred>
+    <hospital:confidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</hospital:confidence>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#employeeIsActive">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Employee"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Is Active</rdfs:label>
+    <rdfs:comment xml:lang="en">Indicates whether the employee is active.</rdfs:comment>
+    <skos:altLabel>is_active</skos:altLabel>
+    <hospital:sourceTable>main.employees</hospital:sourceTable>
+    <hospital:sourceColumn>is_active</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#pharmacyItemReorderLevel">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#PharmacyItem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Reorder Level</rdfs:label>
+    <rdfs:comment xml:lang="en">Reorder Level of the pharmacy item.</rdfs:comment>
+    <skos:altLabel>reorder_lvl</skos:altLabel>
+    <hospital:sourceTable>main.pharmacy_items</hospital:sourceTable>
+    <hospital:sourceColumn>reorder_lvl</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#employeeDepartment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Employee"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#Department"/>
+    <rdfs:label xml:lang="en">has department</rdfs:label>
+    <rdfs:comment xml:lang="en">Each employee refers to at most one department (via dept_id).</rdfs:comment>
+    <hospital:sourceTable>main.employees</hospital:sourceTable>
+    <hospital:sourceColumn>dept_id</hospital:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#paymentTransactionReference">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Payment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Transaction Reference</rdfs:label>
+    <rdfs:comment xml:lang="en">Transaction Reference of the payment.</rdfs:comment>
+    <skos:altLabel>txn_ref</skos:altLabel>
+    <hospital:sourceTable>main.payments</hospital:sourceTable>
+    <hospital:sourceColumn>txn_ref</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#billItemLineNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#BillItem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Line Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the bill item record.</rdfs:comment>
+    <skos:altLabel>line_no</skos:altLabel>
+    <hospital:sourceTable>main.bill_items</hospital:sourceTable>
+    <hospital:sourceColumn>line_no</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#admissionDoctorID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Doctor ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related doctor record.</rdfs:comment>
+    <skos:altLabel>doc_id</skos:altLabel>
+    <hospital:sourceTable>main.admissions</hospital:sourceTable>
+    <hospital:sourceColumn>doc_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#billItemBill">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#BillItem"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#Bill"/>
+    <rdfs:label xml:lang="en">has bill</rdfs:label>
+    <rdfs:comment xml:lang="en">Each bill item refers to at most one bill (via bill_id).</rdfs:comment>
+    <hospital:sourceTable>main.bill_items</hospital:sourceTable>
+    <hospital:sourceColumn>bill_id</hospital:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#labResultOrderID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabResult"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Order ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related lab order record.</rdfs:comment>
+    <skos:altLabel>order_id</skos:altLabel>
+    <hospital:sourceTable>main.lab_results</hospital:sourceTable>
+    <hospital:sourceColumn>order_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#outpatientVisitPatientID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#OutpatientVisit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Patient ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related patient record.</rdfs:comment>
+    <skos:altLabel>pat_id</skos:altLabel>
+    <hospital:sourceTable>main.opd_visits</hospital:sourceTable>
+    <hospital:sourceColumn>pat_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#pharmacyItemItemName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#PharmacyItem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Item Name</rdfs:label>
+    <rdfs:comment xml:lang="en">Item Name of the pharmacy item.</rdfs:comment>
+    <skos:altLabel>item_nm</skos:altLabel>
+    <hospital:sourceTable>main.pharmacy_items</hospital:sourceTable>
+    <hospital:sourceColumn>item_nm</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>direct_identifier</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#billBillID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Bill"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Bill ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the bill record.</rdfs:comment>
+    <skos:altLabel>bill_id</skos:altLabel>
+    <hospital:sourceTable>main.bills</hospital:sourceTable>
+    <hospital:sourceColumn>bill_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#paymentPaymentModeCode">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Payment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Payment Mode Code</rdfs:label>
+    <rdfs:comment xml:lang="en">Classification of the payment: payment mode code.</rdfs:comment>
+    <skos:altLabel>pmt_mode_cd</skos:altLabel>
+    <hospital:sourceTable>main.payments</hospital:sourceTable>
+    <hospital:sourceColumn>pmt_mode_cd</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#pharmacyItemItemCode">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#PharmacyItem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Item Code</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the pharmacy item record.</rdfs:comment>
+    <skos:altLabel>item_cd</skos:altLabel>
+    <hospital:sourceTable>main.pharmacy_items</hospital:sourceTable>
+    <hospital:sourceColumn>item_cd</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#prescriptionPrescriptionID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Prescription"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Prescription ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the prescription record.</rdfs:comment>
+    <skos:altLabel>rx_id</skos:altLabel>
+    <hospital:sourceTable>main.prescriptions</hospital:sourceTable>
+    <hospital:sourceColumn>rx_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:primaryKey>
+    <hospital:sensitivity>health</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#admissionWardNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Ward Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Ward Number recorded for the admission.</rdfs:comment>
+    <skos:altLabel>ward_no</skos:altLabel>
+    <hospital:sourceTable>main.admissions</hospital:sourceTable>
+    <hospital:sourceColumn>ward_no</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#admissionDepartment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#Department"/>
+    <rdfs:label xml:lang="en">has department</rdfs:label>
+    <rdfs:comment xml:lang="en">Each admission refers to at most one department (via dept_id).</rdfs:comment>
+    <hospital:sourceTable>main.admissions</hospital:sourceTable>
+    <hospital:sourceColumn>dept_id</hospital:sourceColumn>
+    <hospital:inferred rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:inferred>
+    <hospital:confidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</hospital:confidence>
+  </owl:ObjectProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/hospital#isView">
+    <rdfs:label xml:lang="en">is view</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#paymentPaymentID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Payment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Payment ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the payment record.</rdfs:comment>
+    <skos:altLabel>pmt_id</skos:altLabel>
+    <hospital:sourceTable>main.payments</hospital:sourceTable>
+    <hospital:sourceColumn>pmt_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#labOrderTestCode">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabOrder"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Test Code</rdfs:label>
+    <rdfs:comment xml:lang="en">Classification of the lab order: test code.</rdfs:comment>
+    <skos:altLabel>test_cd</skos:altLabel>
+    <hospital:sourceTable>main.lab_orders</hospital:sourceTable>
+    <hospital:sourceColumn>test_cd</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#paymentPaymentDate">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Payment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">Payment Date</rdfs:label>
+    <rdfs:comment xml:lang="en">Payment Date for the payment.</rdfs:comment>
+    <skos:altLabel>pmt_dt</skos:altLabel>
+    <hospital:sourceTable>main.payments</hospital:sourceTable>
+    <hospital:sourceColumn>pmt_dt</hospital:sourceColumn>
+    <hospital:sourceDataType>TIMESTAMP</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#employeeJoinDate">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Employee"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:label xml:lang="en">Join Date</rdfs:label>
+    <rdfs:comment xml:lang="en">Join Date for the employee.</rdfs:comment>
+    <skos:altLabel>join_dt</skos:altLabel>
+    <hospital:sourceTable>main.employees</hospital:sourceTable>
+    <hospital:sourceColumn>join_dt</hospital:sourceColumn>
+    <hospital:sourceDataType>DATE</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#labResultAbnormalFlag">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabResult"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Abnormal Flag</rdfs:label>
+    <rdfs:comment xml:lang="en">Indicates whether the lab result is abnormal.</rdfs:comment>
+    <skos:altLabel>abnormal_flg</skos:altLabel>
+    <hospital:sourceTable>main.lab_results</hospital:sourceTable>
+    <hospital:sourceColumn>abnormal_flg</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#employeeFirstName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Employee"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">First Name</rdfs:label>
+    <rdfs:comment xml:lang="en">First Name of the employee.</rdfs:comment>
+    <skos:altLabel>fname</skos:altLabel>
+    <hospital:sourceTable>main.employees</hospital:sourceTable>
+    <hospital:sourceColumn>fname</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>direct_identifier</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#admissionAdmissionTypeCode">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Admission Type Code</rdfs:label>
+    <rdfs:comment xml:lang="en">Classification of the admission: admission type code.</rdfs:comment>
+    <skos:altLabel>adm_type_cd</skos:altLabel>
+    <hospital:sourceTable>main.admissions</hospital:sourceTable>
+    <hospital:sourceColumn>adm_type_cd</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#outpatientVisitDoctor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#OutpatientVisit"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#Doctor"/>
+    <rdfs:label xml:lang="en">has doctor</rdfs:label>
+    <rdfs:comment xml:lang="en">Each outpatient visit refers to at most one doctor (via doc_id).</rdfs:comment>
+    <hospital:sourceTable>main.opd_visits</hospital:sourceTable>
+    <hospital:sourceColumn>doc_id</hospital:sourceColumn>
+    <hospital:inferred rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:inferred>
+    <hospital:confidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</hospital:confidence>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#labOrderAdmission">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabOrder"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:label xml:lang="en">has admission</rdfs:label>
+    <rdfs:comment xml:lang="en">Each lab order refers to at most one admission (via adm_id).</rdfs:comment>
+    <hospital:sourceTable>main.lab_orders</hospital:sourceTable>
+    <hospital:sourceColumn>adm_id</hospital:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#pharmacyItemFormCode">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#PharmacyItem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Form Code</rdfs:label>
+    <rdfs:comment xml:lang="en">Classification of the pharmacy item: form code.</rdfs:comment>
+    <skos:altLabel>form_cd</skos:altLabel>
+    <hospital:sourceTable>main.pharmacy_items</hospital:sourceTable>
+    <hospital:sourceColumn>form_cd</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#prescriptionVisitID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Prescription"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Visit ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related outpatient visit record.</rdfs:comment>
+    <skos:altLabel>visit_id</skos:altLabel>
+    <hospital:sourceTable>main.prescriptions</hospital:sourceTable>
+    <hospital:sourceColumn>visit_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#billGrossAmount">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Bill"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Gross Amount</rdfs:label>
+    <rdfs:comment xml:lang="en">Monetary value: gross amount for the bill.</rdfs:comment>
+    <skos:altLabel>gross_amt</skos:altLabel>
+    <hospital:sourceTable>main.bills</hospital:sourceTable>
+    <hospital:sourceColumn>gross_amt</hospital:sourceColumn>
+    <hospital:sourceDataType>NUMERIC(12, 2)</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#labOrderPriorityFlag">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabOrder"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Priority Flag</rdfs:label>
+    <rdfs:comment xml:lang="en">Indicates whether the lab order is priority.</rdfs:comment>
+    <skos:altLabel>priority_flg</skos:altLabel>
+    <hospital:sourceTable>main.lab_orders</hospital:sourceTable>
+    <hospital:sourceColumn>priority_flg</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#patientDateOfBirth">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:label xml:lang="en">Date of Birth</rdfs:label>
+    <rdfs:comment xml:lang="en">Date of Birth for the patient.</rdfs:comment>
+    <skos:altLabel>dob</skos:altLabel>
+    <hospital:sourceTable>main.patients</hospital:sourceTable>
+    <hospital:sourceColumn>dob</hospital:sourceColumn>
+    <hospital:sourceDataType>DATE</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>quasi_identifier</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#outpatientVisitFollowupDate">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#OutpatientVisit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:label xml:lang="en">Followup Date</rdfs:label>
+    <rdfs:comment xml:lang="en">Followup Date for the outpatient visit.</rdfs:comment>
+    <skos:altLabel>followup_dt</skos:altLabel>
+    <hospital:sourceTable>main.opd_visits</hospital:sourceTable>
+    <hospital:sourceColumn>followup_dt</hospital:sourceColumn>
+    <hospital:sourceDataType>DATE</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#billAdmissionID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Bill"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Admission ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related admission record.</rdfs:comment>
+    <skos:altLabel>adm_id</skos:altLabel>
+    <hospital:sourceTable>main.bills</hospital:sourceTable>
+    <hospital:sourceColumn>adm_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#admissionDepartmentID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Department ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related department record.</rdfs:comment>
+    <skos:altLabel>dept_id</skos:altLabel>
+    <hospital:sourceTable>main.admissions</hospital:sourceTable>
+    <hospital:sourceColumn>dept_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#prescriptionDosage">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Prescription"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Dosage</rdfs:label>
+    <rdfs:comment xml:lang="en">Dosage of the prescription.</rdfs:comment>
+    <skos:altLabel>dosage</skos:altLabel>
+    <hospital:sourceTable>main.prescriptions</hospital:sourceTable>
+    <hospital:sourceColumn>dosage</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#patientPatientID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Patient ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the patient record.</rdfs:comment>
+    <skos:altLabel>pat_id</skos:altLabel>
+    <hospital:sourceTable>main.patients</hospital:sourceTable>
+    <hospital:sourceColumn>pat_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#billItemUnitPrice">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#BillItem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Unit Price</rdfs:label>
+    <rdfs:comment xml:lang="en">Monetary value: unit price for the bill item.</rdfs:comment>
+    <skos:altLabel>unit_price</skos:altLabel>
+    <hospital:sourceTable>main.bill_items</hospital:sourceTable>
+    <hospital:sourceColumn>unit_price</hospital:sourceColumn>
+    <hospital:sourceDataType>NUMERIC(10, 2)</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/hospital#sensitivity">
+    <rdfs:label xml:lang="en">sensitivity</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#doctorConsultFee">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Doctor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Consult Fee</rdfs:label>
+    <rdfs:comment xml:lang="en">Monetary value: consult fee for the doctor.</rdfs:comment>
+    <skos:altLabel>consult_fee</skos:altLabel>
+    <hospital:sourceTable>main.doctors</hospital:sourceTable>
+    <hospital:sourceColumn>consult_fee</hospital:sourceColumn>
+    <hospital:sourceDataType>NUMERIC(10, 2)</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#admissionStatusCode">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Status Code</rdfs:label>
+    <rdfs:comment xml:lang="en">Classification of the admission: status code.</rdfs:comment>
+    <skos:altLabel>status_cd</skos:altLabel>
+    <hospital:sourceTable>main.admissions</hospital:sourceTable>
+    <hospital:sourceColumn>status_cd</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#outpatientVisitVisitDate">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#OutpatientVisit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">Visit Date</rdfs:label>
+    <rdfs:comment xml:lang="en">Visit Date for the outpatient visit.</rdfs:comment>
+    <skos:altLabel>visit_dt</skos:altLabel>
+    <hospital:sourceTable>main.opd_visits</hospital:sourceTable>
+    <hospital:sourceColumn>visit_dt</hospital:sourceColumn>
+    <hospital:sourceDataType>TIMESTAMP</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#departmentHeadOfDepartmentEmployeeID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Department"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Head of Department Employee ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related employee record.</rdfs:comment>
+    <skos:altLabel>hod_emp_id</skos:altLabel>
+    <hospital:sourceTable>main.departments</hospital:sourceTable>
+    <hospital:sourceColumn>hod_emp_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#labResultResultID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabResult"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Result ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the lab result record.</rdfs:comment>
+    <skos:altLabel>result_id</skos:altLabel>
+    <hospital:sourceTable>main.lab_results</hospital:sourceTable>
+    <hospital:sourceColumn>result_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#auditLogUserID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#AuditLog"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">User ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Identifier of the user associated with this audit log.</rdfs:comment>
+    <skos:altLabel>usr_id</skos:altLabel>
+    <hospital:sourceTable>main.audit_log</hospital:sourceTable>
+    <hospital:sourceColumn>usr_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#prescriptionAdmissionID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Prescription"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Admission ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related admission record.</rdfs:comment>
+    <skos:altLabel>adm_id</skos:altLabel>
+    <hospital:sourceTable>main.prescriptions</hospital:sourceTable>
+    <hospital:sourceColumn>adm_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#admissionAdmissionDate">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">Admission Date</rdfs:label>
+    <rdfs:comment xml:lang="en">Admission Date for the admission.</rdfs:comment>
+    <skos:altLabel>adm_dt</skos:altLabel>
+    <hospital:sourceTable>main.admissions</hospital:sourceTable>
+    <hospital:sourceColumn>adm_dt</hospital:sourceColumn>
+    <hospital:sourceDataType>TIMESTAMP</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#billItemQuantity">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#BillItem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Quantity</rdfs:label>
+    <rdfs:comment xml:lang="en">Quantity of the bill item.</rdfs:comment>
+    <skos:altLabel>qty</skos:altLabel>
+    <hospital:sourceTable>main.bill_items</hospital:sourceTable>
+    <hospital:sourceColumn>qty</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#patientMobileNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Mobile Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Mobile Number recorded for the patient.</rdfs:comment>
+    <skos:altLabel>mob_no</skos:altLabel>
+    <hospital:sourceTable>main.patients</hospital:sourceTable>
+    <hospital:sourceColumn>mob_no</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>contact</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#labResultResultValue">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabResult"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Result Value</rdfs:label>
+    <rdfs:comment xml:lang="en">Result Value of the lab result.</rdfs:comment>
+    <skos:altLabel>result_val</skos:altLabel>
+    <hospital:sourceTable>main.lab_results</hospital:sourceTable>
+    <hospital:sourceColumn>result_val</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#labOrderOrderID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabOrder"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Order ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the lab order record.</rdfs:comment>
+    <skos:altLabel>order_id</skos:altLabel>
+    <hospital:sourceTable>main.lab_orders</hospital:sourceTable>
+    <hospital:sourceColumn>order_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#doctorRegNumber">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Doctor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Reg Number</rdfs:label>
+    <rdfs:comment xml:lang="en">Reg Number recorded for the doctor.</rdfs:comment>
+    <skos:altLabel>reg_no</skos:altLabel>
+    <hospital:sourceTable>main.doctors</hospital:sourceTable>
+    <hospital:sourceColumn>reg_no</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#outpatientVisitDoctorID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#OutpatientVisit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Doctor ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related doctor record.</rdfs:comment>
+    <skos:altLabel>doc_id</skos:altLabel>
+    <hospital:sourceTable>main.opd_visits</hospital:sourceTable>
+    <hospital:sourceColumn>doc_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#employeeEmployeeID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Employee"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Employee ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the employee record.</rdfs:comment>
+    <skos:altLabel>emp_id</skos:altLabel>
+    <hospital:sourceTable>main.employees</hospital:sourceTable>
+    <hospital:sourceColumn>emp_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#billDiscountAmount">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Bill"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Discount Amount</rdfs:label>
+    <rdfs:comment xml:lang="en">Monetary value: discount amount for the bill.</rdfs:comment>
+    <skos:altLabel>disc_amt</skos:altLabel>
+    <hospital:sourceTable>main.bills</hospital:sourceTable>
+    <hospital:sourceColumn>disc_amt</hospital:sourceColumn>
+    <hospital:sourceDataType>NUMERIC(12, 2)</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#paymentBill">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Payment"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#Bill"/>
+    <rdfs:label xml:lang="en">has bill</rdfs:label>
+    <rdfs:comment xml:lang="en">Each payment refers to at most one bill (via bill_id).</rdfs:comment>
+    <hospital:sourceTable>main.payments</hospital:sourceTable>
+    <hospital:sourceColumn>bill_id</hospital:sourceColumn>
+    <hospital:inferred rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:inferred>
+    <hospital:confidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</hospital:confidence>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#patientAddressLine1">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Address Line1</rdfs:label>
+    <rdfs:comment xml:lang="en">Address Line1 of the patient.</rdfs:comment>
+    <skos:altLabel>addr_line1</skos:altLabel>
+    <hospital:sourceTable>main.patients</hospital:sourceTable>
+    <hospital:sourceColumn>addr_line1</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>contact</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/hospital#primaryKey">
+    <rdfs:label xml:lang="en">primary key</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#patientGender">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Gender</rdfs:label>
+    <rdfs:comment xml:lang="en">Gender of the patient.</rdfs:comment>
+    <skos:altLabel>gender</skos:altLabel>
+    <hospital:sourceTable>main.patients</hospital:sourceTable>
+    <hospital:sourceColumn>gender</hospital:sourceColumn>
+    <hospital:sourceDataType>CHAR(1)</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>quasi_identifier</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#labResultUnitOfMeasure">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabResult"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Unit of Measure</rdfs:label>
+    <rdfs:comment xml:lang="en">Unit of Measure of the lab result.</rdfs:comment>
+    <skos:altLabel>uom</skos:altLabel>
+    <hospital:sourceTable>main.lab_results</hospital:sourceTable>
+    <hospital:sourceColumn>uom</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#labResultResultTimestamp">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabResult"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">Result Timestamp</rdfs:label>
+    <rdfs:comment xml:lang="en">Result Timestamp for the lab result.</rdfs:comment>
+    <skos:altLabel>result_ts</skos:altLabel>
+    <hospital:sourceTable>main.lab_results</hospital:sourceTable>
+    <hospital:sourceColumn>result_ts</hospital:sourceColumn>
+    <hospital:sourceDataType>TIMESTAMP</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#billItemServiceCode">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#BillItem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Service Code</rdfs:label>
+    <rdfs:comment xml:lang="en">Classification of the bill item: service code.</rdfs:comment>
+    <skos:altLabel>svc_cd</skos:altLabel>
+    <hospital:sourceTable>main.bill_items</hospital:sourceTable>
+    <hospital:sourceColumn>svc_cd</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#paymentAmount">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Payment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Amount</rdfs:label>
+    <rdfs:comment xml:lang="en">Amount of the payment.</rdfs:comment>
+    <skos:altLabel>amt</skos:altLabel>
+    <hospital:sourceTable>main.payments</hospital:sourceTable>
+    <hospital:sourceColumn>amt</hospital:sourceColumn>
+    <hospital:sourceDataType>NUMERIC(12, 2)</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#billItemBillID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#BillItem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Bill ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the bill item record.</rdfs:comment>
+    <skos:altLabel>bill_id</skos:altLabel>
+    <hospital:sourceTable>main.bill_items</hospital:sourceTable>
+    <hospital:sourceColumn>bill_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#admissionPrimaryDiagnosisICD">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Primary Diagnosis ICD</rdfs:label>
+    <rdfs:comment xml:lang="en">Primary Diagnosis ICD of the admission.</rdfs:comment>
+    <skos:altLabel>prim_dx_icd</skos:altLabel>
+    <hospital:sourceTable>main.admissions</hospital:sourceTable>
+    <hospital:sourceColumn>prim_dx_icd</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>health</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#departmentDepartmentName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Department"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Department Name</rdfs:label>
+    <rdfs:comment xml:lang="en">Department Name of the department.</rdfs:comment>
+    <skos:altLabel>dept_nm</skos:altLabel>
+    <hospital:sourceTable>main.departments</hospital:sourceTable>
+    <hospital:sourceColumn>dept_nm</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hospital:nullable>
+    <hospital:sensitivity>direct_identifier</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#labResultReferenceRange">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabResult"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Reference Range</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference Range of the lab result.</rdfs:comment>
+    <skos:altLabel>ref_range</skos:altLabel>
+    <hospital:sourceTable>main.lab_results</hospital:sourceTable>
+    <hospital:sourceColumn>ref_range</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#patientBloodGroup">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Blood Group</rdfs:label>
+    <rdfs:comment xml:lang="en">Blood Group of the patient.</rdfs:comment>
+    <skos:altLabel>blood_grp</skos:altLabel>
+    <hospital:sourceTable>main.patients</hospital:sourceTable>
+    <hospital:sourceColumn>blood_grp</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>health</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#billItemLineAmount">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#BillItem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Line Amount</rdfs:label>
+    <rdfs:comment xml:lang="en">Monetary value: line amount for the bill item.</rdfs:comment>
+    <skos:altLabel>line_amt</skos:altLabel>
+    <hospital:sourceTable>main.bill_items</hospital:sourceTable>
+    <hospital:sourceColumn>line_amt</hospital:sourceColumn>
+    <hospital:sourceDataType>NUMERIC(12, 2)</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#vCurrentInpatientFirstName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#VCurrentInpatient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">First Name</rdfs:label>
+    <rdfs:comment xml:lang="en">First Name of the v current inpatient.</rdfs:comment>
+    <skos:altLabel>fname</skos:altLabel>
+    <hospital:sourceTable>main.v_current_inpatients</hospital:sourceTable>
+    <hospital:sourceColumn>fname</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:sensitivity>direct_identifier</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#pharmacyItemMrp">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#PharmacyItem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">Mrp</rdfs:label>
+    <rdfs:comment xml:lang="en">Mrp of the pharmacy item.</rdfs:comment>
+    <skos:altLabel>mrp</skos:altLabel>
+    <hospital:sourceTable>main.pharmacy_items</hospital:sourceTable>
+    <hospital:sourceColumn>mrp</hospital:sourceColumn>
+    <hospital:sourceDataType>NUMERIC(10, 2)</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#employeeDepartmentID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Employee"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Department ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Reference to the related department record.</rdfs:comment>
+    <skos:altLabel>dept_id</skos:altLabel>
+    <hospital:sourceTable>main.employees</hospital:sourceTable>
+    <hospital:sourceColumn>dept_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#patientUHID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">UHID</rdfs:label>
+    <rdfs:comment xml:lang="en">UHID of the patient.</rdfs:comment>
+    <skos:altLabel>uhid</skos:altLabel>
+    <hospital:sourceTable>main.patients</hospital:sourceTable>
+    <hospital:sourceColumn>uhid</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/hospital#classification">
+    <rdfs:label xml:lang="en">classification</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#labOrderOrderedBy">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabOrder"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Ordered by</rdfs:label>
+    <rdfs:comment xml:lang="en">Ordered by of the lab order.</rdfs:comment>
+    <skos:altLabel>ordered_by</skos:altLabel>
+    <hospital:sourceTable>main.lab_orders</hospital:sourceTable>
+    <hospital:sourceColumn>ordered_by</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/hospital#associationLabel">
+    <rdfs:label xml:lang="en">association label</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#patientCity">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">City</rdfs:label>
+    <rdfs:comment xml:lang="en">City of the patient.</rdfs:comment>
+    <skos:altLabel>city</skos:altLabel>
+    <hospital:sourceTable>main.patients</hospital:sourceTable>
+    <hospital:sourceColumn>city</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#prescriptionDurationDays">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Prescription"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Duration Days</rdfs:label>
+    <rdfs:comment xml:lang="en">Duration Days of the prescription.</rdfs:comment>
+    <skos:altLabel>duration_days</skos:altLabel>
+    <hospital:sourceTable>main.prescriptions</hospital:sourceTable>
+    <hospital:sourceColumn>duration_days</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/hospital#domainArea">
+    <rdfs:label xml:lang="en">domain area</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#prescriptionFrequency">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Prescription"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">Frequency</rdfs:label>
+    <rdfs:comment xml:lang="en">Frequency of the prescription.</rdfs:comment>
+    <skos:altLabel>freq</skos:altLabel>
+    <hospital:sourceTable>main.prescriptions</hospital:sourceTable>
+    <hospital:sourceColumn>freq</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/hospital#sourceTable">
+    <rdfs:label xml:lang="en">source table</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/hospital#sourceColumn">
+    <rdfs:label xml:lang="en">source column</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#patientFirstName">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">First Name</rdfs:label>
+    <rdfs:comment xml:lang="en">First Name of the patient.</rdfs:comment>
+    <skos:altLabel>fname</skos:altLabel>
+    <hospital:sourceTable>main.patients</hospital:sourceTable>
+    <hospital:sourceColumn>fname</hospital:sourceColumn>
+    <hospital:sourceDataType>TEXT</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hospital:nullable>
+    <hospital:sensitivity>direct_identifier</hospital:sensitivity>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/hospital#admissionAdmissionID">
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">Admission ID</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique identifier of the admission record.</rdfs:comment>
+    <skos:altLabel>adm_id</skos:altLabel>
+    <hospital:sourceTable>main.admissions</hospital:sourceTable>
+    <hospital:sourceColumn>adm_id</hospital:sourceColumn>
+    <hospital:sourceDataType>INTEGER</hospital:sourceDataType>
+    <hospital:nullable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:nullable>
+    <hospital:primaryKey rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:DatatypeProperty>
+  <owl:Ontology rdf:about="https://example.org/ontology/hospital">
+    <dcterms:title xml:lang="en">hospital.db ontology</dcterms:title>
+    <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-15</dcterms:created>
+    <owl:versionInfo>1.0.0</owl:versionInfo>
+    <dcterms:creator>Mani Gopalaratnam</dcterms:creator>
+    <rdfs:comment xml:lang="en">OWL 2 ontology generated from the sqlite schema of hospital.db: one class per table, a datatype property per column, an object property per foreign key and a pair of object properties per association. Descriptions by heuristic; domain: hospital patient management.</rdfs:comment>
+  </owl:Ontology>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/hospital#tag">
+    <rdfs:label xml:lang="en">tag</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/hospital#descriptionSource">
+    <rdfs:label xml:lang="en">description source</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/hospital#allowedValue">
+    <rdfs:label xml:lang="en">allowed value</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/hospital#inferred">
+    <rdfs:label xml:lang="en">inferred</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/hospital#sourceSystem">
+    <rdfs:label xml:lang="en">source system</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/hospital#sourceDataType">
+    <rdfs:label xml:lang="en">source data type</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/hospital#nullable">
+    <rdfs:label xml:lang="en">nullable</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#admissionPatient">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Admission"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#Patient"/>
+    <rdfs:label xml:lang="en">has patient</rdfs:label>
+    <rdfs:comment xml:lang="en">Each admission refers to exactly one patient (via pat_id).</rdfs:comment>
+    <hospital:sourceTable>main.admissions</hospital:sourceTable>
+    <hospital:sourceColumn>pat_id</hospital:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#outpatientVisitPatient">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#OutpatientVisit"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#Patient"/>
+    <rdfs:label xml:lang="en">has patient</rdfs:label>
+    <rdfs:comment xml:lang="en">Each outpatient visit refers to exactly one patient (via pat_id).</rdfs:comment>
+    <hospital:sourceTable>main.opd_visits</hospital:sourceTable>
+    <hospital:sourceColumn>pat_id</hospital:sourceColumn>
+    <hospital:inferred rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:inferred>
+    <hospital:confidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</hospital:confidence>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://example.org/ontology/hospital#OutpatientVisit">
+    <rdfs:label xml:lang="en">Outpatient Visit</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores outpatient visits records.</rdfs:comment>
+    <skos:altLabel>opd_visits</skos:altLabel>
+    <hospital:sourceTable>main.opd_visits</hospital:sourceTable>
+    <hospital:primaryKey>visit_id</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="Na503caa48997450c8411b43c180dd21b">
+        <owl:onProperty rdf:resource="https://example.org/ontology/hospital#outpatientVisitPatient"/>
+        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+        <owl:onClass rdf:resource="https://example.org/ontology/hospital#Patient"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/hospital#Admission">
+    <rdfs:label xml:lang="en">Admission</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores admissions records.</rdfs:comment>
+    <skos:altLabel>admissions</skos:altLabel>
+    <hospital:sourceTable>main.admissions</hospital:sourceTable>
+    <hospital:primaryKey>adm_id</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N1b021ff5b2ee42e3a5cf75dbf75f15a8">
+        <owl:onProperty rdf:resource="https://example.org/ontology/hospital#admissionPatient"/>
+        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+        <owl:onClass rdf:resource="https://example.org/ontology/hospital#Patient"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/hospital#Department">
+    <rdfs:label xml:lang="en">Department</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores departments records.</rdfs:comment>
+    <skos:altLabel>departments</skos:altLabel>
+    <hospital:sourceTable>main.departments</hospital:sourceTable>
+    <hospital:primaryKey>dept_id</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/hospital#Employee">
+    <rdfs:label xml:lang="en">Employee</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores employees records.</rdfs:comment>
+    <skos:altLabel>employees</skos:altLabel>
+    <hospital:sourceTable>main.employees</hospital:sourceTable>
+    <hospital:primaryKey>emp_id</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/hospital#Doctor">
+    <rdfs:label xml:lang="en">Doctor</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores doctors records.</rdfs:comment>
+    <skos:altLabel>doctors</skos:altLabel>
+    <hospital:sourceTable>main.doctors</hospital:sourceTable>
+    <hospital:primaryKey>doc_id</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N86e0feced21a4318953ecc2c6b4701ff">
+        <owl:onProperty rdf:resource="https://example.org/ontology/hospital#doctorEmployee"/>
+        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+        <owl:onClass rdf:resource="https://example.org/ontology/hospital#Employee"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/hospital#Prescription">
+    <rdfs:label xml:lang="en">Prescription</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores prescriptions records.</rdfs:comment>
+    <skos:altLabel>prescriptions</skos:altLabel>
+    <hospital:sourceTable>main.prescriptions</hospital:sourceTable>
+    <hospital:primaryKey>rx_id</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/hospital#PharmacyItem">
+    <rdfs:label xml:lang="en">Pharmacy Item</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores pharmacy items records.</rdfs:comment>
+    <skos:altLabel>pharmacy_items</skos:altLabel>
+    <hospital:sourceTable>main.pharmacy_items</hospital:sourceTable>
+    <hospital:primaryKey>item_cd</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/hospital#AuditLog">
+    <rdfs:label xml:lang="en">Audit Log</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores audit log records.</rdfs:comment>
+    <skos:altLabel>audit_log</skos:altLabel>
+    <hospital:sourceTable>main.audit_log</hospital:sourceTable>
+    <hospital:primaryKey>log_id</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#doctorEmployee">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Doctor"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#Employee"/>
+    <rdfs:label xml:lang="en">has employee</rdfs:label>
+    <rdfs:comment xml:lang="en">Each doctor refers to exactly one employee (via emp_id).</rdfs:comment>
+    <hospital:sourceTable>main.doctors</hospital:sourceTable>
+    <hospital:sourceColumn>emp_id</hospital:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://example.org/ontology/hospital#LabResult">
+    <rdfs:label xml:lang="en">Lab Result</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores lab results records.</rdfs:comment>
+    <skos:altLabel>lab_results</skos:altLabel>
+    <hospital:sourceTable>main.lab_results</hospital:sourceTable>
+    <hospital:primaryKey>result_id</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N256c134fdd914109a5b2fb482bebe58e">
+        <owl:onProperty rdf:resource="https://example.org/ontology/hospital#labResultOrder"/>
+        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+        <owl:onClass rdf:resource="https://example.org/ontology/hospital#LabOrder"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/hospital#Patient">
+    <rdfs:label xml:lang="en">Patient</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores patients records.</rdfs:comment>
+    <skos:altLabel>patients</skos:altLabel>
+    <hospital:sourceTable>main.patients</hospital:sourceTable>
+    <hospital:primaryKey>pat_id</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/hospital#Payment">
+    <rdfs:label xml:lang="en">Payment</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores payments records.</rdfs:comment>
+    <skos:altLabel>payments</skos:altLabel>
+    <hospital:sourceTable>main.payments</hospital:sourceTable>
+    <hospital:primaryKey>pmt_id</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#billPatient">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#Bill"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#Patient"/>
+    <rdfs:label xml:lang="en">has patient</rdfs:label>
+    <rdfs:comment xml:lang="en">Each bill refers to exactly one patient (via pat_id).</rdfs:comment>
+    <hospital:sourceTable>main.bills</hospital:sourceTable>
+    <hospital:sourceColumn>pat_id</hospital:sourceColumn>
+    <hospital:inferred rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:inferred>
+    <hospital:confidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</hospital:confidence>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://example.org/ontology/hospital#LabOrder">
+    <rdfs:label xml:lang="en">Lab Order</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores lab orders records.</rdfs:comment>
+    <skos:altLabel>lab_orders</skos:altLabel>
+    <hospital:sourceTable>main.lab_orders</hospital:sourceTable>
+    <hospital:primaryKey>order_id</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/hospital#Bill">
+    <rdfs:label xml:lang="en">Bill</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores bills records.</rdfs:comment>
+    <skos:altLabel>bills</skos:altLabel>
+    <hospital:sourceTable>main.bills</hospital:sourceTable>
+    <hospital:primaryKey>bill_id</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N373a70a7010f4732b576cf21796ffa88">
+        <owl:onProperty rdf:resource="https://example.org/ontology/hospital#billPatient"/>
+        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+        <owl:onClass rdf:resource="https://example.org/ontology/hospital#Patient"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/hospital#labResultOrder">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ontology/hospital#LabResult"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/hospital#LabOrder"/>
+    <rdfs:label xml:lang="en">has order</rdfs:label>
+    <rdfs:comment xml:lang="en">Each lab result refers to exactly one lab order (via order_id).</rdfs:comment>
+    <hospital:sourceTable>main.lab_results</hospital:sourceTable>
+    <hospital:sourceColumn>order_id</hospital:sourceColumn>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://example.org/ontology/hospital#BillItem">
+    <rdfs:label xml:lang="en">Bill Item</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores bill items records.</rdfs:comment>
+    <skos:altLabel>bill_items</skos:altLabel>
+    <hospital:sourceTable>main.bill_items</hospital:sourceTable>
+    <hospital:primaryKey>bill_id, line_no</hospital:primaryKey>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/hospital#VCurrentInpatient">
+    <rdfs:label xml:lang="en">V Current Inpatient</rdfs:label>
+    <rdfs:comment xml:lang="en">Stores v current inpatients records.</rdfs:comment>
+    <skos:altLabel>v_current_inpatients</skos:altLabel>
+    <hospital:sourceTable>main.v_current_inpatients</hospital:sourceTable>
+    <hospital:isView rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hospital:isView>
+    <hospital:descriptionSource>heuristic</hospital:descriptionSource>
+  </owl:Class>
+</rdf:RDF>

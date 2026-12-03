@@ -1,0 +1,168 @@
+Project "demo_group_landscape" {
+  database_type: 'mixed'
+}
+
+Table "hospital.main"."admissions" [note: 'Admissions — Stores admissions records.'] {
+  "adm_id" "INTEGER" [pk, note: 'Admission ID — Unique identifier of the admission record.']
+  "pat_id" "INTEGER" [not null, note: 'Patient ID — Reference to the related patient record.']
+  "doc_id" "INTEGER" [note: 'Doctor ID — Reference to the related doctor record.']
+  "ward_no" "TEXT" [note: 'Ward Number — Ward Number recorded for the admission.']
+  "bed_no" "TEXT" [note: 'Bed Number — Bed Number recorded for the admission.']
+  "adm_dt" "TIMESTAMP" [not null, note: 'Admission Date — Admission Date for the admission.']
+  "dis_dt" "TIMESTAMP" [note: 'Discharge Date — Discharge Date for the admission.']
+  "prim_dx_icd" "TEXT" [note: 'Primary Diagnosis ICD — Primary Diagnosis ICD of the admission.']
+}
+
+Table "hospital.main"."bills" [note: 'Bills — Stores bills records.'] {
+  "bill_id" "INTEGER" [pk, note: 'Bill ID — Unique identifier of the bill record.']
+  "adm_id" "INTEGER" [note: 'Admission ID — Reference to the related admission record.']
+  "pat_id" "INTEGER" [not null, note: 'Patient ID — Reference to the related patient record.']
+  "bill_dt" "DATE" [note: 'Bill Date — Bill Date for the bill.']
+  "gross_amt" "NUMERIC(12, 2)" [note: 'Gross Amount — Monetary value: gross amount for the bill.']
+  "disc_amt" "NUMERIC(12, 2)" [note: 'Discount Amount — Monetary value: discount amount for the bill.']
+  "net_amt" "NUMERIC(12, 2)" [note: 'Net Amount — Monetary value: net amount for the bill.']
+}
+
+Table "hospital.main"."departments" [note: 'Departments — Stores departments records.'] {
+  "dept_id" "INTEGER" [pk, note: 'Department ID — Unique identifier of the department record.']
+  "dept_nm" "TEXT" [not null, note: 'Department Name — Department Name of the department.']
+  "floor_no" "INTEGER" [note: 'Floor Number — Floor Number recorded for the department.']
+}
+
+Table "hospital.main"."doctors" [note: 'Doctors — Stores doctors records.'] {
+  "doc_id" "INTEGER" [pk, note: 'Document ID — Unique identifier of the doctor record.']
+  "fname" "TEXT" [note: 'First Name — First Name of the doctor.']
+  "dept_id" "INTEGER" [note: 'Department ID — Reference to the related department record.']
+  "reg_no" "TEXT" [note: 'Reg Number — Reg Number recorded for the doctor.']
+  "consult_fee" "NUMERIC(10, 2)" [note: 'Consult Fee — Monetary value: consult fee for the doctor.']
+}
+
+Table "hospital.main"."patients" [note: 'Patient — One row per patient registered at the hospital, identified by UHID. [PII, core, golden-record]'] {
+  "pat_id" "INTEGER" [pk, note: 'Patient ID — Unique identifier of the patient record.']
+  "uhid" "TEXT" [not null, note: 'UHID — Unique hospital ID printed on the patient card. [PII]']
+  "fname" "TEXT" [not null, note: 'First Name — First Name of the patient.']
+  "lname" "TEXT" [note: 'Last Name — Last Name of the patient.']
+  "dob" "DATE" [note: 'Date of Birth — Date of birth. [PII]']
+  "gender" "CHAR(1)" [note: 'Gender — M, F or O.']
+  "city" "TEXT" [note: 'City — City of the patient.']
+  "created_at" "TIMESTAMP" [note: 'Created at — Date and time the patient record was created.']
+}
+
+Table "hospital.main"."v_current_inpatients" [note: 'VIEW: V Current Inpatients — Stores v current inpatients records.'] {
+  "adm_id" "INTEGER" [note: 'Admission ID — Identifier of the admission associated with this v current inpatient.']
+  "uhid" "TEXT" [note: 'UHID — UHID of the v current inpatient.']
+  "fname" "TEXT" [note: 'First Name — First Name of the v current inpatient.']
+  "ward_no" "TEXT" [note: 'Ward Number — Ward Number recorded for the v current inpatient.']
+}
+
+Table "cards.cards"."card_accounts" [note: 'Card Accounts — One row per credit card account'] {
+  "acct_id" "BIGINT" [pk, not null, note: 'Account ID — Unique identifier of the card account record.']
+  "hashed_acct_no" "VARCHAR" [not null, note: 'Hashed Account Number — Hashed Account Number recorded for the card account.']
+  "product_cd" "VARCHAR" [note: 'Product Code — Classification of the card account: product code.']
+  "credit_limit" "DECIMAL(14,2)" [note: 'Credit Limit — Credit Limit of the card account.']
+  "open_dt" "DATE" [note: 'Open Date — Open Date for the card account.']
+  "status_cd" "VARCHAR" [note: 'Status Code — Classification of the card account: status code.']
+}
+
+Table "cards.cards"."offers" [note: 'Offers — Stores offers records.'] {
+  "offer_id" "INTEGER" [pk, not null, note: 'Offer ID — Unique identifier of the offer record.']
+  "acct_id" "BIGINT" [note: 'Account ID — Reference to the related card account record.']
+  "offer_type" "VARCHAR" [note: 'Offer Type — Classification of the offer: offer type.']
+  "propensity" "DOUBLE" [note: 'Offer Propensity — Model score 0-1 that the customer takes the offer. [Internal, model-output]']
+}
+
+Table "cards.cards"."transactions" [note: 'Transactions — Stores transactions records.'] {
+  "txn_id" "BIGINT" [pk, not null, note: 'Transaction ID — Unique identifier of the transaction record.']
+  "acct_id" "BIGINT" [note: 'Account ID — Reference to the related card account record.']
+  "txn_ts" "TIMESTAMP" [note: 'Transaction Timestamp — Transaction Timestamp for the transaction.']
+  "amt" "DECIMAL(14,2)" [note: 'Amount — Transaction amount in INR. [Financial]']
+  "mcc" "VARCHAR" [note: 'Mcc — Merchant category code (ISO 18245)']
+  "merchant_nm" "VARCHAR" [note: 'Merchant Name — Merchant Name of the transaction.']
+}
+
+Table "sfdc.sobjects"."Account" [note: 'Account — Stores account records.'] {
+  "Id" "id" [pk, not null, note: 'Account ID — Unique identifier of the account record.']
+  "Name" "string(255)" [not null, note: 'Account Name — Name of the account.']
+  "Type" "picklist(255)" [note: 'Account Type — Type of the account.']
+  "Industry" "picklist(255)" [note: 'Industry — Industry of the account.']
+  "AnnualRevenue" "currency(18,0)" [note: 'Annual Revenue — Annual Revenue of the account.']
+  "ParentId" "reference" [note: 'Parent Account ID — Reference to the related account record.']
+  "OwnerId" "reference" [not null, note: 'Owner ID — Identifier of the owner associated with this account.']
+  "BillingAddress" "address" [note: 'Billing Address — Billing Address of the account.']
+  "ERP_Customer_No__c" "string(20)" [note: 'ERP Customer No — Customer number in SAP S/4HANA; set by the nightly sync.']
+}
+
+Table "sfdc.sobjects"."Contact" [note: 'Contact — Stores contact records.'] {
+  "Id" "id" [pk, not null, note: 'Contact ID — Unique identifier of the contact record.']
+  "AccountId" "reference" [note: 'Account ID — Reference to the related account record.']
+  "FirstName" "string(40)" [note: 'First Name — First Name of the contact.']
+  "LastName" "string(80)" [not null, note: 'Last Name — Last Name of the contact.']
+  "Email" "email(80)" [note: 'Email — Email of the contact.']
+  "Birthdate" "date" [note: 'Birthdate — Birthdate of the contact.']
+  "HasOptedOutOfEmail" "boolean" [not null, default: `False`, note: 'Email Opt Out — Indicates whether the contact has opted out of email.']
+}
+
+Table "sfdc.sobjects"."Invoice__c" [note: 'Invoice — Invoices issued to accounts, synced from the billing system.'] {
+  "Id" "id" [pk, not null, note: 'Record ID — Unique identifier of the invoice c record.']
+  "Name" "string(80)" [not null, note: 'Invoice Number — Name of the invoice c.']
+  "Account__c" "reference" [not null, note: 'Account — Reference to the related account record.']
+  "Total__c" "currency(16,2)" [note: 'Total — Invoice total including GST, in the account currency.']
+  "Status__c" "picklist(255)" [note: 'Status — Status C of the invoice c.']
+}
+
+Table "sfdc.sobjects"."Opportunity" [note: 'Opportunity — Stores opportunity records.'] {
+  "Id" "id" [pk, not null, note: 'Opportunity ID — Unique identifier of the opportunity record.']
+  "AccountId" "reference" [note: 'Account ID — Reference to the related account record.']
+  "StageName" "picklist(255)" [not null, note: 'Stage — Stage Name of the opportunity.']
+  "Amount" "currency(18,2)" [note: 'Amount — Amount of the opportunity.']
+  "Probability" "percent(3,0)" [note: 'Probability (%) — Probability of the opportunity.']
+  "CloseDate" "date" [not null, note: 'Close Date — Close Date for the opportunity.']
+  "Expected_Margin__c" "currency(16,2)" [note: 'Expected Margin — Expected Margin C of the opportunity.']
+}
+
+Table "hubspot.crm"."contacts" [note: 'Contacts — Stores contacts records.'] {
+  "hs_object_id" "number" [pk, not null, note: 'Record ID — Unique identifier of the contact record.']
+  "email" "string" [note: 'Email — Primary email; used as the CDP match key. [match-key]']
+  "firstname" "string" [note: 'First Name — Firstname of the contact.']
+  "hubspot_owner_id" "enumeration (select)" [note: 'Contact owner — Identifier of the hubspot owner associated with this contact.']
+  "lastname" "string" [note: 'Last Name — Lastname of the contact.']
+  "lifecyclestage" "enumeration (radio)" [note: 'Lifecycle Stage — Lifecyclestage of the contact.']
+  "uhid__c" "string" [note: 'Hospital UHID — UHID from the hospital HIS']
+}
+
+Table "hubspot.crm"."companies" [note: 'Companies — Stores companies records.'] {
+  "hs_object_id" "number" [pk, not null, note: 'Record ID — Unique identifier of the company record.']
+  "annualrevenue" "number" [note: 'Annual Revenue — Annualrevenue of the company.']
+  "domain" "string" [note: 'Company domain name — Domain of the company.']
+  "name" "string" [note: 'Company name — Name of the company.']
+}
+
+Table "hubspot.crm"."deals" [note: 'Deals — Stores deals records.'] {
+  "hs_object_id" "number" [pk, not null, note: 'Record ID — Unique identifier of the deal record.']
+  "amount" "number" [note: 'Amount — Amount of the deal.']
+  "closedate" "datetime (date)" [note: 'Close Date — Closedate of the deal.']
+  "dealname" "string" [note: 'Deal Name — Dealname of the deal.']
+  "dealstage" "enumeration (select)" [note: 'Deal Stage — Dealstage of the deal.']
+}
+
+Table "hubspot.crm"."memberships" [note: 'Memberships — Loyalty memberships'] {
+  "hs_object_id" "number" [pk, not null, note: 'Record ID — Unique identifier of the membership record.']
+  "membership_no" "string" [note: 'Membership number — Membership Number recorded for the membership.']
+  "tier" "enumeration (select)" [note: 'Tier — Tier of the membership.']
+}
+
+Ref: "hospital.main"."admissions".("doc_id") > "hospital.main"."doctors".("doc_id")
+Ref: "hospital.main"."admissions".("pat_id") > "hospital.main"."patients".("pat_id")
+Ref: "hospital.main"."bills".("pat_id") > "hospital.main"."patients".("pat_id")
+Ref: "hospital.main"."bills".("adm_id") > "hospital.main"."admissions".("adm_id")
+Ref: "hospital.main"."doctors".("dept_id") > "hospital.main"."departments".("dept_id")
+Ref: "cards.cards"."offers".("acct_id") > "cards.cards"."card_accounts".("acct_id")
+Ref: "cards.cards"."transactions".("acct_id") > "cards.cards"."card_accounts".("acct_id")
+Ref: "sfdc.sobjects"."Account".("ParentId") > "sfdc.sobjects"."Account".("Id")
+Ref: "sfdc.sobjects"."Contact".("AccountId") > "sfdc.sobjects"."Account".("Id")
+Ref: "sfdc.sobjects"."Invoice__c".("Account__c") > "sfdc.sobjects"."Account".("Id")
+Ref: "sfdc.sobjects"."Opportunity".("AccountId") > "sfdc.sobjects"."Account".("Id")
+Ref: "hubspot.crm"."contacts"."hs_object_id" <> "hubspot.crm"."companies"."hs_object_id"  // Billing contact, Unlabelled
+Ref: "hubspot.crm"."contacts"."hs_object_id" <> "hubspot.crm"."deals"."hs_object_id"
+Ref: "hubspot.crm"."contacts"."hs_object_id" <> "hubspot.crm"."memberships"."hs_object_id"  // Member
+Ref: "hubspot.crm"."companies"."hs_object_id" <> "hubspot.crm"."deals"."hs_object_id"

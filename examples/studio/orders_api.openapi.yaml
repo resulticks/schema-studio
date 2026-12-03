@@ -1,0 +1,47 @@
+openapi: 3.0.3
+info:
+  title: Orders API
+  version: "1.4"
+paths: {}
+components:
+  schemas:
+    Customer:
+      type: object
+      description: A customer who can place orders
+      required: [customerId, email]
+      x-primary-key: [customerId]
+      properties:
+        customerId: {type: string, format: uuid, description: Customer identifier}
+        email: {type: string, format: email}
+        segment: {type: string, enum: [retail, business, vip]}
+        address: {$ref: '#/components/schemas/Address'}
+        orders:
+          type: array
+          items: {$ref: '#/components/schemas/Order'}
+    Order:
+      type: object
+      required: [orderId, placedAt, status]
+      x-primary-key: [orderId]
+      properties:
+        orderId: {type: integer, format: int64}
+        placedAt: {type: string, format: date-time}
+        status: {type: string, enum: [placed, paid, shipped, cancelled]}
+        total: {type: number, format: double}
+        lines:
+          type: array
+          items: {$ref: '#/components/schemas/OrderLine'}
+    OrderLine:
+      type: object
+      required: [lineId, sku, qty]
+      x-primary-key: [lineId]
+      properties:
+        lineId: {type: integer}
+        sku: {type: string, maxLength: 40}
+        qty: {type: integer, minimum: 1}
+        unitPrice: {type: number}
+    Address:
+      type: object
+      properties:
+        line1: {type: string}
+        city: {type: string}
+        postcode: {type: string, maxLength: 10}

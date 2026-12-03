@@ -1,0 +1,52 @@
+{
+  "name": "demo_group_estate",
+  "sources": [
+    {
+      "name": "hospital",
+      "connection": {
+        "source_type": "sqlite",
+        "database": "examples/studio/hospital.db"
+      },
+      "options": {
+        "tables": [
+          "main.patients",
+          "main.admissions",
+          "main.doctors",
+          "main.departments",
+          "main.bills"
+        ]
+      }
+    },
+    {
+      "name": "cards",
+      "connection": {
+        "source_type": "duckdb",
+        "database": "examples/studio/card_platform.duckdb"
+      }
+    },
+    {
+      "name": "loyalty",
+      "connection": {
+        "source_type": "file",
+        "database": "examples/studio/loyalty_postgres.sql",
+        "options": {
+          "dialect": "postgres"
+        }
+      }
+    },
+    {
+      "name": "orders_api",
+      "connection": {
+        "source_type": "file",
+        "database": "examples/studio/orders_api.openapi.yaml"
+      }
+    }
+  ],
+  "annotations": {
+    "hospital\u001fmain\u001fpatients": {
+      "description": "One row per patient registered at the hospital.",
+      "business_name": "Patient",
+      "classification": "PII"
+    }
+  }
+}

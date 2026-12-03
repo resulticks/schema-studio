@@ -1,0 +1,1705 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix hospital: <https://example.org/ontology/hospital#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/ontology/hospital> a owl:Ontology ;
+    dcterms:created "2026-11-15"^^xsd:date ;
+    dcterms:creator "Mani Gopalaratnam" ;
+    dcterms:title "hospital.db ontology"@en ;
+    rdfs:comment "OWL 2 ontology generated from the sqlite schema of hospital.db: one class per table, a datatype property per column, an object property per foreign key and a pair of object properties per association. Descriptions by heuristic; domain: hospital patient management."@en ;
+    owl:versionInfo "1.0.0" .
+
+hospital:admissionAdmissionDate a owl:DatatypeProperty ;
+    rdfs:label "Admission Date"@en ;
+    rdfs:comment "Admission Date for the admission."@en ;
+    rdfs:domain hospital:Admission ;
+    rdfs:range xsd:dateTime ;
+    skos:altLabel "adm_dt" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable false ;
+    hospital:sourceColumn "adm_dt" ;
+    hospital:sourceDataType "TIMESTAMP" ;
+    hospital:sourceTable "main.admissions" .
+
+hospital:admissionAdmissionID a owl:DatatypeProperty ;
+    rdfs:label "Admission ID"@en ;
+    rdfs:comment "Unique identifier of the admission record."@en ;
+    rdfs:domain hospital:Admission ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "adm_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:primaryKey true ;
+    hospital:sourceColumn "adm_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.admissions" .
+
+hospital:admissionAdmissionTypeCode a owl:DatatypeProperty ;
+    rdfs:label "Admission Type Code"@en ;
+    rdfs:comment "Classification of the admission: admission type code."@en ;
+    rdfs:domain hospital:Admission ;
+    rdfs:range xsd:string ;
+    skos:altLabel "adm_type_cd" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "adm_type_cd" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.admissions" .
+
+hospital:admissionBedNumber a owl:DatatypeProperty ;
+    rdfs:label "Bed Number"@en ;
+    rdfs:comment "Bed Number recorded for the admission."@en ;
+    rdfs:domain hospital:Admission ;
+    rdfs:range xsd:string ;
+    skos:altLabel "bed_no" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "bed_no" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.admissions" .
+
+hospital:admissionDepartment a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has department"@en ;
+    rdfs:comment "Each admission refers to at most one department (via dept_id)."@en ;
+    rdfs:domain hospital:Admission ;
+    rdfs:range hospital:Department ;
+    hospital:confidence 0.9 ;
+    hospital:inferred true ;
+    hospital:sourceColumn "dept_id" ;
+    hospital:sourceTable "main.admissions" .
+
+hospital:admissionDepartmentID a owl:DatatypeProperty ;
+    rdfs:label "Department ID"@en ;
+    rdfs:comment "Reference to the related department record."@en ;
+    rdfs:domain hospital:Admission ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "dept_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "dept_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.admissions" .
+
+hospital:admissionDischargeDate a owl:DatatypeProperty ;
+    rdfs:label "Discharge Date"@en ;
+    rdfs:comment "Discharge Date for the admission."@en ;
+    rdfs:domain hospital:Admission ;
+    rdfs:range xsd:dateTime ;
+    skos:altLabel "dis_dt" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "dis_dt" ;
+    hospital:sourceDataType "TIMESTAMP" ;
+    hospital:sourceTable "main.admissions" .
+
+hospital:admissionDoctor a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has doctor"@en ;
+    rdfs:comment "Each admission refers to at most one doctor (via doc_id)."@en ;
+    rdfs:domain hospital:Admission ;
+    rdfs:range hospital:Doctor ;
+    hospital:sourceColumn "doc_id" ;
+    hospital:sourceTable "main.admissions" .
+
+hospital:admissionDoctorID a owl:DatatypeProperty ;
+    rdfs:label "Doctor ID"@en ;
+    rdfs:comment "Reference to the related doctor record."@en ;
+    rdfs:domain hospital:Admission ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "doc_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "doc_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.admissions" .
+
+hospital:admissionPatientID a owl:DatatypeProperty ;
+    rdfs:label "Patient ID"@en ;
+    rdfs:comment "Reference to the related patient record."@en ;
+    rdfs:domain hospital:Admission ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "pat_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable false ;
+    hospital:sourceColumn "pat_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.admissions" .
+
+hospital:admissionPrimaryDiagnosisICD a owl:DatatypeProperty ;
+    rdfs:label "Primary Diagnosis ICD"@en ;
+    rdfs:comment "Primary Diagnosis ICD of the admission."@en ;
+    rdfs:domain hospital:Admission ;
+    rdfs:range xsd:string ;
+    skos:altLabel "prim_dx_icd" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "health" ;
+    hospital:sourceColumn "prim_dx_icd" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.admissions" .
+
+hospital:admissionStatusCode a owl:DatatypeProperty ;
+    rdfs:label "Status Code"@en ;
+    rdfs:comment "Classification of the admission: status code."@en ;
+    rdfs:domain hospital:Admission ;
+    rdfs:range xsd:string ;
+    skos:altLabel "status_cd" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "status_cd" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.admissions" .
+
+hospital:admissionWardNumber a owl:DatatypeProperty ;
+    rdfs:label "Ward Number"@en ;
+    rdfs:comment "Ward Number recorded for the admission."@en ;
+    rdfs:domain hospital:Admission ;
+    rdfs:range xsd:string ;
+    skos:altLabel "ward_no" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "ward_no" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.admissions" .
+
+hospital:allowedValue a owl:AnnotationProperty ;
+    rdfs:label "allowed value"@en .
+
+hospital:associationLabel a owl:AnnotationProperty ;
+    rdfs:label "association label"@en .
+
+hospital:auditLogActionCode a owl:DatatypeProperty ;
+    rdfs:label "Action Code"@en ;
+    rdfs:comment "Classification of the audit log: action code."@en ;
+    rdfs:domain hospital:AuditLog ;
+    rdfs:range xsd:string ;
+    skos:altLabel "action_cd" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "action_cd" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.audit_log" .
+
+hospital:auditLogEntityKey a owl:DatatypeProperty ;
+    rdfs:label "Entity Key"@en ;
+    rdfs:comment "Entity Key of the audit log."@en ;
+    rdfs:domain hospital:AuditLog ;
+    rdfs:range xsd:string ;
+    skos:altLabel "entity_key" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "entity_key" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.audit_log" .
+
+hospital:auditLogEntityName a owl:DatatypeProperty ;
+    rdfs:label "Entity Name"@en ;
+    rdfs:comment "Entity Name of the audit log."@en ;
+    rdfs:domain hospital:AuditLog ;
+    rdfs:range xsd:string ;
+    skos:altLabel "entity_nm" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "direct_identifier" ;
+    hospital:sourceColumn "entity_nm" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.audit_log" .
+
+hospital:auditLogLogID a owl:DatatypeProperty ;
+    rdfs:label "Log ID"@en ;
+    rdfs:comment "Unique identifier of the audit log record."@en ;
+    rdfs:domain hospital:AuditLog ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "log_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:primaryKey true ;
+    hospital:sourceColumn "log_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.audit_log" .
+
+hospital:auditLogLogTimestamp a owl:DatatypeProperty ;
+    rdfs:label "Log Timestamp"@en ;
+    rdfs:comment "Log Timestamp for the audit log."@en ;
+    rdfs:domain hospital:AuditLog ;
+    rdfs:range xsd:dateTime ;
+    skos:altLabel "log_ts" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "log_ts" ;
+    hospital:sourceDataType "TIMESTAMP" ;
+    hospital:sourceTable "main.audit_log" .
+
+hospital:auditLogUserID a owl:DatatypeProperty ;
+    rdfs:label "User ID"@en ;
+    rdfs:comment "Identifier of the user associated with this audit log."@en ;
+    rdfs:domain hospital:AuditLog ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "usr_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "usr_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.audit_log" .
+
+hospital:billAdmission a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has admission"@en ;
+    rdfs:comment "Each bill refers to at most one admission (via adm_id)."@en ;
+    rdfs:domain hospital:Bill ;
+    rdfs:range hospital:Admission ;
+    hospital:confidence 0.9 ;
+    hospital:inferred true ;
+    hospital:sourceColumn "adm_id" ;
+    hospital:sourceTable "main.bills" .
+
+hospital:billAdmissionID a owl:DatatypeProperty ;
+    rdfs:label "Admission ID"@en ;
+    rdfs:comment "Reference to the related admission record."@en ;
+    rdfs:domain hospital:Bill ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "adm_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "adm_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.bills" .
+
+hospital:billBillDate a owl:DatatypeProperty ;
+    rdfs:label "Bill Date"@en ;
+    rdfs:comment "Bill Date for the bill."@en ;
+    rdfs:domain hospital:Bill ;
+    rdfs:range xsd:date ;
+    skos:altLabel "bill_dt" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "bill_dt" ;
+    hospital:sourceDataType "DATE" ;
+    hospital:sourceTable "main.bills" .
+
+hospital:billBillID a owl:DatatypeProperty ;
+    rdfs:label "Bill ID"@en ;
+    rdfs:comment "Unique identifier of the bill record."@en ;
+    rdfs:domain hospital:Bill ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "bill_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:primaryKey true ;
+    hospital:sourceColumn "bill_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.bills" .
+
+hospital:billDiscountAmount a owl:DatatypeProperty ;
+    rdfs:label "Discount Amount"@en ;
+    rdfs:comment "Monetary value: discount amount for the bill."@en ;
+    rdfs:domain hospital:Bill ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "disc_amt" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "disc_amt" ;
+    hospital:sourceDataType "NUMERIC(12, 2)" ;
+    hospital:sourceTable "main.bills" .
+
+hospital:billGrossAmount a owl:DatatypeProperty ;
+    rdfs:label "Gross Amount"@en ;
+    rdfs:comment "Monetary value: gross amount for the bill."@en ;
+    rdfs:domain hospital:Bill ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "gross_amt" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "gross_amt" ;
+    hospital:sourceDataType "NUMERIC(12, 2)" ;
+    hospital:sourceTable "main.bills" .
+
+hospital:billInsurancePolicyNumber a owl:DatatypeProperty ;
+    rdfs:label "Insurance Policy Number"@en ;
+    rdfs:comment "Insurance Policy Number recorded for the bill."@en ;
+    rdfs:domain hospital:Bill ;
+    rdfs:range xsd:string ;
+    skos:altLabel "ins_policy_no" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "ins_policy_no" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.bills" .
+
+hospital:billItemBill a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has bill"@en ;
+    rdfs:comment "Each bill item refers to at most one bill (via bill_id)."@en ;
+    rdfs:domain hospital:BillItem ;
+    rdfs:range hospital:Bill ;
+    hospital:sourceColumn "bill_id" ;
+    hospital:sourceTable "main.bill_items" .
+
+hospital:billItemBillID a owl:DatatypeProperty ;
+    rdfs:label "Bill ID"@en ;
+    rdfs:comment "Unique identifier of the bill item record."@en ;
+    rdfs:domain hospital:BillItem ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "bill_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:primaryKey true ;
+    hospital:sourceColumn "bill_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.bill_items" .
+
+hospital:billItemLineAmount a owl:DatatypeProperty ;
+    rdfs:label "Line Amount"@en ;
+    rdfs:comment "Monetary value: line amount for the bill item."@en ;
+    rdfs:domain hospital:BillItem ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "line_amt" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "line_amt" ;
+    hospital:sourceDataType "NUMERIC(12, 2)" ;
+    hospital:sourceTable "main.bill_items" .
+
+hospital:billItemLineNumber a owl:DatatypeProperty ;
+    rdfs:label "Line Number"@en ;
+    rdfs:comment "Unique identifier of the bill item record."@en ;
+    rdfs:domain hospital:BillItem ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "line_no" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:primaryKey true ;
+    hospital:sourceColumn "line_no" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.bill_items" .
+
+hospital:billItemQuantity a owl:DatatypeProperty ;
+    rdfs:label "Quantity"@en ;
+    rdfs:comment "Quantity of the bill item."@en ;
+    rdfs:domain hospital:BillItem ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "qty" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "qty" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.bill_items" .
+
+hospital:billItemServiceCode a owl:DatatypeProperty ;
+    rdfs:label "Service Code"@en ;
+    rdfs:comment "Classification of the bill item: service code."@en ;
+    rdfs:domain hospital:BillItem ;
+    rdfs:range xsd:string ;
+    skos:altLabel "svc_cd" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "svc_cd" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.bill_items" .
+
+hospital:billItemUnitPrice a owl:DatatypeProperty ;
+    rdfs:label "Unit Price"@en ;
+    rdfs:comment "Monetary value: unit price for the bill item."@en ;
+    rdfs:domain hospital:BillItem ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "unit_price" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "unit_price" ;
+    hospital:sourceDataType "NUMERIC(10, 2)" ;
+    hospital:sourceTable "main.bill_items" .
+
+hospital:billNetAmount a owl:DatatypeProperty ;
+    rdfs:label "Net Amount"@en ;
+    rdfs:comment "Monetary value: net amount for the bill."@en ;
+    rdfs:domain hospital:Bill ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "net_amt" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "net_amt" ;
+    hospital:sourceDataType "NUMERIC(12, 2)" ;
+    hospital:sourceTable "main.bills" .
+
+hospital:billPatientID a owl:DatatypeProperty ;
+    rdfs:label "Patient ID"@en ;
+    rdfs:comment "Reference to the related patient record."@en ;
+    rdfs:domain hospital:Bill ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "pat_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable false ;
+    hospital:sourceColumn "pat_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.bills" .
+
+hospital:billPayerCode a owl:DatatypeProperty ;
+    rdfs:label "Payer Code"@en ;
+    rdfs:comment "Classification of the bill: payer code."@en ;
+    rdfs:domain hospital:Bill ;
+    rdfs:range xsd:string ;
+    skos:altLabel "payer_cd" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "payer_cd" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.bills" .
+
+hospital:classification a owl:AnnotationProperty ;
+    rdfs:label "classification"@en .
+
+hospital:confidence a owl:AnnotationProperty ;
+    rdfs:label "confidence"@en .
+
+hospital:departmentDepartmentID a owl:DatatypeProperty ;
+    rdfs:label "Department ID"@en ;
+    rdfs:comment "Unique identifier of the department record."@en ;
+    rdfs:domain hospital:Department ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "dept_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:primaryKey true ;
+    hospital:sourceColumn "dept_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.departments" .
+
+hospital:departmentDepartmentName a owl:DatatypeProperty ;
+    rdfs:label "Department Name"@en ;
+    rdfs:comment "Department Name of the department."@en ;
+    rdfs:domain hospital:Department ;
+    rdfs:range xsd:string ;
+    skos:altLabel "dept_nm" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable false ;
+    hospital:sensitivity "direct_identifier" ;
+    hospital:sourceColumn "dept_nm" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.departments" .
+
+hospital:departmentFloorNumber a owl:DatatypeProperty ;
+    rdfs:label "Floor Number"@en ;
+    rdfs:comment "Floor Number recorded for the department."@en ;
+    rdfs:domain hospital:Department ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "floor_no" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "floor_no" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.departments" .
+
+hospital:departmentHeadOfDepartmentEmployee a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has head of department employee"@en ;
+    rdfs:comment "Each department refers to at most one employee (via hod_emp_id)."@en ;
+    rdfs:domain hospital:Department ;
+    rdfs:range hospital:Employee ;
+    hospital:confidence 0.6 ;
+    hospital:inferred true ;
+    hospital:sourceColumn "hod_emp_id" ;
+    hospital:sourceTable "main.departments" .
+
+hospital:departmentHeadOfDepartmentEmployeeID a owl:DatatypeProperty ;
+    rdfs:label "Head of Department Employee ID"@en ;
+    rdfs:comment "Reference to the related employee record."@en ;
+    rdfs:domain hospital:Department ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "hod_emp_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "hod_emp_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.departments" .
+
+hospital:descriptionSource a owl:AnnotationProperty ;
+    rdfs:label "description source"@en .
+
+hospital:doctorConsultFee a owl:DatatypeProperty ;
+    rdfs:label "Consult Fee"@en ;
+    rdfs:comment "Monetary value: consult fee for the doctor."@en ;
+    rdfs:domain hospital:Doctor ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "consult_fee" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "consult_fee" ;
+    hospital:sourceDataType "NUMERIC(10, 2)" ;
+    hospital:sourceTable "main.doctors" .
+
+hospital:doctorDocumentID a owl:DatatypeProperty ;
+    rdfs:label "Document ID"@en ;
+    rdfs:comment "Unique identifier of the doctor record."@en ;
+    rdfs:domain hospital:Doctor ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "doc_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:primaryKey true ;
+    hospital:sourceColumn "doc_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.doctors" .
+
+hospital:doctorEmployeeID a owl:DatatypeProperty ;
+    rdfs:label "Employee ID"@en ;
+    rdfs:comment "Reference to the related employee record."@en ;
+    rdfs:domain hospital:Doctor ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "emp_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable false ;
+    hospital:sourceColumn "emp_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.doctors" .
+
+hospital:doctorRegNumber a owl:DatatypeProperty ;
+    rdfs:label "Reg Number"@en ;
+    rdfs:comment "Reg Number recorded for the doctor."@en ;
+    rdfs:domain hospital:Doctor ;
+    rdfs:range xsd:string ;
+    skos:altLabel "reg_no" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "reg_no" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.doctors" .
+
+hospital:doctorSpecialtyCode a owl:DatatypeProperty ;
+    rdfs:label "Specialty Code"@en ;
+    rdfs:comment "Classification of the doctor: specialty code."@en ;
+    rdfs:domain hospital:Doctor ;
+    rdfs:range xsd:string ;
+    skos:altLabel "spec_cd" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "spec_cd" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.doctors" .
+
+hospital:domainArea a owl:AnnotationProperty ;
+    rdfs:label "domain area"@en .
+
+hospital:employeeDepartment a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has department"@en ;
+    rdfs:comment "Each employee refers to at most one department (via dept_id)."@en ;
+    rdfs:domain hospital:Employee ;
+    rdfs:range hospital:Department ;
+    hospital:sourceColumn "dept_id" ;
+    hospital:sourceTable "main.employees" .
+
+hospital:employeeDepartmentID a owl:DatatypeProperty ;
+    rdfs:label "Department ID"@en ;
+    rdfs:comment "Reference to the related department record."@en ;
+    rdfs:domain hospital:Employee ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "dept_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "dept_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.employees" .
+
+hospital:employeeDesignationCode a owl:DatatypeProperty ;
+    rdfs:label "Designation Code"@en ;
+    rdfs:comment "Classification of the employee: designation code."@en ;
+    rdfs:domain hospital:Employee ;
+    rdfs:range xsd:string ;
+    skos:altLabel "desig_cd" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "desig_cd" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.employees" .
+
+hospital:employeeEmail a owl:DatatypeProperty ;
+    rdfs:label "Email"@en ;
+    rdfs:comment "Email of the employee."@en ;
+    rdfs:domain hospital:Employee ;
+    rdfs:range xsd:string ;
+    skos:altLabel "email" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "contact" ;
+    hospital:sourceColumn "email" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.employees" .
+
+hospital:employeeEmployeeID a owl:DatatypeProperty ;
+    rdfs:label "Employee ID"@en ;
+    rdfs:comment "Unique identifier of the employee record."@en ;
+    rdfs:domain hospital:Employee ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "emp_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:primaryKey true ;
+    hospital:sourceColumn "emp_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.employees" .
+
+hospital:employeeFirstName a owl:DatatypeProperty ;
+    rdfs:label "First Name"@en ;
+    rdfs:comment "First Name of the employee."@en ;
+    rdfs:domain hospital:Employee ;
+    rdfs:range xsd:string ;
+    skos:altLabel "fname" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "direct_identifier" ;
+    hospital:sourceColumn "fname" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.employees" .
+
+hospital:employeeIsActive a owl:DatatypeProperty ;
+    rdfs:label "Is Active"@en ;
+    rdfs:comment "Indicates whether the employee is active."@en ;
+    rdfs:domain hospital:Employee ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "is_active" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "is_active" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.employees" .
+
+hospital:employeeJoinDate a owl:DatatypeProperty ;
+    rdfs:label "Join Date"@en ;
+    rdfs:comment "Join Date for the employee."@en ;
+    rdfs:domain hospital:Employee ;
+    rdfs:range xsd:date ;
+    skos:altLabel "join_dt" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "join_dt" ;
+    hospital:sourceDataType "DATE" ;
+    hospital:sourceTable "main.employees" .
+
+hospital:employeeLastName a owl:DatatypeProperty ;
+    rdfs:label "Last Name"@en ;
+    rdfs:comment "Last Name of the employee."@en ;
+    rdfs:domain hospital:Employee ;
+    rdfs:range xsd:string ;
+    skos:altLabel "lname" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "direct_identifier" ;
+    hospital:sourceColumn "lname" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.employees" .
+
+hospital:employeeMobileNumber a owl:DatatypeProperty ;
+    rdfs:label "Mobile Number"@en ;
+    rdfs:comment "Mobile Number recorded for the employee."@en ;
+    rdfs:domain hospital:Employee ;
+    rdfs:range xsd:string ;
+    skos:altLabel "mob_no" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "contact" ;
+    hospital:sourceColumn "mob_no" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.employees" .
+
+hospital:inferred a owl:AnnotationProperty ;
+    rdfs:label "inferred"@en .
+
+hospital:isView a owl:AnnotationProperty ;
+    rdfs:label "is view"@en .
+
+hospital:labOrderAdmission a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has admission"@en ;
+    rdfs:comment "Each lab order refers to at most one admission (via adm_id)."@en ;
+    rdfs:domain hospital:LabOrder ;
+    rdfs:range hospital:Admission ;
+    hospital:sourceColumn "adm_id" ;
+    hospital:sourceTable "main.lab_orders" .
+
+hospital:labOrderAdmissionID a owl:DatatypeProperty ;
+    rdfs:label "Admission ID"@en ;
+    rdfs:comment "Reference to the related admission record."@en ;
+    rdfs:domain hospital:LabOrder ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "adm_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "adm_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.lab_orders" .
+
+hospital:labOrderOrderID a owl:DatatypeProperty ;
+    rdfs:label "Order ID"@en ;
+    rdfs:comment "Unique identifier of the lab order record."@en ;
+    rdfs:domain hospital:LabOrder ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "order_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:primaryKey true ;
+    hospital:sourceColumn "order_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.lab_orders" .
+
+hospital:labOrderOrderTimestamp a owl:DatatypeProperty ;
+    rdfs:label "Order Timestamp"@en ;
+    rdfs:comment "Order Timestamp for the lab order."@en ;
+    rdfs:domain hospital:LabOrder ;
+    rdfs:range xsd:dateTime ;
+    skos:altLabel "order_ts" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "order_ts" ;
+    hospital:sourceDataType "TIMESTAMP" ;
+    hospital:sourceTable "main.lab_orders" .
+
+hospital:labOrderOrderedBy a owl:DatatypeProperty ;
+    rdfs:label "Ordered by"@en ;
+    rdfs:comment "Ordered by of the lab order."@en ;
+    rdfs:domain hospital:LabOrder ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "ordered_by" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "ordered_by" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.lab_orders" .
+
+hospital:labOrderPriorityFlag a owl:DatatypeProperty ;
+    rdfs:label "Priority Flag"@en ;
+    rdfs:comment "Indicates whether the lab order is priority."@en ;
+    rdfs:domain hospital:LabOrder ;
+    rdfs:range xsd:string ;
+    skos:altLabel "priority_flg" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "priority_flg" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.lab_orders" .
+
+hospital:labOrderTestCode a owl:DatatypeProperty ;
+    rdfs:label "Test Code"@en ;
+    rdfs:comment "Classification of the lab order: test code."@en ;
+    rdfs:domain hospital:LabOrder ;
+    rdfs:range xsd:string ;
+    skos:altLabel "test_cd" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable false ;
+    hospital:sourceColumn "test_cd" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.lab_orders" .
+
+hospital:labOrderVisit a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has visit"@en ;
+    rdfs:comment "Each lab order refers to at most one outpatient visit (via visit_id)."@en ;
+    rdfs:domain hospital:LabOrder ;
+    rdfs:range hospital:OutpatientVisit ;
+    hospital:confidence 0.9 ;
+    hospital:inferred true ;
+    hospital:sourceColumn "visit_id" ;
+    hospital:sourceTable "main.lab_orders" .
+
+hospital:labOrderVisitID a owl:DatatypeProperty ;
+    rdfs:label "Visit ID"@en ;
+    rdfs:comment "Reference to the related outpatient visit record."@en ;
+    rdfs:domain hospital:LabOrder ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "visit_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "visit_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.lab_orders" .
+
+hospital:labResultAbnormalFlag a owl:DatatypeProperty ;
+    rdfs:label "Abnormal Flag"@en ;
+    rdfs:comment "Indicates whether the lab result is abnormal."@en ;
+    rdfs:domain hospital:LabResult ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "abnormal_flg" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "abnormal_flg" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.lab_results" .
+
+hospital:labResultOrderID a owl:DatatypeProperty ;
+    rdfs:label "Order ID"@en ;
+    rdfs:comment "Reference to the related lab order record."@en ;
+    rdfs:domain hospital:LabResult ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "order_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable false ;
+    hospital:sourceColumn "order_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.lab_results" .
+
+hospital:labResultParameterName a owl:DatatypeProperty ;
+    rdfs:label "Parameter Name"@en ;
+    rdfs:comment "Parameter Name of the lab result."@en ;
+    rdfs:domain hospital:LabResult ;
+    rdfs:range xsd:string ;
+    skos:altLabel "param_nm" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "direct_identifier" ;
+    hospital:sourceColumn "param_nm" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.lab_results" .
+
+hospital:labResultReferenceRange a owl:DatatypeProperty ;
+    rdfs:label "Reference Range"@en ;
+    rdfs:comment "Reference Range of the lab result."@en ;
+    rdfs:domain hospital:LabResult ;
+    rdfs:range xsd:string ;
+    skos:altLabel "ref_range" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "ref_range" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.lab_results" .
+
+hospital:labResultResultID a owl:DatatypeProperty ;
+    rdfs:label "Result ID"@en ;
+    rdfs:comment "Unique identifier of the lab result record."@en ;
+    rdfs:domain hospital:LabResult ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "result_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:primaryKey true ;
+    hospital:sourceColumn "result_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.lab_results" .
+
+hospital:labResultResultTimestamp a owl:DatatypeProperty ;
+    rdfs:label "Result Timestamp"@en ;
+    rdfs:comment "Result Timestamp for the lab result."@en ;
+    rdfs:domain hospital:LabResult ;
+    rdfs:range xsd:dateTime ;
+    skos:altLabel "result_ts" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "result_ts" ;
+    hospital:sourceDataType "TIMESTAMP" ;
+    hospital:sourceTable "main.lab_results" .
+
+hospital:labResultResultValue a owl:DatatypeProperty ;
+    rdfs:label "Result Value"@en ;
+    rdfs:comment "Result Value of the lab result."@en ;
+    rdfs:domain hospital:LabResult ;
+    rdfs:range xsd:string ;
+    skos:altLabel "result_val" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "result_val" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.lab_results" .
+
+hospital:labResultUnitOfMeasure a owl:DatatypeProperty ;
+    rdfs:label "Unit of Measure"@en ;
+    rdfs:comment "Unit of Measure of the lab result."@en ;
+    rdfs:domain hospital:LabResult ;
+    rdfs:range xsd:string ;
+    skos:altLabel "uom" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "uom" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.lab_results" .
+
+hospital:nullable a owl:AnnotationProperty ;
+    rdfs:label "nullable"@en .
+
+hospital:outpatientVisitChiefComplaint a owl:DatatypeProperty ;
+    rdfs:label "Chief Complaint"@en ;
+    rdfs:comment "Chief Complaint of the outpatient visit."@en ;
+    rdfs:domain hospital:OutpatientVisit ;
+    rdfs:range xsd:string ;
+    skos:altLabel "chief_complaint" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "chief_complaint" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.opd_visits" .
+
+hospital:outpatientVisitDoctor a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has doctor"@en ;
+    rdfs:comment "Each outpatient visit refers to at most one doctor (via doc_id)."@en ;
+    rdfs:domain hospital:OutpatientVisit ;
+    rdfs:range hospital:Doctor ;
+    hospital:confidence 0.9 ;
+    hospital:inferred true ;
+    hospital:sourceColumn "doc_id" ;
+    hospital:sourceTable "main.opd_visits" .
+
+hospital:outpatientVisitDoctorID a owl:DatatypeProperty ;
+    rdfs:label "Doctor ID"@en ;
+    rdfs:comment "Reference to the related doctor record."@en ;
+    rdfs:domain hospital:OutpatientVisit ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "doc_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "doc_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.opd_visits" .
+
+hospital:outpatientVisitFollowupDate a owl:DatatypeProperty ;
+    rdfs:label "Followup Date"@en ;
+    rdfs:comment "Followup Date for the outpatient visit."@en ;
+    rdfs:domain hospital:OutpatientVisit ;
+    rdfs:range xsd:date ;
+    skos:altLabel "followup_dt" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "followup_dt" ;
+    hospital:sourceDataType "DATE" ;
+    hospital:sourceTable "main.opd_visits" .
+
+hospital:outpatientVisitPatientID a owl:DatatypeProperty ;
+    rdfs:label "Patient ID"@en ;
+    rdfs:comment "Reference to the related patient record."@en ;
+    rdfs:domain hospital:OutpatientVisit ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "pat_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable false ;
+    hospital:sourceColumn "pat_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.opd_visits" .
+
+hospital:outpatientVisitVisitDate a owl:DatatypeProperty ;
+    rdfs:label "Visit Date"@en ;
+    rdfs:comment "Visit Date for the outpatient visit."@en ;
+    rdfs:domain hospital:OutpatientVisit ;
+    rdfs:range xsd:dateTime ;
+    skos:altLabel "visit_dt" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "visit_dt" ;
+    hospital:sourceDataType "TIMESTAMP" ;
+    hospital:sourceTable "main.opd_visits" .
+
+hospital:outpatientVisitVisitID a owl:DatatypeProperty ;
+    rdfs:label "Visit ID"@en ;
+    rdfs:comment "Unique identifier of the outpatient visit record."@en ;
+    rdfs:domain hospital:OutpatientVisit ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "visit_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:primaryKey true ;
+    hospital:sourceColumn "visit_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.opd_visits" .
+
+hospital:patientAddressLine1 a owl:DatatypeProperty ;
+    rdfs:label "Address Line1"@en ;
+    rdfs:comment "Address Line1 of the patient."@en ;
+    rdfs:domain hospital:Patient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "addr_line1" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "contact" ;
+    hospital:sourceColumn "addr_line1" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.patients" .
+
+hospital:patientBloodGroup a owl:DatatypeProperty ;
+    rdfs:label "Blood Group"@en ;
+    rdfs:comment "Blood Group of the patient."@en ;
+    rdfs:domain hospital:Patient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "blood_grp" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "health" ;
+    hospital:sourceColumn "blood_grp" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.patients" .
+
+hospital:patientCity a owl:DatatypeProperty ;
+    rdfs:label "City"@en ;
+    rdfs:comment "City of the patient."@en ;
+    rdfs:domain hospital:Patient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "city" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "city" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.patients" .
+
+hospital:patientCreatedAt a owl:DatatypeProperty ;
+    rdfs:label "Created at"@en ;
+    rdfs:comment "Date and time the patient record was created."@en ;
+    rdfs:domain hospital:Patient ;
+    rdfs:range xsd:dateTime ;
+    skos:altLabel "created_at" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "created_at" ;
+    hospital:sourceDataType "TIMESTAMP" ;
+    hospital:sourceTable "main.patients" .
+
+hospital:patientDateOfBirth a owl:DatatypeProperty ;
+    rdfs:label "Date of Birth"@en ;
+    rdfs:comment "Date of Birth for the patient."@en ;
+    rdfs:domain hospital:Patient ;
+    rdfs:range xsd:date ;
+    skos:altLabel "dob" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "quasi_identifier" ;
+    hospital:sourceColumn "dob" ;
+    hospital:sourceDataType "DATE" ;
+    hospital:sourceTable "main.patients" .
+
+hospital:patientFirstName a owl:DatatypeProperty ;
+    rdfs:label "First Name"@en ;
+    rdfs:comment "First Name of the patient."@en ;
+    rdfs:domain hospital:Patient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "fname" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable false ;
+    hospital:sensitivity "direct_identifier" ;
+    hospital:sourceColumn "fname" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.patients" .
+
+hospital:patientGender a owl:DatatypeProperty ;
+    rdfs:label "Gender"@en ;
+    rdfs:comment "Gender of the patient."@en ;
+    rdfs:domain hospital:Patient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "gender" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "quasi_identifier" ;
+    hospital:sourceColumn "gender" ;
+    hospital:sourceDataType "CHAR(1)" ;
+    hospital:sourceTable "main.patients" .
+
+hospital:patientLastName a owl:DatatypeProperty ;
+    rdfs:label "Last Name"@en ;
+    rdfs:comment "Last Name of the patient."@en ;
+    rdfs:domain hospital:Patient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "lname" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "direct_identifier" ;
+    hospital:sourceColumn "lname" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.patients" .
+
+hospital:patientMobileNumber a owl:DatatypeProperty ;
+    rdfs:label "Mobile Number"@en ;
+    rdfs:comment "Mobile Number recorded for the patient."@en ;
+    rdfs:domain hospital:Patient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "mob_no" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "contact" ;
+    hospital:sourceColumn "mob_no" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.patients" .
+
+hospital:patientPatientID a owl:DatatypeProperty ;
+    rdfs:label "Patient ID"@en ;
+    rdfs:comment "Unique identifier of the patient record."@en ;
+    rdfs:domain hospital:Patient ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "pat_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:primaryKey true ;
+    hospital:sourceColumn "pat_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.patients" .
+
+hospital:patientPincode a owl:DatatypeProperty ;
+    rdfs:label "Pincode"@en ;
+    rdfs:comment "Pincode of the patient."@en ;
+    rdfs:domain hospital:Patient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "pincode" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "contact" ;
+    hospital:sourceColumn "pincode" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.patients" .
+
+hospital:patientUHID a owl:DatatypeProperty ;
+    rdfs:label "UHID"@en ;
+    rdfs:comment "UHID of the patient."@en ;
+    rdfs:domain hospital:Patient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "uhid" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable false ;
+    hospital:sourceColumn "uhid" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.patients" .
+
+hospital:paymentAmount a owl:DatatypeProperty ;
+    rdfs:label "Amount"@en ;
+    rdfs:comment "Amount of the payment."@en ;
+    rdfs:domain hospital:Payment ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "amt" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "amt" ;
+    hospital:sourceDataType "NUMERIC(12, 2)" ;
+    hospital:sourceTable "main.payments" .
+
+hospital:paymentBill a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has bill"@en ;
+    rdfs:comment "Each payment refers to at most one bill (via bill_id)."@en ;
+    rdfs:domain hospital:Payment ;
+    rdfs:range hospital:Bill ;
+    hospital:confidence 0.9 ;
+    hospital:inferred true ;
+    hospital:sourceColumn "bill_id" ;
+    hospital:sourceTable "main.payments" .
+
+hospital:paymentBillID a owl:DatatypeProperty ;
+    rdfs:label "Bill ID"@en ;
+    rdfs:comment "Reference to the related bill record."@en ;
+    rdfs:domain hospital:Payment ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "bill_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "bill_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.payments" .
+
+hospital:paymentPaymentDate a owl:DatatypeProperty ;
+    rdfs:label "Payment Date"@en ;
+    rdfs:comment "Payment Date for the payment."@en ;
+    rdfs:domain hospital:Payment ;
+    rdfs:range xsd:dateTime ;
+    skos:altLabel "pmt_dt" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "pmt_dt" ;
+    hospital:sourceDataType "TIMESTAMP" ;
+    hospital:sourceTable "main.payments" .
+
+hospital:paymentPaymentID a owl:DatatypeProperty ;
+    rdfs:label "Payment ID"@en ;
+    rdfs:comment "Unique identifier of the payment record."@en ;
+    rdfs:domain hospital:Payment ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "pmt_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:primaryKey true ;
+    hospital:sourceColumn "pmt_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.payments" .
+
+hospital:paymentPaymentModeCode a owl:DatatypeProperty ;
+    rdfs:label "Payment Mode Code"@en ;
+    rdfs:comment "Classification of the payment: payment mode code."@en ;
+    rdfs:domain hospital:Payment ;
+    rdfs:range xsd:string ;
+    skos:altLabel "pmt_mode_cd" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "pmt_mode_cd" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.payments" .
+
+hospital:paymentTransactionReference a owl:DatatypeProperty ;
+    rdfs:label "Transaction Reference"@en ;
+    rdfs:comment "Transaction Reference of the payment."@en ;
+    rdfs:domain hospital:Payment ;
+    rdfs:range xsd:string ;
+    skos:altLabel "txn_ref" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "txn_ref" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.payments" .
+
+hospital:pharmacyItemFormCode a owl:DatatypeProperty ;
+    rdfs:label "Form Code"@en ;
+    rdfs:comment "Classification of the pharmacy item: form code."@en ;
+    rdfs:domain hospital:PharmacyItem ;
+    rdfs:range xsd:string ;
+    skos:altLabel "form_cd" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "form_cd" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.pharmacy_items" .
+
+hospital:pharmacyItemGenericName a owl:DatatypeProperty ;
+    rdfs:label "Generic Name"@en ;
+    rdfs:comment "Generic Name of the pharmacy item."@en ;
+    rdfs:domain hospital:PharmacyItem ;
+    rdfs:range xsd:string ;
+    skos:altLabel "generic_nm" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "direct_identifier" ;
+    hospital:sourceColumn "generic_nm" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.pharmacy_items" .
+
+hospital:pharmacyItemItemCode a owl:DatatypeProperty ;
+    rdfs:label "Item Code"@en ;
+    rdfs:comment "Unique identifier of the pharmacy item record."@en ;
+    rdfs:domain hospital:PharmacyItem ;
+    rdfs:range xsd:string ;
+    skos:altLabel "item_cd" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:primaryKey true ;
+    hospital:sourceColumn "item_cd" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.pharmacy_items" .
+
+hospital:pharmacyItemItemName a owl:DatatypeProperty ;
+    rdfs:label "Item Name"@en ;
+    rdfs:comment "Item Name of the pharmacy item."@en ;
+    rdfs:domain hospital:PharmacyItem ;
+    rdfs:range xsd:string ;
+    skos:altLabel "item_nm" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "direct_identifier" ;
+    hospital:sourceColumn "item_nm" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.pharmacy_items" .
+
+hospital:pharmacyItemMrp a owl:DatatypeProperty ;
+    rdfs:label "Mrp"@en ;
+    rdfs:comment "Mrp of the pharmacy item."@en ;
+    rdfs:domain hospital:PharmacyItem ;
+    rdfs:range xsd:decimal ;
+    skos:altLabel "mrp" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "mrp" ;
+    hospital:sourceDataType "NUMERIC(10, 2)" ;
+    hospital:sourceTable "main.pharmacy_items" .
+
+hospital:pharmacyItemReorderLevel a owl:DatatypeProperty ;
+    rdfs:label "Reorder Level"@en ;
+    rdfs:comment "Reorder Level of the pharmacy item."@en ;
+    rdfs:domain hospital:PharmacyItem ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "reorder_lvl" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "reorder_lvl" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.pharmacy_items" .
+
+hospital:prescriptionAdmission a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has admission"@en ;
+    rdfs:comment "Each prescription refers to at most one admission (via adm_id)."@en ;
+    rdfs:domain hospital:Prescription ;
+    rdfs:range hospital:Admission ;
+    hospital:confidence 0.9 ;
+    hospital:inferred true ;
+    hospital:sourceColumn "adm_id" ;
+    hospital:sourceTable "main.prescriptions" .
+
+hospital:prescriptionAdmissionID a owl:DatatypeProperty ;
+    rdfs:label "Admission ID"@en ;
+    rdfs:comment "Reference to the related admission record."@en ;
+    rdfs:domain hospital:Prescription ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "adm_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "adm_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.prescriptions" .
+
+hospital:prescriptionDosage a owl:DatatypeProperty ;
+    rdfs:label "Dosage"@en ;
+    rdfs:comment "Dosage of the prescription."@en ;
+    rdfs:domain hospital:Prescription ;
+    rdfs:range xsd:string ;
+    skos:altLabel "dosage" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "dosage" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.prescriptions" .
+
+hospital:prescriptionDurationDays a owl:DatatypeProperty ;
+    rdfs:label "Duration Days"@en ;
+    rdfs:comment "Duration Days of the prescription."@en ;
+    rdfs:domain hospital:Prescription ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "duration_days" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "duration_days" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.prescriptions" .
+
+hospital:prescriptionFrequency a owl:DatatypeProperty ;
+    rdfs:label "Frequency"@en ;
+    rdfs:comment "Frequency of the prescription."@en ;
+    rdfs:domain hospital:Prescription ;
+    rdfs:range xsd:string ;
+    skos:altLabel "freq" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "freq" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.prescriptions" .
+
+hospital:prescriptionItem a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has item"@en ;
+    rdfs:comment "Each prescription refers to at most one pharmacy item (via item_cd)."@en ;
+    rdfs:domain hospital:Prescription ;
+    rdfs:range hospital:PharmacyItem ;
+    hospital:confidence 0.9 ;
+    hospital:inferred true ;
+    hospital:sourceColumn "item_cd" ;
+    hospital:sourceTable "main.prescriptions" .
+
+hospital:prescriptionItemCode a owl:DatatypeProperty ;
+    rdfs:label "Item Code"@en ;
+    rdfs:comment "Reference to the related pharmacy item record."@en ;
+    rdfs:domain hospital:Prescription ;
+    rdfs:range xsd:string ;
+    skos:altLabel "item_cd" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "item_cd" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.prescriptions" .
+
+hospital:prescriptionPrescriptionID a owl:DatatypeProperty ;
+    rdfs:label "Prescription ID"@en ;
+    rdfs:comment "Unique identifier of the prescription record."@en ;
+    rdfs:domain hospital:Prescription ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "rx_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:primaryKey true ;
+    hospital:sensitivity "health" ;
+    hospital:sourceColumn "rx_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.prescriptions" .
+
+hospital:prescriptionVisit a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has visit"@en ;
+    rdfs:comment "Each prescription refers to at most one outpatient visit (via visit_id)."@en ;
+    rdfs:domain hospital:Prescription ;
+    rdfs:range hospital:OutpatientVisit ;
+    hospital:confidence 0.9 ;
+    hospital:inferred true ;
+    hospital:sourceColumn "visit_id" ;
+    hospital:sourceTable "main.prescriptions" .
+
+hospital:prescriptionVisitID a owl:DatatypeProperty ;
+    rdfs:label "Visit ID"@en ;
+    rdfs:comment "Reference to the related outpatient visit record."@en ;
+    rdfs:domain hospital:Prescription ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "visit_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "visit_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.prescriptions" .
+
+hospital:primaryKey a owl:AnnotationProperty ;
+    rdfs:label "primary key"@en .
+
+hospital:sensitivity a owl:AnnotationProperty ;
+    rdfs:label "sensitivity"@en .
+
+hospital:sourceColumn a owl:AnnotationProperty ;
+    rdfs:label "source column"@en .
+
+hospital:sourceDataType a owl:AnnotationProperty ;
+    rdfs:label "source data type"@en .
+
+hospital:sourceSystem a owl:AnnotationProperty ;
+    rdfs:label "source system"@en .
+
+hospital:sourceTable a owl:AnnotationProperty ;
+    rdfs:label "source table"@en .
+
+hospital:tag a owl:AnnotationProperty ;
+    rdfs:label "tag"@en .
+
+hospital:vCurrentInpatientAdmissionID a owl:DatatypeProperty ;
+    rdfs:label "Admission ID"@en ;
+    rdfs:comment "Identifier of the admission associated with this v current inpatient."@en ;
+    rdfs:domain hospital:VCurrentInpatient ;
+    rdfs:range xsd:integer ;
+    skos:altLabel "adm_id" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "adm_id" ;
+    hospital:sourceDataType "INTEGER" ;
+    hospital:sourceTable "main.v_current_inpatients" .
+
+hospital:vCurrentInpatientBedNumber a owl:DatatypeProperty ;
+    rdfs:label "Bed Number"@en ;
+    rdfs:comment "Bed Number recorded for the v current inpatient."@en ;
+    rdfs:domain hospital:VCurrentInpatient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "bed_no" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "bed_no" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.v_current_inpatients" .
+
+hospital:vCurrentInpatientFirstName a owl:DatatypeProperty ;
+    rdfs:label "First Name"@en ;
+    rdfs:comment "First Name of the v current inpatient."@en ;
+    rdfs:domain hospital:VCurrentInpatient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "fname" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sensitivity "direct_identifier" ;
+    hospital:sourceColumn "fname" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.v_current_inpatients" .
+
+hospital:vCurrentInpatientUHID a owl:DatatypeProperty ;
+    rdfs:label "UHID"@en ;
+    rdfs:comment "UHID of the v current inpatient."@en ;
+    rdfs:domain hospital:VCurrentInpatient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "uhid" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "uhid" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.v_current_inpatients" .
+
+hospital:vCurrentInpatientWardNumber a owl:DatatypeProperty ;
+    rdfs:label "Ward Number"@en ;
+    rdfs:comment "Ward Number recorded for the v current inpatient."@en ;
+    rdfs:domain hospital:VCurrentInpatient ;
+    rdfs:range xsd:string ;
+    skos:altLabel "ward_no" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:nullable true ;
+    hospital:sourceColumn "ward_no" ;
+    hospital:sourceDataType "TEXT" ;
+    hospital:sourceTable "main.v_current_inpatients" .
+
+hospital:admissionPatient a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has patient"@en ;
+    rdfs:comment "Each admission refers to exactly one patient (via pat_id)."@en ;
+    rdfs:domain hospital:Admission ;
+    rdfs:range hospital:Patient ;
+    hospital:sourceColumn "pat_id" ;
+    hospital:sourceTable "main.admissions" .
+
+hospital:billPatient a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has patient"@en ;
+    rdfs:comment "Each bill refers to exactly one patient (via pat_id)."@en ;
+    rdfs:domain hospital:Bill ;
+    rdfs:range hospital:Patient ;
+    hospital:confidence 0.9 ;
+    hospital:inferred true ;
+    hospital:sourceColumn "pat_id" ;
+    hospital:sourceTable "main.bills" .
+
+hospital:doctorEmployee a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has employee"@en ;
+    rdfs:comment "Each doctor refers to exactly one employee (via emp_id)."@en ;
+    rdfs:domain hospital:Doctor ;
+    rdfs:range hospital:Employee ;
+    hospital:sourceColumn "emp_id" ;
+    hospital:sourceTable "main.doctors" .
+
+hospital:labResultOrder a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has order"@en ;
+    rdfs:comment "Each lab result refers to exactly one lab order (via order_id)."@en ;
+    rdfs:domain hospital:LabResult ;
+    rdfs:range hospital:LabOrder ;
+    hospital:sourceColumn "order_id" ;
+    hospital:sourceTable "main.lab_results" .
+
+hospital:outpatientVisitPatient a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has patient"@en ;
+    rdfs:comment "Each outpatient visit refers to exactly one patient (via pat_id)."@en ;
+    rdfs:domain hospital:OutpatientVisit ;
+    rdfs:range hospital:Patient ;
+    hospital:confidence 0.9 ;
+    hospital:inferred true ;
+    hospital:sourceColumn "pat_id" ;
+    hospital:sourceTable "main.opd_visits" .
+
+hospital:VCurrentInpatient a owl:Class ;
+    rdfs:label "V Current Inpatient"@en ;
+    rdfs:comment "Stores v current inpatients records."@en ;
+    skos:altLabel "v_current_inpatients" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:isView true ;
+    hospital:sourceTable "main.v_current_inpatients" .
+
+hospital:AuditLog a owl:Class ;
+    rdfs:label "Audit Log"@en ;
+    rdfs:comment "Stores audit log records."@en ;
+    skos:altLabel "audit_log" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:primaryKey "log_id" ;
+    hospital:sourceTable "main.audit_log" .
+
+hospital:BillItem a owl:Class ;
+    rdfs:label "Bill Item"@en ;
+    rdfs:comment "Stores bill items records."@en ;
+    skos:altLabel "bill_items" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:primaryKey "bill_id, line_no" ;
+    hospital:sourceTable "main.bill_items" .
+
+hospital:Department a owl:Class ;
+    rdfs:label "Department"@en ;
+    rdfs:comment "Stores departments records."@en ;
+    skos:altLabel "departments" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:primaryKey "dept_id" ;
+    hospital:sourceTable "main.departments" .
+
+hospital:Payment a owl:Class ;
+    rdfs:label "Payment"@en ;
+    rdfs:comment "Stores payments records."@en ;
+    skos:altLabel "payments" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:primaryKey "pmt_id" ;
+    hospital:sourceTable "main.payments" .
+
+hospital:PharmacyItem a owl:Class ;
+    rdfs:label "Pharmacy Item"@en ;
+    rdfs:comment "Stores pharmacy items records."@en ;
+    skos:altLabel "pharmacy_items" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:primaryKey "item_cd" ;
+    hospital:sourceTable "main.pharmacy_items" .
+
+hospital:Doctor a owl:Class ;
+    rdfs:label "Doctor"@en ;
+    rdfs:comment "Stores doctors records."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass hospital:Employee ;
+            owl:onProperty hospital:doctorEmployee ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    skos:altLabel "doctors" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:primaryKey "doc_id" ;
+    hospital:sourceTable "main.doctors" .
+
+hospital:LabResult a owl:Class ;
+    rdfs:label "Lab Result"@en ;
+    rdfs:comment "Stores lab results records."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass hospital:LabOrder ;
+            owl:onProperty hospital:labResultOrder ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    skos:altLabel "lab_results" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:primaryKey "result_id" ;
+    hospital:sourceTable "main.lab_results" .
+
+hospital:OutpatientVisit a owl:Class ;
+    rdfs:label "Outpatient Visit"@en ;
+    rdfs:comment "Stores outpatient visits records."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass hospital:Patient ;
+            owl:onProperty hospital:outpatientVisitPatient ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    skos:altLabel "opd_visits" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:primaryKey "visit_id" ;
+    hospital:sourceTable "main.opd_visits" .
+
+hospital:Prescription a owl:Class ;
+    rdfs:label "Prescription"@en ;
+    rdfs:comment "Stores prescriptions records."@en ;
+    skos:altLabel "prescriptions" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:primaryKey "rx_id" ;
+    hospital:sourceTable "main.prescriptions" .
+
+hospital:LabOrder a owl:Class ;
+    rdfs:label "Lab Order"@en ;
+    rdfs:comment "Stores lab orders records."@en ;
+    skos:altLabel "lab_orders" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:primaryKey "order_id" ;
+    hospital:sourceTable "main.lab_orders" .
+
+hospital:Bill a owl:Class ;
+    rdfs:label "Bill"@en ;
+    rdfs:comment "Stores bills records."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass hospital:Patient ;
+            owl:onProperty hospital:billPatient ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    skos:altLabel "bills" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:primaryKey "bill_id" ;
+    hospital:sourceTable "main.bills" .
+
+hospital:Employee a owl:Class ;
+    rdfs:label "Employee"@en ;
+    rdfs:comment "Stores employees records."@en ;
+    skos:altLabel "employees" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:primaryKey "emp_id" ;
+    hospital:sourceTable "main.employees" .
+
+hospital:Admission a owl:Class ;
+    rdfs:label "Admission"@en ;
+    rdfs:comment "Stores admissions records."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass hospital:Patient ;
+            owl:onProperty hospital:admissionPatient ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    skos:altLabel "admissions" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:primaryKey "adm_id" ;
+    hospital:sourceTable "main.admissions" .
+
+hospital:Patient a owl:Class ;
+    rdfs:label "Patient"@en ;
+    rdfs:comment "Stores patients records."@en ;
+    skos:altLabel "patients" ;
+    hospital:descriptionSource "heuristic" ;
+    hospital:primaryKey "pat_id" ;
+    hospital:sourceTable "main.patients" .
+

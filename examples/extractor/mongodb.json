@@ -1,0 +1,5 @@
+{
+  "connection": {"source_type": "mongodb", "url": "mongodb://mongo:27017/shop"},
+  "options": {"sample_size": 1000, "exclude_tables": ["tmp_*"]},
+  "formats": ["json", "markdown", "dbml"]
+}

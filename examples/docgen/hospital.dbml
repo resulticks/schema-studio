@@ -1,0 +1,160 @@
+Project "hospital.db" {
+  database_type: 'sqlite'
+  Note: 'Extracted 2026-11-13T13:29:07.967604+00:00'
+}
+
+Table "main"."admissions" {
+  "adm_id" "INTEGER" [pk]
+  "pat_id" "INTEGER" [not null]
+  "doc_id" "INTEGER"
+  "dept_id" "INTEGER"
+  "ward_no" "TEXT"
+  "bed_no" "TEXT"
+  "adm_dt" "TIMESTAMP" [not null]
+  "dis_dt" "TIMESTAMP"
+  "adm_type_cd" "TEXT"
+  "prim_dx_icd" "TEXT"
+  "status_cd" "TEXT"
+}
+
+Table "main"."audit_log" {
+  "log_id" "INTEGER" [pk]
+  "usr_id" "INTEGER"
+  "action_cd" "TEXT"
+  "entity_nm" "TEXT"
+  "entity_key" "TEXT"
+  "log_ts" "TIMESTAMP"
+}
+
+Table "main"."bill_items" {
+  "bill_id" "INTEGER"
+  "line_no" "INTEGER"
+  "svc_cd" "TEXT"
+  "qty" "INTEGER"
+  "unit_price" "NUMERIC(10, 2)"
+  "line_amt" "NUMERIC(12, 2)"
+
+  indexes {
+    ("bill_id", "line_no") [pk]
+  }
+}
+
+Table "main"."bills" {
+  "bill_id" "INTEGER" [pk]
+  "adm_id" "INTEGER"
+  "pat_id" "INTEGER" [not null]
+  "bill_dt" "DATE"
+  "gross_amt" "NUMERIC(12, 2)"
+  "disc_amt" "NUMERIC(12, 2)"
+  "net_amt" "NUMERIC(12, 2)"
+  "payer_cd" "TEXT"
+  "ins_policy_no" "TEXT"
+}
+
+Table "main"."departments" {
+  "dept_id" "INTEGER" [pk]
+  "dept_nm" "TEXT" [not null]
+  "floor_no" "INTEGER"
+  "hod_emp_id" "INTEGER"
+}
+
+Table "main"."doctors" {
+  "doc_id" "INTEGER" [pk]
+  "emp_id" "INTEGER" [not null]
+  "spec_cd" "TEXT"
+  "reg_no" "TEXT"
+  "consult_fee" "NUMERIC(10, 2)"
+}
+
+Table "main"."employees" {
+  "emp_id" "INTEGER" [pk]
+  "fname" "TEXT"
+  "lname" "TEXT"
+  "dept_id" "INTEGER"
+  "desig_cd" "TEXT"
+  "join_dt" "DATE"
+  "mob_no" "TEXT"
+  "email" "TEXT"
+  "is_active" "INTEGER" [default: `1`]
+}
+
+Table "main"."lab_orders" {
+  "order_id" "INTEGER" [pk]
+  "adm_id" "INTEGER"
+  "visit_id" "INTEGER"
+  "test_cd" "TEXT" [not null]
+  "ordered_by" "INTEGER"
+  "order_ts" "TIMESTAMP"
+  "priority_flg" "TEXT"
+}
+
+Table "main"."lab_results" {
+  "result_id" "INTEGER" [pk]
+  "order_id" "INTEGER" [not null]
+  "param_nm" "TEXT"
+  "result_val" "TEXT"
+  "uom" "TEXT"
+  "ref_range" "TEXT"
+  "abnormal_flg" "INTEGER"
+  "result_ts" "TIMESTAMP"
+}
+
+Table "main"."opd_visits" {
+  "visit_id" "INTEGER" [pk]
+  "pat_id" "INTEGER" [not null]
+  "doc_id" "INTEGER"
+  "visit_dt" "TIMESTAMP"
+  "chief_complaint" "TEXT"
+  "followup_dt" "DATE"
+}
+
+Table "main"."patients" {
+  "pat_id" "INTEGER" [pk]
+  "uhid" "TEXT" [not null]
+  "fname" "TEXT" [not null]
+  "lname" "TEXT"
+  "dob" "DATE"
+  "gender" "CHAR(1)"
+  "mob_no" "TEXT"
+  "addr_line1" "TEXT"
+  "city" "TEXT"
+  "pincode" "TEXT"
+  "blood_grp" "TEXT"
+  "created_at" "TIMESTAMP" [default: `CURRENT_TIMESTAMP`]
+}
+
+Table "main"."payments" {
+  "pmt_id" "INTEGER" [pk]
+  "bill_id" "INTEGER"
+  "pmt_dt" "TIMESTAMP"
+  "pmt_mode_cd" "TEXT"
+  "amt" "NUMERIC(12, 2)"
+  "txn_ref" "TEXT"
+}
+
+Table "main"."pharmacy_items" {
+  "item_cd" "TEXT" [pk]
+  "item_nm" "TEXT"
+  "generic_nm" "TEXT"
+  "form_cd" "TEXT"
+  "mrp" "NUMERIC(10, 2)"
+  "reorder_lvl" "INTEGER"
+}
+
+Table "main"."prescriptions" {
+  "rx_id" "INTEGER" [pk]
+  "visit_id" "INTEGER"
+  "adm_id" "INTEGER"
+  "item_cd" "TEXT"
+  "dosage" "TEXT"
+  "freq" "TEXT"
+  "duration_days" "INTEGER"
+}
+
+Ref: "main"."admissions".("doc_id") > "main"."doctors".("doc_id")
+Ref: "main"."admissions".("pat_id") > "main"."patients".("pat_id")
+Ref: "main"."bill_items".("bill_id") > "main"."bills".("bill_id")
+Ref: "main"."doctors".("emp_id") > "main"."employees".("emp_id")
+Ref: "main"."employees".("dept_id") > "main"."departments".("dept_id")
+Ref: "main"."lab_orders".("adm_id") > "main"."admissions".("adm_id")
+Ref: "main"."lab_results".("order_id") > "main"."lab_orders".("order_id") [delete: cascade]

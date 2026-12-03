@@ -1,0 +1,178 @@
+Project "hospital.db" {
+  database_type: 'sqlite'
+}
+
+Table "main"."admissions" [note: 'Admissions — Stores admissions records.'] {
+  "adm_id" "INTEGER" [pk, note: 'Admission ID — Unique identifier of the admission record.']
+  "pat_id" "INTEGER" [not null, note: 'Patient ID — Reference to the related patient record.']
+  "doc_id" "INTEGER" [note: 'Doctor ID — Reference to the related doctor record.']
+  "dept_id" "INTEGER" [note: 'Department ID — Reference to the related department record.']
+  "ward_no" "TEXT" [note: 'Ward Number — Ward Number recorded for the admission.']
+  "bed_no" "TEXT" [note: 'Bed Number — Bed Number recorded for the admission.']
+  "adm_dt" "TIMESTAMP" [not null, note: 'Admission Date — Admission Date for the admission.']
+  "dis_dt" "TIMESTAMP" [note: 'Discharge Date — Discharge Date for the admission.']
+  "adm_type_cd" "TEXT" [note: 'Admission Type Code — Classification of the admission: admission type code.']
+  "prim_dx_icd" "TEXT" [note: 'Primary Diagnosis ICD — Primary Diagnosis ICD of the admission.']
+  "status_cd" "TEXT" [note: 'Status Code — Classification of the admission: status code.']
+}
+
+Table "main"."audit_log" [note: 'Audit Log — Stores audit log records.'] {
+  "log_id" "INTEGER" [pk, note: 'Log ID — Unique identifier of the audit log record.']
+  "usr_id" "INTEGER" [note: 'User ID — Identifier of the user associated with this audit log.']
+  "action_cd" "TEXT" [note: 'Action Code — Classification of the audit log: action code.']
+  "entity_nm" "TEXT" [note: 'Entity Name — Entity Name of the audit log.']
+  "entity_key" "TEXT" [note: 'Entity Key — Entity Key of the audit log.']
+  "log_ts" "TIMESTAMP" [note: 'Log Timestamp — Log Timestamp for the audit log.']
+}
+
+Table "main"."bill_items" [note: 'Bill Items — Stores bill items records.'] {
+  "bill_id" "INTEGER" [note: 'Bill ID — Unique identifier of the bill item record.']
+  "line_no" "INTEGER" [note: 'Line Number — Unique identifier of the bill item record.']
+  "svc_cd" "TEXT" [note: 'Service Code — Classification of the bill item: service code.']
+  "qty" "INTEGER" [note: 'Quantity — Quantity of the bill item.']
+  "unit_price" "NUMERIC(10, 2)" [note: 'Unit Price — Monetary value: unit price for the bill item.']
+  "line_amt" "NUMERIC(12, 2)" [note: 'Line Amount — Monetary value: line amount for the bill item.']
+
+  indexes {
+    ("bill_id", "line_no") [pk]
+  }
+}
+
+Table "main"."bills" [note: 'Bills — Stores bills records.'] {
+  "bill_id" "INTEGER" [pk, note: 'Bill ID — Unique identifier of the bill record.']
+  "adm_id" "INTEGER" [note: 'Admission ID — Reference to the related admission record.']
+  "pat_id" "INTEGER" [not null, note: 'Patient ID — Reference to the related patient record.']
+  "bill_dt" "DATE" [note: 'Bill Date — Bill Date for the bill.']
+  "gross_amt" "NUMERIC(12, 2)" [note: 'Gross Amount — Monetary value: gross amount for the bill.']
+  "disc_amt" "NUMERIC(12, 2)" [note: 'Discount Amount — Monetary value: discount amount for the bill.']
+  "net_amt" "NUMERIC(12, 2)" [note: 'Net Amount — Monetary value: net amount for the bill.']
+  "payer_cd" "TEXT" [note: 'Payer Code — Classification of the bill: payer code.']
+  "ins_policy_no" "TEXT" [note: 'Insurance Policy Number — Insurance Policy Number recorded for the bill.']
+}
+
+Table "main"."departments" [note: 'Departments — Stores departments records.'] {
+  "dept_id" "INTEGER" [pk, note: 'Department ID — Unique identifier of the department record.']
+  "dept_nm" "TEXT" [not null, note: 'Department Name — Department Name of the department.']
+  "floor_no" "INTEGER" [note: 'Floor Number — Floor Number recorded for the department.']
+  "hod_emp_id" "INTEGER" [note: 'Head of Department Employee ID — Reference to the related employee record.']
+}
+
+Table "main"."doctors" [note: 'Doctors — Stores doctors records.'] {
+  "doc_id" "INTEGER" [pk, note: 'Document ID — Unique identifier of the doctor record.']
+  "emp_id" "INTEGER" [not null, note: 'Employee ID — Reference to the related employee record.']
+  "spec_cd" "TEXT" [note: 'Specialty Code — Classification of the doctor: specialty code.']
+  "reg_no" "TEXT" [note: 'Reg Number — Reg Number recorded for the doctor.']
+  "consult_fee" "NUMERIC(10, 2)" [note: 'Consult Fee — Monetary value: consult fee for the doctor.']
+}
+
+Table "main"."employees" [note: 'Employees — Stores employees records.'] {
+  "emp_id" "INTEGER" [pk, note: 'Employee ID — Unique identifier of the employee record.']
+  "fname" "TEXT" [note: 'First Name — First Name of the employee.']
+  "lname" "TEXT" [note: 'Last Name — Last Name of the employee.']
+  "dept_id" "INTEGER" [note: 'Department ID — Reference to the related department record.']
+  "desig_cd" "TEXT" [note: 'Designation Code — Classification of the employee: designation code.']
+  "join_dt" "DATE" [note: 'Join Date — Join Date for the employee.']
+  "mob_no" "TEXT" [note: 'Mobile Number — Mobile Number recorded for the employee.']
+  "email" "TEXT" [note: 'Email — Email of the employee.']
+  "is_active" "INTEGER" [default: `1`, note: 'Is Active — Indicates whether the employee is active.']
+}
+
+Table "main"."lab_orders" [note: 'Lab Orders — Stores lab orders records.'] {
+  "order_id" "INTEGER" [pk, note: 'Order ID — Unique identifier of the lab order record.']
+  "adm_id" "INTEGER" [note: 'Admission ID — Reference to the related admission record.']
+  "visit_id" "INTEGER" [note: 'Visit ID — Reference to the related outpatient visit record.']
+  "test_cd" "TEXT" [not null, note: 'Test Code — Classification of the lab order: test code.']
+  "ordered_by" "INTEGER" [note: 'Ordered by — Ordered by of the lab order.']
+  "order_ts" "TIMESTAMP" [note: 'Order Timestamp — Order Timestamp for the lab order.']
+  "priority_flg" "TEXT" [note: 'Priority Flag — Indicates whether the lab order is priority.']
+}
+
+Table "main"."lab_results" [note: 'Lab Results — Stores lab results records.'] {
+  "result_id" "INTEGER" [pk, note: 'Result ID — Unique identifier of the lab result record.']
+  "order_id" "INTEGER" [not null, note: 'Order ID — Reference to the related lab order record.']
+  "param_nm" "TEXT" [note: 'Parameter Name — Parameter Name of the lab result.']
+  "result_val" "TEXT" [note: 'Result Value — Result Value of the lab result.']
+  "uom" "TEXT" [note: 'Unit of Measure — Unit of Measure of the lab result.']
+  "ref_range" "TEXT" [note: 'Reference Range — Reference Range of the lab result.']
+  "abnormal_flg" "INTEGER" [note: 'Abnormal Flag — Indicates whether the lab result is abnormal.']
+  "result_ts" "TIMESTAMP" [note: 'Result Timestamp — Result Timestamp for the lab result.']
+}
+
+Table "main"."opd_visits" [note: 'Outpatient Visits — Stores outpatient visits records.'] {
+  "visit_id" "INTEGER" [pk, note: 'Visit ID — Unique identifier of the outpatient visit record.']
+  "pat_id" "INTEGER" [not null, note: 'Patient ID — Reference to the related patient record.']
+  "doc_id" "INTEGER" [note: 'Doctor ID — Reference to the related doctor record.']
+  "visit_dt" "TIMESTAMP" [note: 'Visit Date — Visit Date for the outpatient visit.']
+  "chief_complaint" "TEXT" [note: 'Chief Complaint — Chief Complaint of the outpatient visit.']
+  "followup_dt" "DATE" [note: 'Followup Date — Followup Date for the outpatient visit.']
+}
+
+Table "main"."patients" [note: 'Patients — Stores patients records.'] {
+  "pat_id" "INTEGER" [pk, note: 'Patient ID — Unique identifier of the patient record.']
+  "uhid" "TEXT" [not null, note: 'UHID — UHID of the patient.']
+  "fname" "TEXT" [not null, note: 'First Name — First Name of the patient.']
+  "lname" "TEXT" [note: 'Last Name — Last Name of the patient.']
+  "dob" "DATE" [note: 'Date of Birth — Date of Birth for the patient.']
+  "gender" "CHAR(1)" [note: 'Gender — Gender of the patient.']
+  "mob_no" "TEXT" [note: 'Mobile Number — Mobile Number recorded for the patient.']
+  "addr_line1" "TEXT" [note: 'Address Line1 — Address Line1 of the patient.']
+  "city" "TEXT" [note: 'City — City of the patient.']
+  "pincode" "TEXT" [note: 'Pincode — Pincode of the patient.']
+  "blood_grp" "TEXT" [note: 'Blood Group — Blood Group of the patient.']
+  "created_at" "TIMESTAMP" [default: `CURRENT_TIMESTAMP`, note: 'Created at — Date and time the patient record was created.']
+}
+
+Table "main"."payments" [note: 'Payments — Stores payments records.'] {
+  "pmt_id" "INTEGER" [pk, note: 'Payment ID — Unique identifier of the payment record.']
+  "bill_id" "INTEGER" [note: 'Bill ID — Reference to the related bill record.']
+  "pmt_dt" "TIMESTAMP" [note: 'Payment Date — Payment Date for the payment.']
+  "pmt_mode_cd" "TEXT" [note: 'Payment Mode Code — Classification of the payment: payment mode code.']
+  "amt" "NUMERIC(12, 2)" [note: 'Amount — Amount of the payment.']
+  "txn_ref" "TEXT" [note: 'Transaction Reference — Transaction Reference of the payment.']
+}
+
+Table "main"."pharmacy_items" [note: 'Pharmacy Items — Stores pharmacy items records.'] {
+  "item_cd" "TEXT" [pk, note: 'Item Code — Unique identifier of the pharmacy item record.']
+  "item_nm" "TEXT" [note: 'Item Name — Item Name of the pharmacy item.']
+  "generic_nm" "TEXT" [note: 'Generic Name — Generic Name of the pharmacy item.']
+  "form_cd" "TEXT" [note: 'Form Code — Classification of the pharmacy item: form code.']
+  "mrp" "NUMERIC(10, 2)" [note: 'Mrp — Mrp of the pharmacy item.']
+  "reorder_lvl" "INTEGER" [note: 'Reorder Level — Reorder Level of the pharmacy item.']
+}
+
+Table "main"."prescriptions" [note: 'Prescriptions — Stores prescriptions records.'] {
+  "rx_id" "INTEGER" [pk, note: 'Prescription ID — Unique identifier of the prescription record.']
+  "visit_id" "INTEGER" [note: 'Visit ID — Reference to the related outpatient visit record.']
+  "adm_id" "INTEGER" [note: 'Admission ID — Reference to the related admission record.']
+  "item_cd" "TEXT" [note: 'Item Code — Reference to the related pharmacy item record.']
+  "dosage" "TEXT" [note: 'Dosage — Dosage of the prescription.']
+  "freq" "TEXT" [note: 'Frequency — Frequency of the prescription.']
+  "duration_days" "INTEGER" [note: 'Duration Days — Duration Days of the prescription.']
+}
+
+Table "main"."v_current_inpatients" [note: 'VIEW: V Current Inpatients — Stores v current inpatients records.'] {
+  "adm_id" "INTEGER" [note: 'Admission ID — Identifier of the admission associated with this v current inpatient.']
+  "uhid" "TEXT" [note: 'UHID — UHID of the v current inpatient.']
+  "fname" "TEXT" [note: 'First Name — First Name of the v current inpatient.']
+  "ward_no" "TEXT" [note: 'Ward Number — Ward Number recorded for the v current inpatient.']
+  "bed_no" "TEXT" [note: 'Bed Number — Bed Number recorded for the v current inpatient.']
+}
+
+Ref: "main"."admissions".("doc_id") > "main"."doctors".("doc_id")
+Ref: "main"."admissions".("pat_id") > "main"."patients".("pat_id")
+Ref: "main"."admissions".("dept_id") > "main"."departments".("dept_id")  // inferred
+Ref: "main"."bill_items".("bill_id") > "main"."bills".("bill_id")
+Ref: "main"."bills".("adm_id") > "main"."admissions".("adm_id")  // inferred
+Ref: "main"."bills".("pat_id") > "main"."patients".("pat_id")  // inferred
+Ref: "main"."departments".("hod_emp_id") > "main"."employees".("emp_id")  // inferred
+Ref: "main"."doctors".("emp_id") > "main"."employees".("emp_id")
+Ref: "main"."employees".("dept_id") > "main"."departments".("dept_id")
+Ref: "main"."lab_orders".("adm_id") > "main"."admissions".("adm_id")
+Ref: "main"."lab_orders".("visit_id") > "main"."opd_visits".("visit_id")  // inferred
+Ref: "main"."lab_results".("order_id") > "main"."lab_orders".("order_id")
+Ref: "main"."opd_visits".("pat_id") > "main"."patients".("pat_id")  // inferred
+Ref: "main"."opd_visits".("doc_id") > "main"."doctors".("doc_id")  // inferred
+Ref: "main"."payments".("bill_id") > "main"."bills".("bill_id")  // inferred
+Ref: "main"."prescriptions".("visit_id") > "main"."opd_visits".("visit_id")  // inferred
+Ref: "main"."prescriptions".("adm_id") > "main"."admissions".("adm_id")  // inferred
+Ref: "main"."prescriptions".("item_cd") > "main"."pharmacy_items".("item_cd")  // inferred

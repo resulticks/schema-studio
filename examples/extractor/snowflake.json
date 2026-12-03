@@ -1,0 +1,12 @@
+{
+  "connection": {
+    "source_type": "snowflake",
+    "account": "xy12345.ap-southeast-1",
+    "database": "ANALYTICS",
+    "username": "SVC_SCHEMA_READER",
+    "password_env": "SNOWFLAKE_PASSWORD",
+    "options": {"warehouse": "XS_WH", "role": "SCHEMA_READER"}
+  },
+  "options": {"include_schemas": ["CORE", "MART_*"]},
+  "formats": ["json", "dbml"]
+}

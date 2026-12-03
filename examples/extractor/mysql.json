@@ -1,0 +1,5 @@
+{
+  "connection": {"source_type": "mysql", "host": "mysql", "database": "demo", "username": "root", "password_env": "MYSQL_PASSWORD"},
+  "options": {"include_schemas": ["demo"]},
+  "formats": ["json", "yaml"]
+}

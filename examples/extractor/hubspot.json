@@ -1,0 +1,16 @@
+{
+  "name": "hubspot",
+  "sources": [
+    {
+      "name": "hubspot",
+      "connection": {
+        "source_type": "hubspot",
+        "token_env": "HUBSPOT_TOKEN"
+      }
+    }
+  ],
+  "formats": [
+    "json",
+    "markdown"
+  ]
+}
